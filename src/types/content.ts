@@ -65,20 +65,24 @@ export type Capability = {
   label: string
 }
 
-export type CollectionMetadata = {
+// Shared rather than `Omit`ted, because `Omit` over an index signature erases every named field.
+type CollectionFields = {
   id: string
   name: string
-  order: number
+  order?: number
   headline?: string
   description?: string
   icon?: string
   coverImage?: string
   category: string[]
-  models: string[]
   [extra: string]: unknown
 }
 
-export type CollectionWithModels = Omit<CollectionMetadata, 'models'> & {
+export type CollectionMetadata = CollectionFields & {
+  models: string[]
+}
+
+export type CollectionWithModels = CollectionFields & {
   models: ModelMetadata[]
 }
 
