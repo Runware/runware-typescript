@@ -16,6 +16,7 @@ import { createClient } from '../src/index'
 import { createWebSocketTransport } from '../src/transport/websocket'
 
 import {
+  advance,
   createServer,
   imageParams,
   sleep,
@@ -43,6 +44,127 @@ const failureOf = async (running: Promise<unknown>): Promise<RunwareError> => {
 
 const ack = (taskUUID: string) => ({ data: [{ taskType: 'imageInference', taskUUID }] })
 
+type ScriptedSocket = {
+  readyState: number
+  onopen: ((event: unknown) => void) | null
+  onclose: ((event: unknown) => void) | null
+  onmessage: ((event: unknown) => void) | null
+  onerror: ((event: unknown) => void) | null
+  send: (data: string) => void
+  close: () => void
+}
+
+// Answers authentication only after `authReplyAfter` ms, never when it is
+// undefined. A closed socket stays CLOSING for `closingFor` ms and still
+// delivers frames meanwhile, as the `ws` package does.
+type Script = { authReplyAfter?: number, closingFor?: number }
+
+const scriptedServer = ({ authReplyAfter, closingFor = 0 }: Script) => {
+  const sockets: ScriptedSocket[] = []
+  const WebSocket = function () {
+    const socket: ScriptedSocket = {
+      readyState: 0,
+      onopen: null,
+      onclose: null,
+      onmessage: null,
+      onerror: null,
+      send: (data: string) => {
+        const [task] = JSON.parse(data) as Array<{ taskType: string }>
+        if (task?.taskType !== 'authentication' || authReplyAfter === undefined) { return }
+        const reply = { data: [{ taskType: 'authentication', connectionSessionUUID: 's' }] }
+        setTimeout(() => socket.onmessage?.({ data: JSON.stringify(reply) }), authReplyAfter)
+      },
+      close: () => {
+        if (socket.readyState >= 2) { return }
+        socket.readyState = 2
+        setTimeout(() => {
+          socket.readyState = 3
+          socket.onclose?.({})
+        }, closingFor)
+      },
+    }
+    sockets.push(socket)
+    setTimeout(() => {
+      socket.readyState = 1
+      socket.onopen?.({})
+    }, 1)
+    return socket
+  }
+  return { sockets, WebSocket: WebSocket as unknown as ReturnType<typeof createServer>['WebSocket'] }
+}
+
+const scriptedTransport = (script: Script = {}) => {
+  const server = scriptedServer(script)
+  const transport = createWebSocketTransport({
+    ...transportConfig(createServer()),
+    dependencies: { WebSocket: server.WebSocket },
+  })
+  return { server, transport }
+}
+
+describe('WebSocket authentication cut short', () => {
+  afterEach(() => { jest.useRealTimers() })
+
+  it('leaves no timer behind when disconnect() comes during authentication', async () => {
+    const { server, transport } = scriptedTransport()
+    jest.useFakeTimers()
+    const connecting = transport.connect().catch((error: unknown) => error)
+    await advance(10, 1)
+    expect(server.sockets).toHaveLength(1)
+
+    const disconnecting = transport.disconnect()
+    await advance(10, 1)
+    await disconnecting
+    await connecting
+
+    expect(jest.getTimerCount()).toBe(0)
+  })
+
+  it('leaves no timer behind when the socket closes during authentication', async () => {
+    const { server, transport } = scriptedTransport()
+    jest.useFakeTimers()
+    const connecting = transport.connect().catch((error: unknown) => error)
+    await advance(10, 1)
+
+    server.sockets[0]!.close()
+    await advance(10, 1)
+    const error = await connecting as RunwareError
+
+    expect(error.message).toContain('closed before authentication completed')
+    expect(jest.getTimerCount()).toBe(0)
+  })
+
+  it('leaves no timer behind when disconnect() follows an error during authentication', async () => {
+    const { server, transport } = scriptedTransport()
+    jest.useFakeTimers()
+    const connecting = transport.connect().catch((error: unknown) => error)
+    await advance(3, 1)
+    server.sockets[0]!.onerror?.({ message: 'reset' })
+    await connecting
+
+    const disconnecting = transport.disconnect()
+    await advance(10, 1)
+    await disconnecting
+
+    expect(jest.getTimerCount()).toBe(0)
+  })
+
+  it('stays disconnected when the authentication reply lands after disconnect()', async () => {
+    const { transport } = scriptedTransport({ authReplyAfter: 10, closingFor: 50 })
+    jest.useFakeTimers()
+    const connecting = transport.connect().then(() => 'connected', (error: RunwareError) => error.message)
+    await advance(3, 1)
+
+    const disconnecting = transport.disconnect()
+    await advance(100, 1)
+    await disconnecting
+
+    expect(await connecting).toBe('Client disconnected')
+    expect(transport.isConnected()).toBe(false)
+    expect(jest.getTimerCount()).toBe(0)
+  })
+})
+
 describe('WebSocket connection lifecycle', () => {
   it('keeps a socket that connect() opened while a reconnect waited out its backoff', async () => {
     const server = createServer()
@@ -62,6 +184,49 @@ describe('WebSocket connection lifecycle', () => {
 
     expect(server.sockets).toHaveLength(3)
     expect(frames).toEqual([])
+    await transport.disconnect()
+  })
+
+  it('keeps reconnecting on its own after a connect() during a reconnect backoff fails', async () => {
+    const server = createServer()
+    server.onTask((task, deliver) => { deliver(success(task.taskUUID)) })
+    const transport = createWebSocketTransport({ ...transportConfig(server), retryDelay: 300 })
+    await transport.connect()
+    server.state.down = true
+    server.drop()
+    await waitFor(() => server.sockets.length === 2)
+    const frames: WsResponse[] = []
+    transport.subscribeToTask('held-3', (frame) => { frames.push(frame) })
+    await transport.sendRequest({ taskType: 'getResponse', taskUUID: 'held-3' })
+
+    const outcome = await transport.connect().then(() => 'connected', () => 'failed')
+    server.state.down = false
+    await waitFor(() => frames.length === 1, 3000)
+
+    expect(outcome).toBe('failed')
+    expect(frames[0]!.data?.[0]?.taskUUID).toBe('held-3')
+    await transport.disconnect()
+  })
+
+  it('stops reconnecting when a connect() that took over a reconnect has its key rejected', async () => {
+    const server = createServer()
+    const transport = createWebSocketTransport({ ...transportConfig(server), retryDelay: 300 })
+    await transport.connect()
+    server.state.down = true
+    server.drop()
+    await waitFor(() => server.sockets.length === 2)
+    const frames: WsResponse[] = []
+    transport.subscribeToTask('held-4', (frame) => { frames.push(frame) })
+    await transport.sendRequest({ taskType: 'getResponse', taskUUID: 'held-4' })
+    server.state.down = false
+    server.state.rejectKey = true
+
+    const outcome = await transport.connect().then(() => 'connected', () => 'failed')
+    await sleep(600)
+
+    expect(outcome).toBe('failed')
+    expect(server.sockets).toHaveLength(3)
+    expect(frames).toEqual([{ error: [{ code: 'authFailed', message: 'Invalid API key', taskUUID: 'held-4' }] }])
     await transport.disconnect()
   })
 
@@ -264,6 +429,29 @@ describe('a task cut off by the connection', () => {
     expect(error.retryable).toBe(false)
     expect(error.message).toContain('getResponse for ws-async-2')
     server.state.down = false
+    await client.disconnect()
+  })
+
+  it('reports an acknowledged async task whose held poll met a rejected key as one that may be running', async () => {
+    const server = createServer()
+    server.onTask((task, deliver) => {
+      if (task.taskType === 'imageInference') { deliver(ack(task.taskUUID)) }
+    })
+    const client = await clientOn(server, { retryDelay: 5000 })
+
+    const outcome = failureOf(client.run({ ...imageParams, taskUUID: 'acked-1' } as never))
+    await waitFor(() => server.received.length === 1)
+    server.state.down = true
+    server.drop()
+    await sleep(1300)
+    server.state.down = false
+    server.state.rejectKey = true
+    await client.connect().catch(() => {})
+    const error = await outcome
+
+    expect(error.code).toBe('auth')
+    expect(error.retryable).toBe(false)
+    expect(error.message).toContain('getResponse for acked-1')
     await client.disconnect()
   })
 

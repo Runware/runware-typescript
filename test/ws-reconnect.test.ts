@@ -707,6 +707,80 @@ describe('timeouts over WebSocket', () => {
     await client.disconnect()
   })
 
+  it('reports a sync request held through an outage as one that never ran', async () => {
+    const server = createServer()
+    const { WebSocket } = server
+    const client = await createClient({ apiKey: 'test', dependencies: { WebSocket }, retryDelay: 200 })
+    await client.connect()
+    server.state.down = true
+    server.drop()
+    await waitFor(() => server.sockets.length === 2)
+
+    try {
+      const error = await client.run({ ...imageParams, taskUUID: 'held-1', deliveryMethod: 'sync' } as never, { timeout: 100 })
+        .catch((caught: unknown) => caught) as RunwareError
+
+      expect(server.received).toEqual([])
+      expect(error.code).toBe('timeout')
+      expect(error.retryable).toBe(true)
+      expect(error.message).toContain('was never sent')
+      expect(error.message).not.toContain('may still be running')
+    } finally {
+      server.state.down = false
+      await client.disconnect()
+    }
+  })
+
+  it('reports a sync task that timed out after part of its results as one that may still be running', async () => {
+    const server = createServer()
+    server.onTask((task, deliver) => { deliver(success(task.taskUUID)) })
+    const { WebSocket } = server
+    const client = await createClient({ apiKey: 'test', dependencies: { WebSocket }, retryDelay: 10 })
+
+    const error = await client.run({
+      ...imageParams, taskUUID: 'partial-1', deliveryMethod: 'sync', numberResults: 2,
+    } as never, { timeout: 100 }).catch((caught: unknown) => caught) as RunwareError
+
+    expect(error.code).toBe('timeout')
+    expect(error.retryable).toBe(false)
+    expect(error.message).toContain('getTaskDetails for partial-1')
+    await client.disconnect()
+  })
+
+  it('reports an async request held through an outage as one that never ran', async () => {
+    const server = createServer()
+    const client = await createClient({
+      apiKey: 'test', dependencies: { WebSocket: server.WebSocket }, retryDelay: 10, pollTimeout: 1000,
+    })
+    jest.useFakeTimers()
+    const connecting = client.connect()
+    await advance(10, 1)
+    await connecting
+    server.state.down = true
+    server.drop()
+    await advance(10, 1)
+
+    try {
+      let outcome: unknown
+      client.run({ ...imageParams, taskUUID: 'held-2' } as never).then(
+        (results) => { outcome = results },
+        (error: Error) => { outcome = error },
+      )
+      await advance(31_000)
+
+      const error = outcome as RunwareError
+      expect(server.received).toEqual([])
+      expect(error.code).toBe('timeout')
+      expect(error.retryable).toBe(true)
+      expect(error.message).toMatch(/after 30\d{3}ms waiting for the connection, and was never sent/)
+      expect(error.message).not.toContain('may still be running')
+    } finally {
+      jest.useRealTimers()
+      server.state.down = false
+      await client.disconnect()
+    }
+  })
+
   it('keeps a read that timed out as retryable', async () => {
     const client = await silentClient()
 

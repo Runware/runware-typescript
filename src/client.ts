@@ -322,7 +322,12 @@ const executeWebSocketSync = async (
     }
 
     const timer = setTimeout(() => {
+      const neverSent = tasks.every((task) => transport.isHeld?.(task.taskUUID) === true)
       cleanup()
+      if (neverSent) {
+        reject(createRunwareError('timeout', `Task timed out after ${timeout}ms waiting for the connection, and was never sent`))
+        return
+      }
       const error = createRunwareError('timeout', `Task timed out after ${timeout}ms`)
       reject(tasks.every(canResend) ? error : markMayStillRun(error, tasks))
     }, timeout)
@@ -483,6 +488,13 @@ const executeWebSocketAsync = async (
           }
 
           ackResolvers.delete(task.taskUUID)
+          if (transport.isHeld?.(task.taskUUID) === true) {
+            reject(createRunwareError(
+              'timeout',
+              `Task ${task.taskUUID} timed out after ${Date.now() - submittedAt}ms waiting for the connection, and was never sent`,
+            ))
+            return
+          }
           reject(markMayStillRun(createRunwareError(
             'timeout',
             `ACK not received for task ${task.taskUUID} after ${ACK_TIMEOUT_MS}ms`,
@@ -617,8 +629,8 @@ const executeWebSocketAsync = async (
             model: origTask ? origTask.model as string | undefined : undefined,
           })
           if (!parsed.taskUUID) { parsed.taskUUID = uuid }
-          // The poll lost its connection, not the task, which was acknowledged.
-          throw parsed.code === 'connection' ? pollFailed(parsed) : parsed
+          // The poll lost its connection or its key, not the task, which was acknowledged.
+          throw (parsed.code === 'connection' || parsed.code === 'auth') ? pollFailed(parsed) : parsed
         }
 
         const successItems = result.items.filter((item) => item.status === 'success')

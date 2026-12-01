@@ -60,6 +60,8 @@ export type WebSocketTransport = BaseTransport & {
    * that a transport written before it, such as a test double, still fits.
    */
   ensureConnected?: () => Promise<void>
+  /** Whether a request is still held for the connection to come back, so it never left. */
+  isHeld?: (taskUUID: string) => boolean
   disconnect: () => Promise<void>
   isConnected: () => boolean
   getSessionId: () => string | undefined

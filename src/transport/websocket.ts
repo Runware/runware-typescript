@@ -240,7 +240,11 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
 
     return new Promise((resolve, reject) => {
       let settled = false
+      // Clears the authentication timer, which would otherwise keep the
+      // process alive for authTimeout after the attempt is gone.
+      let cancelAuth = (): void => {}
       abandonPendingAttempt = (error: unknown) => {
+        cancelAuth()
         if (settled) { return }
         settled = true
         reject(error)
@@ -262,9 +266,11 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
           if (ws !== thisSocket) { return }
 
           try {
-            await authenticate(thisSocket)
-            if (ws !== thisSocket) {
-              throw createRunwareError('connectionFailed', 'WebSocket was replaced during authentication')
+            await authenticate(thisSocket, (cancel) => { cancelAuth = cancel })
+            // A closing socket can still deliver the reply after disconnect()
+            // or an error settled this attempt.
+            if (ws !== thisSocket || settled) {
+              throw createRunwareError('connectionFailed', 'WebSocket was replaced or closed during authentication')
             }
 
             connectionState.connected = true
@@ -290,6 +296,7 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
         ws.onclose = () => {
           if (ws !== thisSocket) { return }
 
+          cancelAuth()
           connectionState.connected = false
           if (pingInterval) {
             clearInterval(pingInterval)
@@ -349,7 +356,10 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
     })
   }
 
-  const authenticate = async (socket: typeof ws): Promise<void> => {
+  const authenticate = async (
+    socket: typeof ws,
+    onCancel: (cancel: () => void) => void,
+  ): Promise<void> => {
     return new Promise<void>((resolve, reject) => {
       // readyState: 1 = OPEN
       if (socket.readyState !== 1) {
@@ -433,6 +443,7 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
           `Authentication timed out after ${config.authTimeout}ms`,
         ))
       }, config.authTimeout)
+      onCancel(() => { clearTimeout(authTimeoutId ?? undefined) })
 
       try {
         config.log.send(JSON.stringify([{
@@ -550,9 +561,16 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
       isReconnecting = false
     }
     if (!pendingConnect) {
-      const attempt: Promise<void> = establishConnection().finally(() => {
-        if (pendingConnect === attempt) { pendingConnect = null }
-      })
+      const attempt: Promise<void> = establishConnection()
+        .catch((error: unknown) => {
+          // No reconnect follows a rejected key, so requests held for one
+          // fail here, as they do when a reconnect meets the rejection.
+          if (keyRejection) { failTasks('authFailed', keyRejection.message) }
+          throw error
+        })
+        .finally(() => {
+          if (pendingConnect === attempt) { pendingConnect = null }
+        })
       pendingConnect = attempt
     }
     return pendingConnect
@@ -708,6 +726,8 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
     return connectionState.connected
   }
 
+  const isHeld = (taskUUID: string): boolean => inFlight.get(taskUUID)?.sent === false
+
   const getSessionId = (): string | undefined => {
     return connectionState.connectionSessionUUID
   }
@@ -722,6 +742,7 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
     ensureConnected,
     disconnect,
     isConnected,
+    isHeld,
     getSessionId,
     getConnectedAt,
     sendRequest,
