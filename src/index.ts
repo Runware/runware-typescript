@@ -1,4 +1,4 @@
-export type { RunwareClient } from './client'
+export type { RunwareClient } from './client.js'
 export type {
   SchemaKey,
   SchemaMap,
@@ -58,8 +58,8 @@ export type {
   RoutedRemoveBackgroundParams,
   RoutedUpscaleParams,
   RoutedVectorizeParams,
-} from './types/task-map'
-export type { TextStream, TextStreamResult, TextStreamChunk } from './types/stream'
+} from './types/task-map.js'
+export type { TextStream, TextStreamResult, TextStreamChunk } from './types/stream.js'
 export type {
   ServerlessTask,
   TaskStatus,
@@ -67,14 +67,14 @@ export type {
   InvokeParams,
   InvokeOptions,
   GetTaskOptions,
-} from './types/serverless'
-export type { ErrorCode } from './errors'
+} from './types/serverless.js'
+export type { ErrorCode } from './errors.js'
 export type {
   Logger, LogSink, LogEntry, LogCategory,
-} from './logger'
+} from './logger.js'
 export type {
   Registry, RegistryData, RegistryOptions, RegistryFallback, ModelEntry,
-} from './registry'
+} from './registry.js'
 export type {
   SDKConfig,
   TransportType,
@@ -83,13 +83,13 @@ export type {
   RunOptions,
   StreamOptions,
   TaskPayload,
-} from './types/sdk'
+} from './types/sdk.js'
 export type {
   Transport,
   WebSocketTransport,
   RestTransport,
-} from './types/transport'
-export type { ContentClient } from './content'
+} from './types/transport.js'
+export type { ContentClient } from './content.js'
 export type {
   ModelMetadata,
   ArchitectureMetadata,
@@ -106,22 +106,22 @@ export type {
   ListModelsOptions,
   ListCollectionsOptions,
   GetModelExamplesOptions,
-} from './types/content'
+} from './types/content.js'
 
-export { createClient } from './client'
+export { createClient } from './client.js'
 export {
   models,
   architectureTaskTypes,
   modalityTaskTypes,
   operationTaskTypes,
-} from './types/task-map'
-export { parseSseLine } from './stream'
+} from './types/task-map.js'
+export { parseSseLine } from './stream.js'
 export {
   RunwareError, createRunwareError, parseApiError, isRunwareError,
-} from './errors'
-export { clearValidatorCache } from './validate'
-export { fileToBase64, fileToDataURI } from './utils/file'
-export { createLogger } from './logger'
-export { createRegistry } from './registry'
-export { SDK_VERSION } from './_version'
-export { SCHEMAS_VERSION } from './_schemas-version'
+} from './errors.js'
+export { clearValidatorCache } from './validate.js'
+export { fileToBase64, fileToDataURI } from './utils/file.js'
+export { createLogger } from './logger.js'
+export { createRegistry } from './registry.js'
+export { SDK_VERSION } from './_version.js'
+export { SCHEMAS_VERSION } from './_schemas-version.js'

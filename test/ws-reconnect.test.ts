@@ -1,4 +1,3 @@
-import type { SDKConfig, TaskPayload } from '../src/types/sdk'
 import type { WsResponse } from '../src/types/transport'
 
 import {
@@ -13,175 +12,20 @@ import {
 } from 'bun:test'
 
 import { createClient } from '../src/index'
-import { createLogger } from '../src/logger'
 import { parseApiError, type RunwareError } from '../src/errors'
 import { createWebSocketTransport } from '../src/transport/websocket'
 
-const sleep = async (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
-
-const waitFor = async (condition: () => boolean, timeout = 10_000) => {
-  const start = Date.now()
-  while (!condition()) {
-    if (Date.now() - start > timeout) { throw new Error('waitFor timed out') }
-    await sleep(2)
-  }
-}
-
-const advance = async (ms: number, step = 100) => {
-  for (let elapsed = 0; elapsed < ms; elapsed += step) {
-    jest.advanceTimersByTime(step)
-    for (let flush = 0; flush < 20; flush++) { await Promise.resolve() }
-  }
-}
-
-type Frame = Record<string, unknown>
-type Deliver = (frame: Frame) => void
-type MockSocket = {
-  id: number
-  readyState: number
-  dead: boolean
-  onopen: ((event: unknown) => void) | null
-  onclose: ((event: unknown) => void) | null
-  onmessage: ((event: { data: string }) => void) | null
-  onerror: ((event: unknown) => void) | null
-  send: (data: string) => void
-  close: () => void
-}
-type TaskHandler = (task: TaskPayload, deliver: Deliver, socket: MockSocket) => void
-
-const createServer = () => {
-  const sockets: MockSocket[] = []
-  const log: string[] = []
-  const received: Array<{ socket: number, task: TaskPayload, at: number }> = []
-  const state = {
-    down: false,
-    silentSocket: 0,
-    authDelay: 1,
-    rejectKey: false,
-  }
-  let handleTask: TaskHandler = () => {}
-
-  const WebSocket = function () {
-    const id = sockets.length + 1
-    const socket: MockSocket = {
-      id,
-      readyState: 0,
-      dead: false,
-      onopen: null,
-      onclose: null,
-      onmessage: null,
-      onerror: null,
-      close: () => {
-        if (socket.readyState === 3) { return }
-        socket.readyState = 3
-        setTimeout(() => socket.onclose?.({}), 0)
-      },
-      send: (data: string) => {
-        if (socket.dead) { return }
-        for (const task of JSON.parse(data) as TaskPayload[]) {
-          if (task.taskType === 'authentication') {
-            log.push(`s${id}:auth`)
-            setTimeout(() => {
-              if (state.rejectKey) {
-                log.push(`s${id}:auth-rejected`)
-                deliver({ errors: [{ code: 'invalidApiKey', message: 'Invalid API key', taskUUID: 'N/A' }] })
-                socket.readyState = 3
-                socket.onclose?.({})
-                return
-              }
-              log.push(`s${id}:auth-ok`)
-              deliver({ data: [{ taskType: 'authentication', connectionSessionUUID: 'session-1' }] })
-            }, state.authDelay)
-            continue
-          }
-          if (task.taskType === 'ping') {
-            if (state.silentSocket !== id) {
-              setTimeout(() => deliver({ data: [{ taskType: 'ping', pong: true }] }), 1)
-            }
-            continue
-          }
-          log.push(`s${id}:${task.taskType}`)
-          received.push({ socket: id, task, at: Date.now() })
-          handleTask(task, deliver, socket)
-        }
-      },
-    }
-    const deliver: Deliver = (frame) => {
-      if (socket.dead || socket.readyState !== 1) { return }
-      socket.onmessage?.({ data: JSON.stringify(frame) })
-    }
-    sockets.push(socket)
-    setTimeout(() => {
-      if (state.down) {
-        socket.readyState = 3
-        socket.onerror?.({ message: 'network down' })
-        socket.onclose?.({})
-        return
-      }
-      socket.readyState = 1
-      socket.onopen?.({})
-    }, 1)
-    return socket
-  }
-
-  const drop = () => {
-    const socket = sockets[sockets.length - 1]!
-    socket.dead = true
-    socket.readyState = 3
-    setTimeout(() => socket.onclose?.({}), 0)
-  }
-
-  return {
-    WebSocket: WebSocket as unknown as NonNullable<SDKConfig['dependencies']>['WebSocket'],
-    sockets,
-    log,
-    received,
-    state,
-    drop,
-    onTask: (handler: TaskHandler) => { handleTask = handler },
-    sentOn: (taskType: string) => received
-      .filter((entry) => entry.task.taskType === taskType)
-      .map((entry) => entry.socket),
-  }
-}
-
-const transportConfig = (server: ReturnType<typeof createServer>): SDKConfig => ({
-  apiKey: 'test-key',
-  wsBaseUrl: 'wss://ws-api.runware.ai',
-  httpBaseUrl: 'https://api.runware.ai',
-  serverlessBaseUrl: 'https://serverless.test.com',
-  transport: 'websocket',
-  timeout: 5000,
-  pollTimeout: 5000,
-  authTimeout: 5000,
-  maxRetries: 3,
-  retryDelay: 10,
-  retryStrategy: 'exponential',
-  maxReconnectAttempts: Infinity,
-  debug: false,
-  log: createLogger(false),
-  dependencies: { WebSocket: server.WebSocket },
-})
-
-const conflict = (taskUUID: string): Frame => ({ errors: [{ code: 'conflictTaskUUID', message: 'Conflicting taskUUID', taskUUID }] })
-
-const successItem = (taskUUID: string, imageUUID = 'i1'): Frame => ({
-  taskUUID,
-  taskType: 'imageInference',
-  status: 'success',
-  imageUUID,
-  imageURL: 'https://example.com/img.jpg',
-})
-
-const success = (taskUUID: string): Frame => ({ data: [successItem(taskUUID)] })
-
-const imageParams = {
-  taskType: 'imageInference',
-  model: 'civitai:1@1',
-  positivePrompt: 'x',
-  width: 512,
-  height: 512,
-}
+import {
+  sleep,
+  waitFor,
+  advance,
+  createServer,
+  transportConfig,
+  conflict,
+  successItem,
+  success,
+  imageParams,
+} from './ws-server'
 
 beforeEach(() => {
   spyOn(Math, 'random').mockReturnValue(0)
@@ -255,6 +99,45 @@ describe('WebSocket reconnect', () => {
     await transport.disconnect()
   })
 
+  it('keeps conflictTaskUUID as an error for a resent read', async () => {
+    const server = createServer()
+    server.onTask((task, deliver, socket) => {
+      if (socket.id === 1) { return }
+      deliver(conflict(task.taskUUID))
+    })
+    const transport = createWebSocketTransport(transportConfig(server))
+    await transport.connect()
+
+    const frames: WsResponse[] = []
+    transport.subscribeToTask('task-1', (frame) => { frames.push(frame) })
+    await transport.sendRequest({ taskType: 'getResponse', taskUUID: 'task-1' })
+    server.drop()
+
+    await waitFor(() => frames.length === 1)
+    expect(server.sentOn('getResponse')).toEqual([1, 2])
+    expect(frames[0]?.error).toBeDefined()
+    await transport.disconnect()
+  })
+
+  it('fails an async text task that may have run instead of sending it twice', async () => {
+    const server = createServer()
+    const transport = createWebSocketTransport(transportConfig(server))
+    await transport.connect()
+
+    const frames: WsResponse[] = []
+    transport.subscribeToTask('task-1', (frame) => { frames.push(frame) })
+    await transport.sendRequest({ taskType: 'textInference', taskUUID: 'task-1', deliveryMethod: 'async' })
+    server.drop()
+
+    await waitFor(() => frames.length === 1)
+    await sleep(1100)
+    expect(server.sentOn('textInference')).toEqual([1])
+    const error = parseApiError(frames[0]!.error)
+    expect(error.retryable).toBe(false)
+    expect(error.message).toContain('getResponse for task-1')
+    await transport.disconnect()
+  })
+
   it('waits a second after the original before resending an async submission', async () => {
     const server = createServer()
     server.onTask((task, deliver, socket) => {
@@ -309,7 +192,10 @@ describe('WebSocket reconnect', () => {
     expect(server.sentOn('imageInference')).toEqual([1])
     const error = parseApiError(frames[0]!.error)
     expect(error.code).toBe('connection')
-    expect(error.message).toContain('may have been processed')
+    expect(error.retryable).toBe(false)
+    expect(error.taskUUID).toBe('task-1')
+    expect(error.message).toContain('may still be running')
+    expect(error.message).toContain('getTaskDetails for task-1')
     await transport.disconnect()
   })
 
@@ -618,6 +504,217 @@ describe('run() over a dropping connection', () => {
     expect(server.sentOn('imageInference')).toEqual([1, server.sockets.length])
 
     jest.useRealTimers()
+    await client.disconnect()
+  })
+})
+
+describe('connecting on the first request', () => {
+  const answerEverything = (server: ReturnType<typeof createServer>) => {
+    server.onTask((task, deliver) => {
+      deliver(task.taskType === 'imageInference'
+        ? { data: [{ taskType: 'imageInference', taskUUID: task.taskUUID }] }
+        : success(task.taskUUID))
+    })
+  }
+
+  const clientOn = async (server: ReturnType<typeof createServer>) => createClient({
+    apiKey: 'test',
+    dependencies: { WebSocket: server.WebSocket },
+    retryDelay: 10,
+    timeout: 3000,
+  })
+
+  it('connects when run() is called before connect()', async () => {
+    const server = createServer()
+    answerEverything(server)
+    const client = await clientOn(server)
+
+    const results = await client.run(imageParams as never)
+
+    expect((results[0] as Record<string, unknown>).imageURL).toBe('https://example.com/img.jpg')
+    expect(server.sockets).toHaveLength(1)
+    await client.disconnect()
+  })
+
+  it('opens one socket for requests made at the same time', async () => {
+    const server = createServer()
+    answerEverything(server)
+    const client = await clientOn(server)
+
+    const first = client.run(imageParams as never)
+    const second = client.run(imageParams as never)
+    const read = client.getResponse({ taskUUID: 'task-1' } as never)
+    await Promise.all([first, second, read])
+
+    expect(server.sockets).toHaveLength(1)
+    expect(server.log.filter((entry) => entry.endsWith(':auth'))).toEqual(['s1:auth'])
+    await client.disconnect()
+  })
+
+  it('connects again for a request after disconnect()', async () => {
+    const server = createServer()
+    answerEverything(server)
+    const client = await clientOn(server)
+    await client.connect()
+    await client.disconnect()
+
+    await client.run(imageParams as never)
+
+    expect(server.sockets).toHaveLength(2)
+    await client.disconnect()
+  })
+
+  it('keeps the open socket when connect() is called again', async () => {
+    const server = createServer()
+    const client = await clientOn(server)
+
+    await client.connect()
+    await client.connect()
+
+    expect(server.sockets).toHaveLength(1)
+    await client.disconnect()
+  })
+
+  it('still reconnects after connect() replaced a reconnect that was opening', async () => {
+    const server = createServer()
+    answerEverything(server)
+    const client = await clientOn(server)
+    await client.connect()
+    server.state.authDelay = 50
+    server.drop()
+    await waitFor(() => server.log.includes('s2:auth'))
+
+    await client.connect()
+    server.state.authDelay = 1
+    await waitFor(() => server.log.includes('s3:auth-ok'))
+    server.drop()
+
+    await waitFor(() => server.log.includes('s4:auth-ok'))
+    await client.run(imageParams as never)
+    expect(server.sentOn('imageInference')).toEqual([4])
+    await client.disconnect()
+  })
+
+  it('shares the attempt with connect() called at the same time', async () => {
+    const server = createServer()
+    answerEverything(server)
+    const client = await clientOn(server)
+
+    await Promise.all([client.connect(), client.run(imageParams as never)])
+
+    expect(server.sockets).toHaveLength(1)
+    await client.disconnect()
+  })
+
+  it('completes when connect() is called while its first connection opens', async () => {
+    const server = createServer()
+    answerEverything(server)
+    const client = await clientOn(server)
+
+    server.state.authDelay = 50
+    const running = client.run(imageParams as never)
+    await waitFor(() => server.log.includes('s1:auth'))
+    await client.connect()
+    await running
+
+    expect(server.sockets).toHaveLength(1)
+    expect(server.sentOn('imageInference')).toEqual([1])
+    await client.disconnect()
+  })
+
+  it('rejects instead of hanging when disconnect() is called while its first connection opens', async () => {
+    const server = createServer()
+    answerEverything(server)
+    const client = await clientOn(server)
+
+    server.state.authDelay = 50
+    const running = client.run(imageParams as never).catch((caught: unknown) => caught)
+    await waitFor(() => server.log.includes('s1:auth'))
+    await client.disconnect()
+    const error = await running as RunwareError
+
+    expect(error.code).toBe('connection')
+    expect(error.message).toBe('Client disconnected')
+  })
+
+  it('waits for a reconnect under way instead of opening another socket', async () => {
+    const server = createServer()
+    answerEverything(server)
+    const client = await clientOn(server)
+    await client.connect()
+    server.state.authDelay = 20
+    server.drop()
+    await sleep(0)
+
+    await client.run(imageParams as never)
+
+    expect(server.sockets).toHaveLength(2)
+    expect(server.sentOn('imageInference')).toEqual([2])
+    await client.disconnect()
+  })
+})
+
+describe('timeouts over WebSocket', () => {
+  const silentClient = async () => {
+    const server = createServer()
+    const client = await createClient({
+      apiKey: 'test',
+      dependencies: { WebSocket: server.WebSocket },
+      retryDelay: 10,
+      timeout: 3000,
+    })
+    return client
+  }
+
+  it('reports a sync task that timed out as one that may still be running', async () => {
+    const client = await silentClient()
+
+    const error = await client.run({ ...imageParams, taskUUID: 'task-1', deliveryMethod: 'sync' } as never, { timeout: 50 })
+      .catch((caught: unknown) => caught) as RunwareError
+
+    expect(error.code).toBe('timeout')
+    expect(error.retryable).toBe(false)
+    expect(error.taskUUID).toBe('task-1')
+    expect(error.message).toContain('getTaskDetails for task-1')
+    await client.disconnect()
+  })
+
+  it('reports an async task with no ACK as one that may still be running', async () => {
+    const server = createServer()
+    const client = await createClient({
+      apiKey: 'test',
+      dependencies: { WebSocket: server.WebSocket },
+      retryDelay: 10,
+    })
+    jest.useFakeTimers()
+    const connecting = client.connect()
+    await advance(10, 1)
+    await connecting
+
+    let outcome: unknown
+    client.run({ ...imageParams, taskUUID: 'task-1' } as never).then(
+      (results) => { outcome = results },
+      (error: Error) => { outcome = error },
+    )
+    await advance(31_000)
+
+    const error = outcome as RunwareError
+    expect(error.message).toContain('ACK not received for task task-1')
+    expect(error.retryable).toBe(false)
+    expect(error.message).toContain('getResponse for task-1')
+
+    jest.useRealTimers()
+    await client.disconnect()
+  })
+
+  it('keeps a read that timed out as retryable', async () => {
+    const client = await silentClient()
+
+    const error = await client.modelSearch({ search: 'x' } as never, { timeout: 50 })
+      .catch((caught: unknown) => caught) as RunwareError
+
+    expect(error.code).toBe('timeout')
+    expect(error.retryable).toBe(true)
     await client.disconnect()
   })
 })

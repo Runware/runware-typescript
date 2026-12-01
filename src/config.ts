@@ -1,8 +1,8 @@
-import type { SDKConfig, RuntimeDependencies } from './types/sdk'
-import type { WebSocketConstructor } from './types/transport'
+import type { SDKConfig, RuntimeDependencies } from './types/sdk.js'
+import type { WebSocketConstructor } from './types/transport.js'
 
-import { createLogger } from './logger'
-import { createRunwareError } from './errors'
+import { createLogger } from './logger.js'
+import { createRunwareError } from './errors.js'
 
 export const DEFAULT_CONFIG: Partial<SDKConfig> = {
   transport: 'websocket',

@@ -2,8 +2,8 @@
  * Public-API exception: RunwareError is a class so users can use the JS-idiomatic
  * `err instanceof RunwareError` for narrowing.
  */
-import { models } from './types/task-map'
-import { getDocsUrlForModel } from './validate'
+import { models } from './types/task-map.js'
+import { getDocsUrlForModel } from './validate.js'
 
 export type ErrorCode =
   | 'validation'
@@ -346,7 +346,7 @@ export const parseApiError = (raw: unknown, context?: ErrorContext): RunwareErro
       return obj
     })()
 
-  return createRunwareError(
+  const error = createRunwareError(
     (first.code as string) ?? 'unknown',
     (first.message as string) ?? 'An unknown API error occurred',
     {
@@ -356,6 +356,9 @@ export const parseApiError = (raw: unknown, context?: ErrorContext): RunwareErro
       model: (first.model as string | undefined) ?? context?.model,
     },
   )
+  // Set by the SDK's own frames for a task that may have run, never by the API.
+  if (first.retryable === false) { error.retryable = false }
+  return error
 }
 
 export const isRunwareError = (error: unknown): error is RunwareError =>

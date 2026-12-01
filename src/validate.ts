@@ -1,7 +1,7 @@
-import type { SDKConfig, TaskPayload } from './types/sdk'
+import type { SDKConfig, TaskPayload } from './types/sdk.js'
 
-import { SCHEMAS_BASE_URL } from './constants'
-import { createRunwareError } from './errors'
+import { SCHEMAS_BASE_URL } from './constants.js'
+import { createRunwareError } from './errors.js'
 
 type ValidateFunction = {
   (data: unknown): boolean

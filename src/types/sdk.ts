@@ -1,5 +1,5 @@
-import type { WebSocketConstructor } from './transport'
-import type { Logger, LogSink } from '../logger'
+import type { WebSocketConstructor } from './transport.js'
+import type { Logger, LogSink } from '../logger.js'
 
 export type TransportType = 'websocket' | 'rest'
 

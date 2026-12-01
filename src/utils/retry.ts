@@ -1,9 +1,10 @@
-import type { RetryStrategy } from '../types/sdk'
+import type { RetryStrategy } from '../types/sdk.js'
 
 type RetryOptions = {
   maxRetries: number
   retryDelay: number
   retryStrategy?: RetryStrategy | undefined
+  minDelay?: number | undefined
   shouldRetry?: ((error: unknown) => boolean) | undefined
   onRetry?: ((error: unknown, attempt: number, delayMs: number) => void) | undefined
   signal?: AbortSignal | undefined
@@ -52,6 +53,7 @@ export const withRetry = async <T>(fn: () => Promise<T>, options: RetryOptions):
     maxRetries,
     retryDelay,
     retryStrategy = 'exponential',
+    minDelay = 0,
     shouldRetry = () => false,
     onRetry,
     signal,
@@ -69,7 +71,7 @@ export const withRetry = async <T>(fn: () => Promise<T>, options: RetryOptions):
         break
       }
 
-      const delay = calculateRetryDelay(attempt, retryDelay, retryStrategy)
+      const delay = Math.max(calculateRetryDelay(attempt, retryDelay, retryStrategy), minDelay)
 
       if (onRetry) {
         onRetry(error, attempt + 1, delay)

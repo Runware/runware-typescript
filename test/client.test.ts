@@ -22,6 +22,7 @@ const createMockTransport = () => {
   const transport: WebSocketTransport = {
     type: 'websocket',
     connect: vi.fn().mockResolvedValue(undefined),
+    ensureConnected: vi.fn().mockResolvedValue(undefined),
     disconnect: vi.fn().mockResolvedValue(undefined),
     isConnected: vi.fn().mockReturnValue(true),
     getSessionId: vi.fn().mockReturnValue('test-session'),
@@ -426,7 +427,7 @@ describe('REST transport sendRequest', () => {
       dependencies: { fetch: mockFetch as unknown as typeof fetch },
     })
 
-    const result = await transport.sendRequest([{ taskType: 'imageInference', taskUUID: 't1', model: 'x' }]) as any
+    const result = await transport.sendRequest([{ taskType: 'getResponse', taskUUID: 't1' }]) as any
     expect(calls).toBe(3)
     expect(result.data[0].imageURL).toBe('x.jpg')
   })
@@ -474,11 +475,11 @@ describe('REST transport sendRequest', () => {
     expect(error.retryable).toBe(false)
   })
 
-  it('still retries any other 504', async () => {
+  it('still retries any other 504 on a task it can send again', async () => {
     const mockFetch = gatewayTimeout('timeoutProvider')
     const transport = await createTransportWith(mockFetch)
 
-    await expect(transport.sendRequest([{ taskType: 'imageInference', taskUUID: 't1', model: 'x' }]))
+    await expect(transport.sendRequest([{ taskType: 'getResponse', taskUUID: 't1' }]))
       .rejects.toThrow('timeoutProvider message')
     expect(mockFetch).toHaveBeenCalledTimes(4)
   })
@@ -562,6 +563,477 @@ describe('REST transport sendRequest', () => {
   })
 })
 
+describe('REST transport: what it sends again', () => {
+  const createTransport = async (mockFetch: unknown, overrides: Record<string, unknown> = {}) => {
+    const { createRestTransport } = await import('../src/transport/rest')
+    const { createLogger } = await import('../src/logger')
+    const retries: string[] = []
+    const transport = createRestTransport({
+      apiKey: 'k',
+      wsBaseUrl: 'wss://ws.test.com',
+      httpBaseUrl: 'https://api.test.com',
+      serverlessBaseUrl: 'https://serverless.test.com',
+      transport: 'rest',
+      timeout: 20,
+      pollTimeout: 5000,
+      authTimeout: 5000,
+      maxRetries: 3,
+      retryDelay: 1,
+      retryStrategy: 'linear',
+      maxReconnectAttempts: Infinity,
+      debug: false,
+      log: createLogger(true, (entry) => {
+        if (entry.category === 'retry') { retries.push(entry.message) }
+      }),
+      dependencies: { fetch: mockFetch as unknown as typeof fetch },
+      ...overrides,
+    })
+    return { transport, retries }
+  }
+
+  const hangUntilAborted = async (_url: unknown, init: unknown) => new Promise((_, reject) => {
+    const signal = (init as RequestInit).signal
+    signal?.addEventListener('abort', () => {
+      const error = new Error('aborted')
+      error.name = 'AbortError'
+      reject(error)
+    })
+  })
+
+  const respond = (status: number, body: unknown) => ({
+    ok: status < 400,
+    status,
+    statusText: String(status),
+    json: async () => body,
+  })
+
+  const failureOf = async (sending: Promise<unknown>): Promise<any> => {
+    return sending.catch((caught: unknown) => caught)
+  }
+
+  const conflict = (taskUUID: string) => ({ code: 'conflictTaskUUID', message: 'Conflicting taskUUID', taskUUID })
+
+  const syncTask = {
+    taskType: 'imageInference', taskUUID: 's1', model: 'x', deliveryMethod: 'sync',
+  }
+  const asyncTask = {
+    taskType: 'imageInference', taskUUID: 'a1', model: 'x', deliveryMethod: 'async',
+  }
+  const readTask = { taskType: 'getResponse', taskUUID: 'r1' }
+
+  const bunRefused = () => Object.assign(new Error('Unable to connect'), { code: 'ConnectionRefused' })
+
+  describe('a task that may run twice', () => {
+    it('is not sent again after its own timeout, and the error names it', async () => {
+      const mockFetch = vi.fn().mockImplementation(hangUntilAborted)
+      const { transport } = await createTransport(mockFetch)
+
+      const error = await failureOf(transport.sendRequest([syncTask]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+      expect(error.code).toBe('timeout')
+      expect(error.retryable).toBe(false)
+      expect(error.taskUUID).toBe('s1')
+      expect(error.taskType).toBe('imageInference')
+      expect(error.message).toMatch(/^REST request timed out after 20ms\. The task may still be running/)
+      expect(error.message).toContain('getTaskDetails for s1')
+    })
+
+    it('counts a task with no deliveryMethod as sync, which the server defaults to', async () => {
+      const mockFetch = vi.fn().mockImplementation(hangUntilAborted)
+      const { transport } = await createTransport(mockFetch)
+
+      await transport.sendRequest([{ taskType: 'imageUpload', taskUUID: 'u1', image: 'x' }]).catch(() => {})
+
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+    })
+
+    it.each(['textInference', 'audioInference'])('counts an async %s as one, since the server runs a repeat again', async (taskType) => {
+      const mockFetch = vi.fn().mockImplementation(hangUntilAborted)
+      const { transport } = await createTransport(mockFetch)
+
+      const error = await failureOf(transport.sendRequest([{ ...asyncTask, taskType }]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+      expect(error.retryable).toBe(false)
+    })
+
+    it('is not sent again after a 5xx with no body, whose outcome is unknown', async () => {
+      const mockFetch = vi.fn().mockResolvedValue(respond(502, null))
+      const { transport } = await createTransport(mockFetch)
+
+      const error = await failureOf(transport.sendRequest([syncTask]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+      expect(error.retryable).toBe(false)
+      expect(error.taskUUID).toBe('s1')
+    })
+
+    it('is not sent again after a timeout the server reports, and the error says so', async () => {
+      const mockFetch = vi.fn().mockResolvedValue(respond(504, {errors: [{ code: 'failedProviderTimeout', message: 'Provider timed out' }]}))
+      const { transport } = await createTransport(mockFetch)
+
+      const error = await failureOf(transport.sendRequest([syncTask]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+      expect(error.code).toBe('timeout')
+      expect(error.retryable).toBe(false)
+      expect(error.message).toContain('getTaskDetails for s1')
+    })
+
+    it('keeps a failure the server reports as is, since the task has ended', async () => {
+      const mockFetch = vi.fn().mockResolvedValue(respond(502, {errors: [{ code: 'providerBadGateway', message: 'bad gateway' }]}))
+      const { transport } = await createTransport(mockFetch)
+
+      const error = await failureOf(transport.sendRequest([syncTask]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+      expect(error.message).toBe('bad gateway')
+      expect(error.retryable).toBe(true)
+    })
+
+    it('is not sent again after a network error that may have come after sending', async () => {
+      const failure = new TypeError('fetch failed', { cause: Object.assign(new Error('socket hang up'), { code: 'ECONNRESET' }) })
+      const mockFetch = vi.fn().mockRejectedValue(failure)
+      const { transport } = await createTransport(mockFetch)
+
+      const error = await failureOf(transport.sendRequest([syncTask]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+      expect(error.code).toBe('connection')
+      expect(error.retryable).toBe(false)
+      expect(error.message).toMatch(/^The connection to the API failed: socket hang up\. The task may still/)
+      expect(error.cause).toBe(failure)
+    })
+
+    it('makes the whole batch one when any task in it is', async () => {
+      const mockFetch = vi.fn().mockImplementation(hangUntilAborted)
+      const { transport } = await createTransport(mockFetch)
+
+      const error = await failureOf(transport.sendRequest([asyncTask, syncTask]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+      expect(error.taskUUID).toBeUndefined()
+      expect(error.message).toContain('Read its result with getResponse or getTaskDetails for a1, s1.')
+    })
+
+    it.each([408, 429])('is sent again after a %i, which the server refused', async (status) => {
+      const mockFetch = vi.fn()
+        .mockResolvedValueOnce(respond(status, { errors: [{ code: 'refused', message: 'refused' }] }))
+        .mockResolvedValue(respond(200, { data: [{ taskUUID: 's1', imageURL: 'x.jpg' }] }))
+      const { transport } = await createTransport(mockFetch)
+
+      const result = await transport.sendRequest([syncTask]) as any
+
+      expect(mockFetch).toHaveBeenCalledTimes(2)
+      expect(result.data[0].imageURL).toBe('x.jpg')
+    })
+
+    const notSent = [
+      ['Bun', bunRefused()],
+      ['Node, refused', new TypeError('fetch failed', { cause: Object.assign(new Error('refused'), { code: 'ECONNREFUSED' }) })],
+      ['Node, DNS', new TypeError('fetch failed', { cause: Object.assign(new Error('dns'), { code: 'ENOTFOUND' }) })],
+      ['Node, DNS retry', new TypeError('fetch failed', { cause: Object.assign(new Error('dns'), { code: 'EAI_AGAIN' }) })],
+      ['Node, no route', new TypeError('fetch failed', { cause: Object.assign(new Error('net'), { code: 'ENETUNREACH' }) })],
+      ['Node, no host', new TypeError('fetch failed', { cause: Object.assign(new Error('host'), { code: 'EHOSTUNREACH' }) })],
+      ['Node, connect timeout', new TypeError('fetch failed', { cause: Object.assign(new Error('slow'), { code: 'UND_ERR_CONNECT_TIMEOUT' }) })],
+    ] as const
+
+    it.each(notSent)('is sent again when the connection never opened (%s)', async (_runtime, failure) => {
+      const mockFetch = vi.fn()
+        .mockRejectedValueOnce(failure)
+        .mockResolvedValue(respond(200, { data: [{ taskUUID: 's1', imageURL: 'x.jpg' }] }))
+      const { transport } = await createTransport(mockFetch)
+
+      await transport.sendRequest([syncTask])
+
+      expect(mockFetch).toHaveBeenCalledTimes(2)
+    })
+
+    it('reports a connection that never opened as retryable, since nothing ran', async () => {
+      const mockFetch = vi.fn().mockRejectedValue(bunRefused())
+      const { transport } = await createTransport(mockFetch)
+
+      const error = await failureOf(transport.sendRequest([syncTask]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(4)
+      expect(error.code).toBe('connection')
+      expect(error.retryable).toBe(true)
+      expect(error.message).not.toContain('getTaskDetails')
+    })
+    it('marks a body that stopped arriving as a connection failure', async () => {
+      const mockFetch = vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        statusText: '200',
+        json: async () => { throw new TypeError('terminated') },
+      })
+      const { transport } = await createTransport(mockFetch)
+
+      const error = await failureOf(transport.sendRequest([syncTask]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+      expect(error.code).toBe('connection')
+      expect(error.retryable).toBe(false)
+      expect(error.taskUUID).toBe('s1')
+    })
+
+    it('keeps a body that is not JSON as a parse error', async () => {
+      const mockFetch = vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        statusText: '200',
+        json: async () => { throw new SyntaxError('Unexpected token <') },
+      })
+      const { transport } = await createTransport(mockFetch)
+
+      const error = await failureOf(transport.sendRequest([syncTask]))
+
+      expect(error.message).toContain('Failed to parse JSON response (HTTP 200)')
+    })
+
+    it('is sent again when Bun reports a cached DNS failure', async () => {
+      const failure = Object.assign(new Error('Was there a typo in the url or port?'), { code: 'FailedToOpenSocket' })
+      const mockFetch = vi.fn()
+        .mockRejectedValueOnce(failure)
+        .mockResolvedValue(respond(200, { data: [{ taskUUID: 's1' }] }))
+      const { transport } = await createTransport(mockFetch)
+
+      await transport.sendRequest([syncTask])
+
+      expect(mockFetch).toHaveBeenCalledTimes(2)
+    })
+
+    it.each([521,
+      522,
+      523,
+      525,
+      526])('is sent again after a %i, which never reached the API', async (status) => {
+      const mockFetch = vi.fn()
+        .mockResolvedValueOnce(respond(status, null))
+        .mockResolvedValue(respond(200, { data: [{ taskUUID: 's1' }] }))
+      const { transport } = await createTransport(mockFetch)
+
+      await transport.sendRequest([syncTask])
+
+      expect(mockFetch).toHaveBeenCalledTimes(2)
+    })
+
+    it('does not report a request that never reached the API on any attempt as running', async () => {
+      const mockFetch = vi.fn().mockResolvedValue(respond(521, null))
+      const { transport } = await createTransport(mockFetch)
+
+      const error = await failureOf(transport.sendRequest([syncTask]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(4)
+      expect(error.message).toBe('HTTP 521: 521')
+      expect(error.taskUUID).toBeUndefined()
+    })
+
+    it.each([520, 524])('is not sent again after a %i, which may come after the API took it', async (status) => {
+      const mockFetch = vi.fn().mockResolvedValue(respond(status, null))
+      const { transport } = await createTransport(mockFetch)
+
+      const error = await failureOf(transport.sendRequest([syncTask]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+      expect(error.retryable).toBe(false)
+    })
+  })
+
+  describe('a task that can be sent again', () => {
+    it.each(['getResponse',
+      'getTaskDetails',
+      'modelSearch',
+      'accountManagement'])('sends a %s again after its timeout', async (taskType) => {
+      const mockFetch = vi.fn()
+        .mockImplementationOnce(hangUntilAborted)
+        .mockResolvedValue(respond(200, { data: [{ taskUUID: 'r1' }] }))
+      const { transport, retries } = await createTransport(mockFetch)
+
+      await transport.sendRequest([{ taskType, taskUUID: 'r1' }])
+
+      expect(mockFetch).toHaveBeenCalledTimes(2)
+      expect(retries).toEqual(['Retrying after timeout, attempt 1/3 in 1ms'])
+    })
+
+    it('sends a read again after a network error in Bun', async () => {
+      const mockFetch = vi.fn()
+        .mockRejectedValueOnce(bunRefused())
+        .mockResolvedValue(respond(200, { data: [{ taskUUID: 'r1' }] }))
+      const { transport } = await createTransport(mockFetch)
+
+      await transport.sendRequest([readTask])
+
+      expect(mockFetch).toHaveBeenCalledTimes(2)
+    })
+
+    it('sends an async submission again after a timeout and takes conflictTaskUUID as its ACK', async () => {
+      const mockFetch = vi.fn()
+        .mockImplementationOnce(hangUntilAborted)
+        .mockResolvedValue(respond(400, { errors: [conflict('a1')] }))
+      const { transport } = await createTransport(mockFetch, { retryDelay: 0 })
+
+      const result = await transport.sendRequest([asyncTask]) as any
+
+      expect(mockFetch).toHaveBeenCalledTimes(2)
+      expect(result).toEqual({ data: [{ taskType: 'imageInference', taskUUID: 'a1' }] })
+    }, 5000)
+
+    it('keeps the reply\'s own rows next to the ACK for a conflict', async () => {
+      const mockFetch = vi.fn()
+        .mockImplementationOnce(hangUntilAborted)
+        .mockResolvedValue(respond(200, {
+          data: [{ taskType: 'imageInference', taskUUID: 'a2' }],
+          errors: [conflict('a1')],
+        }))
+      const { transport } = await createTransport(mockFetch, { retryDelay: 0 })
+
+      const result = await transport.sendRequest([asyncTask, { ...asyncTask, taskUUID: 'a2' }]) as any
+
+      expect(result).toEqual({
+        data: [
+          { taskType: 'imageInference', taskUUID: 'a2' }, { taskType: 'imageInference', taskUUID: 'a1' },
+        ],
+      })
+    }, 5000)
+
+    it('waits at least 1s before sending an async submission again, also in a batch with a read', async () => {
+      const mockFetch = vi.fn()
+        .mockImplementationOnce(hangUntilAborted)
+        .mockResolvedValue(respond(200, { data: [{ taskType: 'imageInference', taskUUID: 'a1' }] }))
+      const { transport, retries } = await createTransport(mockFetch, { retryDelay: 0 })
+
+      await transport.sendRequest([readTask, asyncTask])
+
+      expect(retries).toEqual(['Retrying after timeout, attempt 1/3 in 1000ms'])
+    }, 5000)
+
+    it('says an async submission may be running when every resend failed', async () => {
+      const mockFetch = vi.fn()
+        .mockImplementationOnce(hangUntilAborted)
+        .mockResolvedValue(respond(429, { errors: [{ code: 'rateLimitExceeded', message: 'slow down' }] }))
+      const { transport } = await createTransport(mockFetch, { retryDelay: 0 })
+
+      const error = await failureOf(transport.sendRequest([asyncTask]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(4)
+      expect(error.retryable).toBe(false)
+      expect(error.taskUUID).toBe('a1')
+      expect(error.message).toContain('getResponse for a1')
+    }, 10000)
+
+    it('keeps an async submission that never reached the API as retryable', async () => {
+      const mockFetch = vi.fn()
+        .mockResolvedValue(respond(429, { errors: [{ code: 'rateLimitExceeded', message: 'slow down' }] }))
+      const { transport } = await createTransport(mockFetch, { retryDelay: 0 })
+
+      const error = await failureOf(transport.sendRequest([asyncTask]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(4)
+      expect(error.retryable).toBe(true)
+      expect(error.message).toBe('slow down')
+    }, 10000)
+
+    it('keeps a read that failed every time as retryable', async () => {
+      const mockFetch = vi.fn()
+        .mockImplementationOnce(hangUntilAborted)
+        .mockResolvedValue(respond(429, { errors: [{ code: 'rateLimitExceeded', message: 'slow down' }] }))
+      const { transport } = await createTransport(mockFetch)
+
+      const error = await failureOf(transport.sendRequest([readTask]))
+
+      expect(error.retryable).toBe(true)
+      expect(error.message).toBe('slow down')
+    })
+
+    it('reports how many attempts a timeout took', async () => {
+      const mockFetch = vi.fn().mockImplementation(hangUntilAborted)
+      const { transport } = await createTransport(mockFetch)
+
+      const error = await failureOf(transport.sendRequest([readTask]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(4)
+      expect(error.message).toBe('REST request timed out after 20ms (gave up after 4 attempts)')
+      expect(error.retryable).toBe(true)
+    })
+
+    it('reports an abort during the wait before a resend as an abort', async () => {
+      const controller = new AbortController()
+      const mockFetch = vi.fn().mockImplementation(hangUntilAborted)
+      const { transport } = await createTransport(mockFetch, { retryDelay: 0 })
+
+      const pending = failureOf(transport.sendRequest([asyncTask], { signal: controller.signal }))
+      setTimeout(() => controller.abort(), 200)
+      const error = await pending
+
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+      expect(error.code).toBe('aborted')
+    }, 5000)
+  })
+
+  describe('a conflictTaskUUID that stays an error', () => {
+    it('on the first attempt: the caller reused a taskUUID', async () => {
+      const mockFetch = vi.fn().mockResolvedValue(respond(400, { errors: [conflict('a1')] }))
+      const { transport } = await createTransport(mockFetch)
+
+      await expect(transport.sendRequest([asyncTask])).rejects.toThrow('Conflicting taskUUID')
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+    })
+
+    it('in a 200 reply to the first attempt', async () => {
+      const body = { data: [], errors: [conflict('a1')] }
+      const mockFetch = vi.fn().mockResolvedValue(respond(200, body))
+      const { transport } = await createTransport(mockFetch)
+
+      expect(await transport.sendRequest([asyncTask])).toEqual(body)
+    })
+
+    it.each([
+      ['a 429', respond(429, { errors: [{ code: 'rateLimitExceeded', message: 'slow down' }] })], ['a connection that never opened', bunRefused()],
+    ])('after %s, which never reached the server', async (_first, failure) => {
+      const first = failure instanceof Error
+        ? vi.fn().mockRejectedValueOnce(failure)
+        : vi.fn().mockResolvedValueOnce(failure)
+      const mockFetch = first.mockResolvedValue(respond(400, { errors: [conflict('a1')] }))
+      const { transport } = await createTransport(mockFetch, { retryDelay: 0 })
+
+      await expect(transport.sendRequest([asyncTask])).rejects.toThrow('Conflicting taskUUID')
+      expect(mockFetch).toHaveBeenCalledTimes(2)
+    }, 5000)
+
+    it('when another error comes with it', async () => {
+      const mockFetch = vi.fn()
+        .mockImplementationOnce(hangUntilAborted)
+        .mockResolvedValue(respond(400, {errors: [conflict('a1'), { code: 'invalidWidth', message: 'Invalid width', taskUUID: 'a2' }]}))
+      const { transport } = await createTransport(mockFetch, { retryDelay: 0 })
+
+      await expect(transport.sendRequest([asyncTask, { ...asyncTask, taskUUID: 'a2' }]))
+        .rejects.toThrow('Conflicting taskUUID')
+    }, 5000)
+
+    it('when the reply carries no error at all', async () => {
+      const mockFetch = vi.fn()
+        .mockImplementationOnce(hangUntilAborted)
+        .mockResolvedValue(respond(400, { errors: [] }))
+      const { transport } = await createTransport(mockFetch, { retryDelay: 0 })
+
+      const outcome = await transport.sendRequest([asyncTask]).then(() => 'resolved', () => 'rejected')
+
+      expect(outcome).toBe('rejected')
+    }, 5000)
+
+    it('for a task that is not an async submission', async () => {
+      const mockFetch = vi.fn()
+        .mockImplementationOnce(hangUntilAborted)
+        .mockResolvedValue(respond(400, { errors: [conflict('r1')] }))
+      const { transport } = await createTransport(mockFetch)
+
+      await expect(transport.sendRequest([readTask])).rejects.toThrow('Conflicting taskUUID')
+    })
+  })
+})
+
 describe('createClient surface', () => {
   it('exposes both getTaskDetails and getResponse as distinct methods', async () => {
     const { createClient } = await import('../src/index')
@@ -596,6 +1068,41 @@ describe('createClient surface', () => {
     const sentBody = JSON.parse((mockFetch.mock.calls[0]?.[1] as any).body)
     expect(sentBody[0].taskType).toBe('getTaskDetails')
     expect(sentBody[0].taskUUID).toBe('t1')
+  })
+})
+
+describe('run() timeout over REST', () => {
+  const hangUntilAborted = vi.fn().mockImplementation(async (_url, init: RequestInit) => {
+    return new Promise((_, reject) => {
+      init.signal?.addEventListener('abort', () => {
+        const error = new Error('aborted')
+        error.name = 'AbortError'
+        reject(error)
+      })
+    })
+  })
+
+  it('bounds a sync request by the per-call timeout, not config.timeout', async () => {
+    const { createClient } = await import('../src/index')
+    const client = await createClient({
+      apiKey: 'test',
+      transport: 'rest',
+      timeout: 60000,
+      maxRetries: 0,
+      dependencies: { fetch: hangUntilAborted as any },
+    })
+
+    const start = Date.now()
+    const error = await client.run({
+      taskType: 'imageInference',
+      model: 'civitai:1@1',
+      positivePrompt: 'x',
+      deliveryMethod: 'sync',
+    } as any, { timeout: 50 }).catch((caught: unknown) => caught) as any
+
+    expect(error.code).toBe('timeout')
+    expect(error.message).toContain('50ms')
+    expect(Date.now() - start).toBeLessThan(2000)
   })
 })
 
@@ -635,13 +1142,17 @@ describe('per-poll timeout budget propagation', () => {
     })
 
     const start = Date.now()
-    await expect(client.run({
+    const error = await client.run({
       taskType: 'imageInference',
       taskUUID: 't-budget',
       model: 'civitai:1@1',
       positivePrompt: 'x',
       deliveryMethod: 'async',
-    } as any)).rejects.toThrow('Polling timed out after 1200ms with 1 task(s) still processing')
+    } as any).catch((caught: unknown) => caught) as any
+    expect(error.message).toContain('Polling timed out after 1200ms with 1 task(s) still processing')
+    expect(error.retryable).toBe(false)
+    expect(error.taskUUID).toBe('t-budget')
+    expect(error.message).toContain('getResponse for t-budget')
     const elapsed = Date.now() - start
 
     // Without the fix the inner sendRequest would block ~60s before its own

@@ -1,8 +1,8 @@
-import type { SDKConfig, TaskPayload } from './types/sdk'
-import type { TextStream, TextStreamChunk, TextStreamResult } from './types/stream'
+import type { SDKConfig, TaskPayload } from './types/sdk.js'
+import type { TextStream, TextStreamChunk, TextStreamResult } from './types/stream.js'
 
-import { createRunwareError, parseApiError } from './errors'
-import { userAgent } from './user-agent'
+import { createRunwareError, parseApiError } from './errors.js'
+import { userAgent } from './user-agent.js'
 
 export type { TextStream, TextStreamChunk, TextStreamResult }
 

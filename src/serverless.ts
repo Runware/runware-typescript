@@ -1,16 +1,16 @@
-import type { SDKConfig } from './types/sdk'
+import type { SDKConfig } from './types/sdk.js'
 import type {
   GetTaskOptions,
   InvokeOptions,
   InvokeParams,
   ServerlessTask,
   TaskStatus,
-} from './types/serverless'
+} from './types/serverless.js'
 
-import { createRunwareError, isRunwareError } from './errors'
-import { userAgent } from './user-agent'
-import { calculateRetryDelay } from './utils/retry'
-import { generateUUID } from './utils/uuid'
+import { createRunwareError, isRunwareError } from './errors.js'
+import { userAgent } from './user-agent.js'
+import { calculateRetryDelay } from './utils/retry.js'
+import { generateUUID } from './utils/uuid.js'
 
 const APP_ID_PATTERN = /^[a-z][a-z0-9-]{4,28}[a-z0-9]$/
 const ENDPOINT_PATH_PATTERN = /^[a-z]([a-z0-9-]{0,62}[a-z0-9])?(\/[a-z]([a-z0-9-]{0,62}[a-z0-9])?)*$/

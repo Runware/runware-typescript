@@ -116,4 +116,22 @@ describe('withRetry', () => {
     expect(onRetry).toHaveBeenCalledWith(expect.any(Error), 1, expect.any(Number))
     expect(onRetry).toHaveBeenCalledWith(expect.any(Error), 2, expect.any(Number))
   })
+
+  it('never waits less than minDelay between attempts', async () => {
+    const onRetry = vi.fn()
+    const fn = vi.fn()
+      .mockRejectedValueOnce(new Error('fail'))
+      .mockResolvedValue('ok')
+
+    await withRetry(fn, {
+      maxRetries: 1,
+      retryDelay: 1,
+      retryStrategy: 'linear',
+      minDelay: 30,
+      shouldRetry: () => true,
+      onRetry,
+    })
+
+    expect(onRetry).toHaveBeenCalledWith(expect.any(Error), 1, 30)
+  })
 })

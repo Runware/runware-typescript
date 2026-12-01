@@ -25,7 +25,7 @@ Generate an image in five lines:
 import { createClient } from '@runware/sdk'
 
 const client = await createClient({ apiKey: process.env.RUNWARE_API_KEY ?? 'your-api-key' })
-await client.connect() // required for the default WebSocket transport — skip for REST
+// Over the default WebSocket transport, the first request connects.
 
 const images = await client.run({
   model: 'runware:400@1',
@@ -201,7 +201,7 @@ const client = await createClient({
   transport: 'websocket', // default
 })
 
-await client.connect()
+await client.connect() // optional: the first request connects too
 
 // Persistent connection — low latency for multiple operations
 const images = await client.run({ model: 'runware:400@1', positivePrompt: '...' })
@@ -210,7 +210,7 @@ const videos = await client.run({ model: 'google:3@3', positivePrompt: '...', wi
 await client.disconnect()
 ```
 
-WebSocket connections are automatically recovered on network interruptions. Requests made while the connection is down wait for it to come back. After a reconnect, the SDK sends again any read or async request that had no reply yet. A synchronous request that may already have run fails with a `connection` error instead of being sent twice.
+WebSocket connections are automatically recovered on network interruptions. Requests made while the connection is down wait for it to come back. After a reconnect, the SDK sends again any read, and any async request the API refuses to run twice, that had no reply yet. A request that may already have run (sync tasks, uploads, async text and audio) fails with a `connection` error and `retryable: false` instead of being sent twice.
 
 Call `client.disconnect()` to close the connection cleanly. This also stops any in-flight reconnect attempts — subsequent `connect()` calls re-enable reconnection.
 
@@ -321,7 +321,7 @@ const images = await client.run({
 })
 ```
 
-Error items fire `onResult` **before** the promise rejects — so when a per-result runtime failure happens (provider hiccup, content moderation flagging one of several outputs, etc.), you still see the successful results via callback before the promise rejects with the failure. Same behaviour on both WebSocket and REST transports. Request-level failures (`validation`, `auth`, `quota`, `rateLimit`) are the exception: they reject at submit time, before any results exist to report.
+Error items fire `onResult` **before** the promise rejects — so when a per-result runtime failure happens (provider hiccup, content moderation flagging one of several outputs, etc.), you still see the successful results via callback before the promise rejects with the failure. Same behavior on both WebSocket and REST transports. Request-level failures (`validation`, `auth`, `quota`, `rateLimit`) are the exception: they reject at submit time, before any results exist to report.
 
 ## Error Handling
 
@@ -338,7 +338,7 @@ try {
 } catch (error) {
   if (error instanceof RunwareError) {
     console.error(error.code)          // 'validation' | 'auth' | 'quota' | ...
-    console.error(error.retryable)     // true for provider/timeout/connection/rateLimit/serverError
+    console.error(error.retryable)     // true for provider/timeout/connection/rateLimit/serverError, unless the task may already have run
     console.error(error.message)       // Human-readable description
     console.error(error.parameter)     // Which param caused the error, if any
     console.error(error.documentation) // Link to model / utility / errors docs
@@ -391,7 +391,7 @@ The constructor derives `code` and the `documentation` URL from the raw code + m
 | `timeout` | `1_200_000` (ms) | per-HTTP-call (one POST, one `getResponse` poll) |
 | `pollTimeout` | `1_200_000` (ms) | end-to-end polling budget on either transport |
 | `authTimeout` | `15_000` (ms) | WebSocket auth handshake |
-| `maxRetries` | `3` | REST retries. A sync task the server stopped waiting for (`failedTaskTimeout`) is never resent |
+| `maxRetries` | `3` | REST retries after a timeout, a network error, a 5xx, a 408 or a 429. A request that could run twice (sync tasks, uploads, async text and audio) is resent only when it never reached the API (408, 429, or a connection that never opened). When its outcome is unknown, it fails with `retryable: false` and the `taskUUID` to read its result |
 | `retryDelay` | `1_000` (ms) | base backoff |
 | `retryStrategy` | `'exponential'` | or `'linear'` |
 | `maxReconnectAttempts` | `Infinity` | WebSocket reconnect cap |
@@ -432,7 +432,7 @@ const images = await client.run({
 
 ### Async delivery
 
-The SDK sends `deliveryMethod: 'async'` by default for all inference tasks. On both transports, the server stores the result and the SDK polls `getResponse` until the task completes — that's why the same `pollTimeout` config controls behaviour on REST and WebSocket alike (default: 20 minutes).
+The SDK sends `deliveryMethod: 'async'` by default for all inference tasks. On both transports, the server stores the result and the SDK polls `getResponse` until the task completes — that's why the same `pollTimeout` config controls behavior on REST and WebSocket alike (default: 20 minutes).
 
 For long-running tasks like video generation or model training, increase the poll timeout further:
 
@@ -480,7 +480,7 @@ await client.run({
   model: 'runware:400@1',
   positivePrompt: 'A landscape',
 }, {
-  timeout: 600_000,                 // ms — override config.pollTimeout for this call
+  timeout: 600_000,                 // ms — override config.pollTimeout, and config.timeout for each REST request, for this call
   signal: controller.signal,        // AbortSignal — cancel this call (see Cancellation)
   onResult: (item) => { ... },      // fires per item as it completes (see Result and progress callbacks)
   onProgress: (item) => { ... },    // fires when an item's progress % changes

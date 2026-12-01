@@ -1,8 +1,8 @@
-import type { SDKConfig, TransportType } from '../types/sdk'
-import type { Transport } from '../types/transport'
+import type { SDKConfig, TransportType } from '../types/sdk.js'
+import type { Transport } from '../types/transport.js'
 
-import { createWebSocketTransport } from './websocket'
-import { createRestTransport } from './rest'
+import { createWebSocketTransport } from './websocket.js'
+import { createRestTransport } from './rest.js'
 
 export const createTransport = (type: TransportType | undefined, config: SDKConfig): Transport => {
   if (type === 'websocket') {

@@ -1,7 +1,7 @@
 import type {
   SDKConfig, RunOptions, StreamOptions, TaskPayload,
-} from './types/sdk'
-import type { Transport, WebSocketTransport } from './types/transport'
+} from './types/sdk.js'
+import type { Transport, WebSocketTransport } from './types/transport.js'
 import type {
   SchemaKey,
   SchemaMap,
@@ -11,38 +11,39 @@ import type {
   RoutedTaskType,
   UtilityMap,
   RunParams,
-} from './types/task-map'
-import type { TextStream } from './types/stream'
-import type { Registry } from './registry'
+} from './types/task-map.js'
+import type { TextStream } from './types/stream.js'
+import type { Registry } from './registry.js'
 
 import {
   models,
   architectureTaskTypes,
   modalityTaskTypes,
   operationTaskTypes,
-} from './types/task-map'
-import { createTextStream } from './stream'
-import { createRunwareError, isRunwareError, parseApiError } from './errors'
-import { validateTasks } from './validate'
+} from './types/task-map.js'
+import { createTextStream } from './stream.js'
+import { createRunwareError, isRunwareError, parseApiError } from './errors.js'
+import { validateTasks } from './validate.js'
 import {
   createConfig,
   createBrowserDependencies,
   createNodeDependencies,
   isNodeJS,
-} from './config'
-import { createTransport } from './transport'
-import { createRegistry } from './registry'
-import { SCHEMAS_BASE_URL } from './constants'
-import { createContentClient, type ContentClient } from './content'
-import { generateUUID } from './utils/uuid'
-import { createServerlessApi } from './serverless'
+} from './config.js'
+import { createTransport } from './transport/index.js'
+import { canResend, markMayStillRun } from './transport/resend.js'
+import { createRegistry } from './registry.js'
+import { SCHEMAS_BASE_URL } from './constants.js'
+import { createContentClient, type ContentClient } from './content.js'
+import { generateUUID } from './utils/uuid.js'
+import { createServerlessApi } from './serverless.js'
 
 import type {
   GetTaskOptions,
   InvokeOptions,
   InvokeParams,
   ServerlessTask,
-} from './types/serverless'
+} from './types/serverless.js'
 
 export type RunwareClient = {
   connect: () => Promise<void>
@@ -322,7 +323,8 @@ const executeWebSocketSync = async (
 
     const timer = setTimeout(() => {
       cleanup()
-      reject(createRunwareError('timeout', `Task timed out after ${timeout}ms`))
+      const error = createRunwareError('timeout', `Task timed out after ${timeout}ms`)
+      reject(tasks.every(canResend) ? error : markMayStillRun(error, tasks))
     }, timeout)
 
     const onAbort = () => {
@@ -481,10 +483,10 @@ const executeWebSocketAsync = async (
           }
 
           ackResolvers.delete(task.taskUUID)
-          reject(createRunwareError(
+          reject(markMayStillRun(createRunwareError(
             'timeout',
             `ACK not received for task ${task.taskUUID} after ${ACK_TIMEOUT_MS}ms`,
-          ))
+          ), [task]))
         }, delay)
         ackTimers.set(task.taskUUID, timer)
       }
@@ -523,10 +525,14 @@ const executeWebSocketAsync = async (
     let delay = 1000
     let pollNumber = 0
     const pending = new Set(tasks.map((task) => task.taskUUID))
-    const pollingTimedOut = () => createRunwareError(
+    const pollingTimedOut = () => markMayStillRun(createRunwareError(
       'timeout',
       `Polling timed out after ${pollTimeout}ms with ${pending.size} task(s) still processing`,
-    )
+    ), tasks.filter((task) => pending.has(task.taskUUID)), 'getResponse')
+    // A poll that failed says nothing about the task, which may be running.
+    const pollFailed = (error: unknown) => (isRunwareError(error) && error.code !== 'aborted'
+      ? markMayStillRun(error, tasks.filter((task) => pending.has(task.taskUUID)), 'getResponse')
+      : error)
 
     config.log.request(`Polling ${pending.size} async task(s) over WebSocket`)
 
@@ -588,7 +594,7 @@ const executeWebSocketAsync = async (
         if (isRunwareError(error) && error.code === 'timeout' && Date.now() - startTime >= pollTimeout) {
           throw pollingTimedOut()
         }
-        throw error
+        throw pollFailed(error)
       })
 
       for (const { uuid, result } of polled) {
@@ -611,7 +617,8 @@ const executeWebSocketAsync = async (
             model: origTask ? origTask.model as string | undefined : undefined,
           })
           if (!parsed.taskUUID) { parsed.taskUUID = uuid }
-          throw parsed
+          // The poll lost its connection, not the task, which was acknowledged.
+          throw parsed.code === 'connection' ? pollFailed(parsed) : parsed
         }
 
         const successItems = result.items.filter((item) => item.status === 'success')
@@ -737,7 +744,7 @@ const executeRest = async (
   // REST transport returns Promise<unknown>. Shape depends on sync/async
   // delivery and is narrowed by helpers below.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const response = await transport.sendRequest(tasks, { signal }) as any
+  const response = await transport.sendRequest(tasks, { signal, timeout: options?.timeout }) as any
 
   const isAsync = tasks.some((task) => task.deliveryMethod === 'async')
   if (!isAsync) {
@@ -816,10 +823,14 @@ const pollRestTasks = async (
   let delay = 1000
   let pollNumber = 0
   const pending = new Set(tasks.map((task) => task.taskUUID))
-  const pollingTimedOut = () => createRunwareError(
+  const pollingTimedOut = () => markMayStillRun(createRunwareError(
     'timeout',
     `Polling timed out after ${pollTimeout}ms with ${pending.size} task(s) still processing`,
-  )
+  ), tasks.filter((task) => pending.has(task.taskUUID)), 'getResponse')
+  // A poll that failed says nothing about the task, which may be running.
+  const pollFailed = (error: unknown) => (isRunwareError(error) && error.code !== 'aborted'
+    ? markMayStillRun(error, tasks.filter((task) => pending.has(task.taskUUID)), 'getResponse')
+    : error)
 
   config.log.request(`Polling ${pending.size} async task(s)`)
 
@@ -862,7 +873,7 @@ const pollRestTasks = async (
       if (isRunwareError(error) && error.code === 'timeout' && Date.now() - startTime >= pollTimeout) {
         throw pollingTimedOut()
       }
-      throw error
+      throw pollFailed(error)
     })
 
     for (const { taskUUID, response: pollResponse } of polled) {
@@ -931,7 +942,8 @@ const execute = async (
   }
 
   if (transport.type === 'websocket') {
-    return executeWebSocket(tasks, transport as WebSocketTransport, config, options)
+    await transport.ensureConnected?.()
+    return executeWebSocket(tasks, transport, config, options)
   }
 
   return executeRest(tasks, transport, config, options)
@@ -948,12 +960,12 @@ type ClientConfig = Partial<SDKConfig> & { apiKey: string }
  *   - `timeout`/`pollTimeout`: 20 min (covers video, 3D, large upscale)
  *   - `retry`/`reconnect`: built-in with exponential backoff
  *
- * For WebSocket, call `.connect()` before the first request. For REST it's a
- * no-op (each request is a standalone HTTP call).
+ * Over WebSocket, the first request connects. Call `.connect()` to connect
+ * ahead of it, and `.disconnect()` to let the process exit. For REST both are
+ * no-ops (each request is a standalone HTTP call).
  *
  * @example
  *   const client = await createClient({ apiKey: process.env.RUNWARE_API_KEY })
- *   await client.connect()
  *   const images = await client.run({ model: 'runware:101@1', positivePrompt: 'a cat' })
  */
 export const createClient = async (userConfig: ClientConfig): Promise<RunwareClient> => {

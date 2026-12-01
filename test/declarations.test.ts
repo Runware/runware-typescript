@@ -1,0 +1,65 @@
+import { describe, it, expect } from 'bun:test'
+import {
+  mkdtempSync, mkdirSync, readFileSync, writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+
+const ROOT = resolve(import.meta.dirname, '..')
+const TSC = join(ROOT, 'node_modules', '.bin', 'tsc')
+
+const run = (args: string[], cwd: string) => {
+  const result = Bun.spawnSync([TSC, ...args], { cwd, stdout: 'pipe', stderr: 'pipe' })
+  return { code: result.exitCode, output: `${result.stdout.toString()}${result.stderr.toString()}` }
+}
+
+// A consumer compiled under `moduleResolution: nodenext`, which resolves the
+// published declarations the way Node does: relative imports need extensions.
+const consumer = `import { createClient } from '@runware/sdk'
+
+const client = await createClient({ apiKey: 'x' })
+const images = await client.run({ model: 'runware:101@1', positivePrompt: 'a cat', width: 1024, height: 1024 })
+const url: string | undefined = images[0]?.imageURL
+// @ts-expect-error a typed result refuses this, an untyped one would not
+const wrong: number = images[0]?.imageURL
+export { url, wrong }
+`
+
+describe('published declarations', () => {
+  it('type-check in a nodenext project, with and without skipLibCheck', () => {
+    const project = mkdtempSync(join(tmpdir(), 'runware-sdk-dts-'))
+    const pkg = join(project, 'node_modules', '@runware', 'sdk')
+    mkdirSync(pkg, { recursive: true })
+    const manifest = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8')) as Record<string, unknown>
+    writeFileSync(join(pkg, 'package.json'), JSON.stringify({
+      name: manifest.name,
+      type: manifest.type,
+      types: manifest.types,
+      exports: manifest.exports,
+    }))
+
+    const emit = run(['--emitDeclarationOnly',
+      '--outDir',
+      join(pkg, 'dist'),
+      '-p',
+      'tsconfig.json'], ROOT)
+    expect(emit.output).toBe('')
+
+    writeFileSync(join(project, 'package.json'), JSON.stringify({ type: 'module' }))
+    writeFileSync(join(project, 'index.ts'), consumer)
+    writeFileSync(join(project, 'tsconfig.json'), JSON.stringify({
+      compilerOptions: {
+        module: 'nodenext',
+        moduleResolution: 'nodenext',
+        target: 'es2022',
+        strict: true,
+        noEmit: true,
+        types: [],
+      },
+      include: ['index.ts'],
+    }))
+
+    expect(run(['-p', '.'], project).output).toBe('')
+    expect(run(['-p', '.', '--skipLibCheck'], project).output).toBe('')
+  }, 120_000)
+})

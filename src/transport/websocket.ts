@@ -1,22 +1,12 @@
-import type { SDKConfig, ResponseCallback, TaskPayload } from '../types/sdk'
-import type { ConnectionState, WebSocketTransport, WsResponse } from '../types/transport'
+import type { SDKConfig, ResponseCallback, TaskPayload } from '../types/sdk.js'
+import type { ConnectionState, WebSocketTransport, WsResponse } from '../types/transport.js'
 
-import { createRunwareError, type RunwareError } from '../errors'
-import { userAgent } from '../user-agent'
+import { createRunwareError, type RunwareError } from '../errors.js'
+import { userAgent } from '../user-agent.js'
+import { ASYNC_RESEND_MIN_AGE_MS, canResend, mayStillRunNote } from './resend.js'
 
 const RECONNECT_DELAY_CAP_MS = 30000
 const RECONNECT_JITTER_MS = 1000
-const ASYNC_RESEND_MIN_AGE_MS = 1000
-
-const READ_ONLY_TASK_TYPES = new Set([
-  'getResponse',
-  'getTaskDetails',
-  'modelSearch',
-  'accountManagement',
-])
-
-const canResend = (task: TaskPayload): boolean =>
-  READ_ONLY_TASK_TYPES.has(task.taskType) || task.deliveryMethod === 'async'
 
 type InFlightRequest = {
   task: TaskPayload
@@ -196,12 +186,39 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
     }
   }
 
+  // A task still held never left, so it did not run. One that was sent, or
+  // is being polled after its ACK (its taskUUID then carries a getResponse),
+  // may be running.
+  const failTasks = (code: string, message: string) => {
+    for (const [taskUUID, callback] of taskCallbacks) {
+      const request = inFlight.get(taskUUID)
+      if (request && !request.sent) {
+        safeCall(callback, { error: [{ code, message, taskUUID }] })
+        continue
+      }
+      const polled = !request || request.task.taskType === 'getResponse'
+      const task = polled ? { taskType: '', taskUUID, deliveryMethod: 'async' } : request.task
+      safeCall(callback, {
+        error: [{
+          code, message: `${message}. ${mayStillRunNote([task])}`, taskUUID, retryable: false,
+        }],
+      })
+    }
+    taskCallbacks.clear()
+    inFlight.clear()
+  }
+
+  // Rejects the attempt still opening when a newer attempt or disconnect()
+  // takes its socket, whose own handlers then ignore it and never settle it.
+  let abandonPendingAttempt: ((error: unknown) => void) | null = null
+
   const establishConnection = async (): Promise<void> => {
     if (!config.dependencies?.WebSocket) {
       throw createRunwareError('noWebSocketImpl', 'WebSocket implementation is required')
     }
 
     shouldReconnect = true
+    abandonPendingAttempt?.(createRunwareError('connectionFailed', 'Connection attempt replaced by a newer one'))
 
     const WebSocketImpl = config.dependencies.WebSocket
 
@@ -223,6 +240,11 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
 
     return new Promise((resolve, reject) => {
       let settled = false
+      abandonPendingAttempt = (error: unknown) => {
+        if (settled) { return }
+        settled = true
+        reject(error)
+      }
 
       try {
         // Pass the client identifier as a handshake header. The `ws` package
@@ -474,7 +496,9 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
     } catch (error) {
       reconnectAttempt += 1
 
-      if (!shouldReconnect) {
+      // Stop when disconnect() was called, or connect() took over the socket
+      // this attempt was opening.
+      if (!shouldReconnect || pendingConnect || connectionState.connected) {
         isReconnecting = false
         return
       }
@@ -482,30 +506,14 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
       if (keyRejection) {
         config.log.error('The server rejected the API key on reconnect, giving up', error)
         isReconnecting = false
-        const errorFrame: WsResponse = { error: [{ code: 'authFailed', message: keyRejection.message }] }
-        for (const [, callback] of taskCallbacks) {
-          safeCall(callback, errorFrame)
-        }
-        taskCallbacks.clear()
-        inFlight.clear()
+        failTasks('authFailed', keyRejection.message)
         return
       }
 
       if (reconnectAttempt >= config.maxReconnectAttempts) {
         config.log.error(`Reconnection failed after ${reconnectAttempt} attempts, giving up`)
         isReconnecting = false
-
-        const reconnectError = createRunwareError(
-          'reconnectionFailed',
-          `Permanently disconnected after ${reconnectAttempt} reconnection attempts`,
-        )
-        const errorList = [reconnectError as unknown as Record<string, unknown>]
-        const errorFrame: WsResponse = { error: errorList }
-        for (const [, callback] of taskCallbacks) {
-          safeCall(callback, errorFrame)
-        }
-        taskCallbacks.clear()
-        inFlight.clear()
+        failTasks('reconnectionFailed', `Permanently disconnected after ${reconnectAttempt} reconnection attempts`)
         return
       }
 
@@ -527,20 +535,46 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
 
   // Public connect: explicit user calls reset the reconnect counter so the
   // circuit breaker starts fresh. Reconnects call establishConnection
-  // directly to preserve the in-flight counter.
+  // directly to preserve the in-flight counter. Callers that connect at the
+  // same time share one attempt instead of each opening a socket, which would
+  // close the one before it.
+  let pendingConnect: Promise<void> | null = null
   const connect = async (): Promise<void> => {
     reconnectAttempt = 0
     keyRejection = null
-    return establishConnection()
+    if (connectionState.connected) { return }
+    // A reconnect waiting out its backoff would later close this socket.
+    if (reconnectTimer) {
+      clearTimeout(reconnectTimer)
+      reconnectTimer = null
+      isReconnecting = false
+    }
+    if (!pendingConnect) {
+      const attempt: Promise<void> = establishConnection().finally(() => {
+        if (pendingConnect === attempt) { pendingConnect = null }
+      })
+      pendingConnect = attempt
+    }
+    return pendingConnect
+  }
+
+  const ensureConnected = async (): Promise<void> => {
+    if (connectionState.connected || (isReconnecting && shouldReconnect)) { return }
+    return connect()
   }
 
   const disconnect = async (): Promise<void> => {
+    abandonPendingAttempt?.(createRunwareError('disconnected', 'Client disconnected'))
+    // The abandoned attempt clears it in a later microtask, too late for a
+    // connect() in this same tick.
+    pendingConnect = null
     // Stop any reconnect attempts in flight
     shouldReconnect = false
     if (reconnectTimer) {
       clearTimeout(reconnectTimer)
       reconnectTimer = null
     }
+    isReconnecting = false
 
     connectionState.connected = false
     if (pingInterval) {
@@ -548,32 +582,27 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
       pingInterval = null
     }
 
-    const disconnectError: WsResponse = { error: [{ code: 'disconnected', message: 'Client disconnected' }] }
-    for (const [, callback] of taskCallbacks) {
-      safeCall(callback, disconnectError)
-    }
-    taskCallbacks.clear()
-    inFlight.clear()
+    failTasks('disconnected', 'Client disconnected')
 
     if (!ws) {
       return Promise.resolve()
     }
 
+    const closing = ws
     return new Promise((resolve) => {
-      // readyState: 0 = CONNECTING, 1 = OPEN
-      if (ws.readyState === 0 || ws.readyState === 1) {
-        ws.onclose = () => {
-          ws = null
-          resolve()
-        }
-        ws.onerror = () => {
-          ws = null
-          resolve()
-        }
-        ws.close()
-      } else {
-        ws = null
+      // Only this socket: a connect() made before its close event, as after a
+      // disconnect() that is not awaited, may have opened the next one.
+      const release = () => {
+        if (ws === closing) { ws = null }
         resolve()
+      }
+      // readyState: 0 = CONNECTING, 1 = OPEN
+      if (closing.readyState === 0 || closing.readyState === 1) {
+        closing.onclose = release
+        closing.onerror = release
+        closing.close()
+      } else {
+        release()
       }
     })
   }
@@ -612,8 +641,9 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
           safeCall(callback, {
             error: [{
               code: 'connectionLost',
-              message: 'Connection lost before the response arrived. The request may have been processed.',
+              message: `Connection lost before the response arrived. ${mayStillRunNote([request.task])}`,
               taskUUID,
+              retryable: false,
             }],
           })
         }
@@ -689,6 +719,7 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
   return {
     type: 'websocket',
     connect,
+    ensureConnected,
     disconnect,
     isConnected,
     getSessionId,

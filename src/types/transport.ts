@@ -1,4 +1,4 @@
-import type { ResponseCallback, TaskPayload } from './sdk'
+import type { ResponseCallback, TaskPayload } from './sdk.js'
 
 export type BaseTransport = {
   type: 'websocket' | 'rest'
@@ -55,6 +55,11 @@ export type WsResponse = {
 export type WebSocketTransport = BaseTransport & {
   type: 'websocket'
   connect: () => Promise<void>
+  /**
+   * Connect unless connected, or unless a reconnect is under way. Optional so
+   * that a transport written before it, such as a test double, still fits.
+   */
+  ensureConnected?: () => Promise<void>
   disconnect: () => Promise<void>
   isConnected: () => boolean
   getSessionId: () => string | undefined

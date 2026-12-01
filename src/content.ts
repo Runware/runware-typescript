@@ -8,9 +8,9 @@
  * methods. This namespace is purely informational.
  */
 
-import { CONTENT_BASE_URL } from './constants'
-import { createRunwareError } from './errors'
-import type { SDKConfig } from './types/sdk'
+import { CONTENT_BASE_URL } from './constants.js'
+import { createRunwareError } from './errors.js'
+import type { SDKConfig } from './types/sdk.js'
 import type {
   ModelMetadata,
   CollectionWithModels,
@@ -23,7 +23,7 @@ import type {
   ListModelsOptions,
   ListCollectionsOptions,
   GetModelExamplesOptions,
-} from './types/content'
+} from './types/content.js'
 
 export type ContentClient = {
   /**

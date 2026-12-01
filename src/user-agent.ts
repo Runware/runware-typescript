@@ -1,5 +1,5 @@
-import { SDK_VERSION } from './_version'
-import { SCHEMAS_VERSION } from './_schemas-version'
+import { SDK_VERSION } from './_version.js'
+import { SCHEMAS_VERSION } from './_schemas-version.js'
 
 /**
  * Client identifier for outgoing requests, so Runware can attribute traffic to
