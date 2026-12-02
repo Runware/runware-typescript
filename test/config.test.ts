@@ -13,9 +13,59 @@ import {
 } from '../src/config'
 
 describe('Configuration module', () => {
+  const savedKey = process.env.RUNWARE_API_KEY
+  afterEach(() => {
+    if (savedKey === undefined) {
+      delete process.env.RUNWARE_API_KEY
+    } else {
+      process.env.RUNWARE_API_KEY = savedKey
+    }
+  })
+
   it('should throw an error when apiKey is missing', () => {
+    delete process.env.RUNWARE_API_KEY
     expect(() => createConfig({}))
       .toThrow('API key is required')
+    expect(() => createConfig({ apiKey: undefined }))
+      .toThrow('API key is required')
+  })
+
+  it('reads RUNWARE_API_KEY when no apiKey is passed', () => {
+    process.env.RUNWARE_API_KEY = 'env-key'
+    expect(createConfig({}).apiKey).toBe('env-key')
+    expect(createConfig({ apiKey: undefined }).apiKey).toBe('env-key')
+    expect(createConfig({ apiKey: '' }).apiKey).toBe('env-key')
+  })
+
+  it('asks for the key where the runtime has no process, as edge runtimes and browsers', () => {
+    process.env.RUNWARE_API_KEY = 'env-key'
+    const saved = globalThis.process
+    // @ts-expect-error removed for this test only
+    delete globalThis.process
+    try {
+      expect(() => createConfig({})).toThrow('API key is required')
+    } finally {
+      globalThis.process = saved
+    }
+  })
+
+  it('prefers the apiKey passed over RUNWARE_API_KEY', () => {
+    process.env.RUNWARE_API_KEY = 'env-key'
+    expect(createConfig({ apiKey: 'passed-key' }).apiKey).toBe('passed-key')
+  })
+
+  it('asks for the key where reading the environment throws, as Deno does without --allow-env', () => {
+    process.env.RUNWARE_API_KEY = 'env-key'
+    const env = Object.getOwnPropertyDescriptor(process, 'env')!
+    Object.defineProperty(process, 'env', {
+      configurable: true,
+      get: () => { throw new Error('Requires env access') },
+    })
+    try {
+      expect(() => createConfig({})).toThrow('API key is required')
+    } finally {
+      Object.defineProperty(process, 'env', env)
+    }
   })
 
   it('should merge user config with defaults', () => {

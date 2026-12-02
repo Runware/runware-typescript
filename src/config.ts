@@ -19,12 +19,28 @@ export const DEFAULT_CONFIG: Partial<SDKConfig> = {
   debug: false,
 }
 
-export const createConfig = (config: Partial<SDKConfig>): SDKConfig => {
-  if (!config.apiKey) {
-    throw createRunwareError('missingApiKey', 'API key is required')
+// Edge runtimes and browsers have no `process`, and Deno without --allow-env
+// throws on reading it, so those ask for the key instead.
+const apiKeyFromEnv = (): string | undefined => {
+  try {
+    return process.env.RUNWARE_API_KEY
+  } catch {
+    return undefined
+  }
+}
+
+export type UserConfig = Omit<Partial<SDKConfig>, 'apiKey'> & { apiKey?: string | undefined }
+
+export const createConfig = (config: UserConfig): SDKConfig => {
+  const apiKey = config.apiKey || apiKeyFromEnv()
+  if (!apiKey) {
+    throw createRunwareError(
+      'missingApiKey',
+      'API key is required. Pass `apiKey`, or set RUNWARE_API_KEY where the runtime has `process.env`.',
+    )
   }
 
-  const merged = { ...DEFAULT_CONFIG, ...config } as SDKConfig
+  const merged = { ...DEFAULT_CONFIG, ...config, apiKey } as SDKConfig
   merged.log = createLogger(merged.debug ?? false, merged.logSink)
   return merged
 }

@@ -18,6 +18,9 @@ const run = (args: string[], cwd: string) => {
 const consumer = `import { createClient } from '@runware/sdk'
 
 const client = await createClient({ apiKey: 'x' })
+declare const envKey: string | undefined
+await createClient({ apiKey: envKey })
+await createClient()
 declare const seed: number | undefined
 const images = await client.run({ model: 'runware:101@1', positivePrompt: 'a cat', width: 1024, height: 1024, seed })
 const url: string | undefined = images[0]?.imageURL

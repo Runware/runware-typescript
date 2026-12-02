@@ -30,6 +30,7 @@ import {
   createBrowserDependencies,
   createNodeDependencies,
   isNodeJS,
+  type UserConfig,
 } from './config.js'
 import { createTransport } from './transport/index.js'
 import {
@@ -1241,13 +1242,13 @@ const execute = async (
   }
 }
 
-type ClientConfig = Partial<SDKConfig> & { apiKey: string }
-
 /**
  * Create a Runware SDK client. Returns a ready-to-use `RunwareClient` with
  * `.run()`, `.stream()`, and utility methods like `.modelSearch()`.
  *
- * The only required field is `apiKey`. Everything else has sensible defaults:
+ * `apiKey` defaults to `RUNWARE_API_KEY` where the runtime has `process.env`
+ * (Node, Bun, Deno with --allow-env). Elsewhere, such as Cloudflare Workers
+ * or a browser, pass it. Everything else has sensible defaults:
  *   - `transport`: `'websocket'` (use `'rest'` for stateless serverless)
  *   - `timeout`/`pollTimeout`: 20 min (covers video, 3D, large upscale)
  *   - `retry`/`reconnect`: built-in with exponential backoff
@@ -1257,10 +1258,10 @@ type ClientConfig = Partial<SDKConfig> & { apiKey: string }
  * no-ops (each request is a standalone HTTP call).
  *
  * @example
- *   const client = await createClient({ apiKey: process.env.RUNWARE_API_KEY })
+ *   const client = await createClient()
  *   const images = await client.run({ model: 'runware:101@1', positivePrompt: 'a cat' })
  */
-export const createClient = async (userConfig: ClientConfig): Promise<RunwareClient> => {
+export const createClient = async (userConfig: UserConfig = {}): Promise<RunwareClient> => {
   const deps = isNodeJS()
     ? await createNodeDependencies()
     : createBrowserDependencies()

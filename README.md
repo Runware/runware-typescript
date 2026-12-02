@@ -24,7 +24,7 @@ Generate an image in five lines:
 ```typescript
 import { createClient } from '@runware/sdk'
 
-const client = await createClient({ apiKey: process.env.RUNWARE_API_KEY ?? 'your-api-key' })
+const client = await createClient() // reads RUNWARE_API_KEY from the environment
 // Over the default WebSocket transport, the first request connects.
 
 const images = await client.run({
@@ -37,7 +37,7 @@ const images = await client.run({
 console.log('Image URL:', images[0].imageURL)
 ```
 
-The SDK automatically resolves `runware:400@1` to the correct task type and generates fully typed responses.
+The SDK automatically resolves `runware:400@1` to the correct task type and generates fully typed responses. Without an `apiKey`, it reads `RUNWARE_API_KEY` where the runtime has `process.env` (Node, Bun, Deno with `--allow-env`). On Cloudflare Workers or in a browser, pass `apiKey` yourself.
 
 More runnable patterns in [`examples/`](./examples/) — curated models, community fine-tunes, streaming with abort, and the modelSearch → run flow.
 
@@ -415,7 +415,7 @@ The constructor derives `code` and the `documentation` URL from the raw code + m
 
 | Field | Default | Notes |
 |---|---|---|
-| `apiKey` | from `RUNWARE_API_KEY` | required |
+| `apiKey` | `RUNWARE_API_KEY` | read from `process.env` where the runtime has it, otherwise required |
 | `transport` | `'websocket'` | or `'rest'` |
 | `httpBaseUrl` | `https://api.runware.ai/v1` | include the version path |
 | `wsBaseUrl` | `wss://ws-api.runware.ai/v1` | include the version path |
