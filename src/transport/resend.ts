@@ -40,8 +40,8 @@ export const isDedupedAsyncSubmission = (task: TaskPayload): boolean =>
 export const canResend = (task: TaskPayload): boolean =>
   READ_ONLY_TASK_TYPES.has(task.taskType) || isDedupedAsyncSubmission(task)
 
-// Task types the server records for `getTaskDetails` (nexus
-// `TaskEventLogger::isInferenceTask`). Any other type answers `taskNotFound`.
+// Task types the server records for `getTaskDetails`. Any other type answers
+// `taskNotFound`.
 const DETAILS_TASK_TYPES = new Set([
   'imageInference',
   '3dInference',

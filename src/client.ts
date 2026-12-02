@@ -1080,8 +1080,8 @@ const pollRestTasks = async (
 }
 
 // `getTaskDetails` answers `taskNotFound` until the task's first event reaches
-// the store it reads, about 5s (nexus flushes events every 5s). Much longer
-// than that, the task most likely never arrived.
+// the store it reads, about 5s, since the server writes its events in
+// 5s batches. Much longer than that, the task most likely never arrived.
 const RECOVERY_NOT_FOUND_MS = 30_000
 
 // Bounds a read, retries included, by the call's deadline.

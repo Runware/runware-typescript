@@ -45,7 +45,7 @@ More runnable patterns in [`examples/`](./examples/) — curated models, communi
 
 ### One method for everything
 
-Every inference task goes through `.run()`. The SDK determines the task type from the model's AIR identifier:
+Every inference task goes through `.run()`, or through `.submit()` and `.result()` when you [collect it later](#submit-now-collect-later). The SDK determines the task type from the model's AIR identifier:
 
 ```typescript
 // Image generation
