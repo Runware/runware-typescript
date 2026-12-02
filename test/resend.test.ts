@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'bun:test'
 
-import { canResend } from '../src/transport/resend'
+import { canRecover, canResend } from '../src/transport/resend'
 
 // Task types whose handlers in the API refuse a repeated async taskUUID.
 const DEDUPED = [
@@ -41,5 +41,13 @@ describe('canResend', () => {
 
   it.each(['imageUpload', 'mediaStorage', 'modelUpload'])('does not send %s again', (taskType) => {
     expect(canResend({ taskType, taskUUID: 't', deliveryMethod: 'async' })).toBe(false)
+  })
+})
+
+describe('canRecover', () => {
+  it.each([undefined, 1, '1'])('reads back a single sync inference task with numberResults %p', (numberResults) => {
+    expect(canRecover({
+      taskType: 'imageInference', taskUUID: 't', deliveryMethod: 'sync', numberResults, 
+    })).toBe(true)
   })
 })

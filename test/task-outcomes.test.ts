@@ -470,29 +470,29 @@ describe('a task cut off by the connection', () => {
   })
 })
 
+const json = (status: number, body: unknown) => ({
+  ok: status < 400, status, statusText: String(status), json: async () => body,
+})
+
+const resetError = () => new TypeError('fetch failed', {cause: Object.assign(new Error('socket hang up'), { code: 'ECONNRESET' })})
+
+const restClient = async (
+  fetchImpl: (url: string, init: RequestInit) => Promise<unknown>,
+  extra: Record<string, unknown> = {},
+) => createClient({
+  apiKey: 'k',
+  transport: 'rest',
+  maxRetries: 1,
+  retryDelay: 1,
+  dependencies: { fetch: fetchImpl as unknown as typeof fetch },
+  ...extra,
+})
+
+const taskOf = (init: RequestInit) => {
+  return (JSON.parse(String(init.body)) as Record<string, unknown>[])[0]!
+}
+
 describe('a REST poll that fails', () => {
-  const json = (status: number, body: unknown) => ({
-    ok: status < 400, status, statusText: String(status), json: async () => body,
-  })
-
-  const resetError = () => new TypeError('fetch failed', {cause: Object.assign(new Error('socket hang up'), { code: 'ECONNRESET' })})
-
-  const restClient = async (
-    fetchImpl: (url: string, init: RequestInit) => Promise<unknown>,
-    extra: Record<string, unknown> = {},
-  ) => createClient({
-    apiKey: 'k',
-    transport: 'rest',
-    maxRetries: 1,
-    retryDelay: 1,
-    dependencies: { fetch: fetchImpl as unknown as typeof fetch },
-    ...extra,
-  })
-
-  const taskOf = (init: RequestInit) => {
-    return (JSON.parse(String(init.body)) as Record<string, unknown>[])[0]!
-  }
-
   type Reply = (taskUUID: string) => unknown
 
   const pollsFailWith = (failure: () => Promise<unknown>, submitted: Reply) => {
@@ -553,5 +553,337 @@ describe('a REST poll that fails', () => {
 
     expect(error.retryable).toBe(false)
     expect(error.taskUUID).toBe('sync-parse')
+  })
+})
+
+describe('a sync task whose reply was lost', () => {
+  afterEach(() => { jest.useRealTimers() })
+
+  const row = (taskUUID: string) => ({
+    taskType: 'imageInference', taskUUID, imageUUID: 'img-1', imageURL: 'https://im.runware.ai/x.jpg', cost: 0.001,
+  })
+  const details = (taskUUID: string, response: unknown) => json(200, {
+    data: [{
+      taskType: 'getTaskDetails', taskUUID, request: [], response, 
+    }],
+  })
+  const notFound = (taskUUID: string) => json(400, {errors: [{ code: 'taskNotFound', message: 'No task found', taskUUID }]})
+  const running = (taskUUID: string) => details(taskUUID, null)
+  const finished = (taskUUID: string) => details(taskUUID, { data: [row(taskUUID)], errors: [] })
+  const empty = (taskUUID: string) => details(taskUUID, { data: [] })
+
+  type Answer = (taskUUID: string) => unknown
+
+  // Drops the submission's reply, then answers each getTaskDetails in turn,
+  // repeating the last answer.
+  const replyLostThen = (answers: Answer[]) => {
+    const calls: string[] = []
+    const fetchImpl = async (_url: string, init: RequestInit) => {
+      const task = taskOf(init)
+      calls.push(task.taskType as string)
+      if (task.taskType !== 'getTaskDetails') { throw resetError() }
+      const read = calls.filter((call) => call === 'getTaskDetails').length
+      return answers[Math.min(read, answers.length) - 1]!(task.taskUUID as string)
+    }
+    return { calls, fetchImpl }
+  }
+
+  const settle = async (outcome: Promise<unknown>, ms: number) => {
+    let settled: unknown = 'pending'
+    outcome.then((value) => { settled = value }, (error: unknown) => { settled = error })
+    await advance(ms)
+    return settled
+  }
+
+  it('reads back the result over REST once the task is recorded', async () => {
+    const { calls, fetchImpl } = replyLostThen([notFound,
+      running,
+      empty,
+      finished])
+    const client = await restClient(fetchImpl)
+    jest.useFakeTimers()
+
+    const results = await settle(client.run({ ...imageParams, taskUUID: 'lost-1', deliveryMethod: 'sync' } as never), 9000)
+
+    expect(results).toEqual([row('lost-1')])
+    expect(calls.filter((call) => call === 'getTaskDetails')).toHaveLength(4)
+    expect(calls.filter((call) => call === 'imageInference')).toHaveLength(1)
+  })
+
+  it('fails with the error the task itself recorded', async () => {
+    // The recorded error may come without the taskUUID, which the SDK then fills in.
+    const failed = (taskUUID: string) => details(taskUUID, { data: [], errors: [{ code: 'inferenceError', message: 'The model failed' }] })
+    const { fetchImpl } = replyLostThen([failed])
+    const client = await restClient(fetchImpl)
+    jest.useFakeTimers()
+
+    const error = await settle(client.run({ ...imageParams, taskUUID: 'lost-2', deliveryMethod: 'sync' } as never), 2000) as RunwareError
+
+    expect(error.code).toBe('provider')
+    expect(error.message).toBe('The model failed')
+    expect(error.taskUUID).toBe('lost-2')
+  })
+
+  it('gives up with the original error when the task stays unknown for 30s', async () => {
+    const { calls, fetchImpl } = replyLostThen([notFound])
+    const client = await restClient(fetchImpl)
+    jest.useFakeTimers()
+    const outcome = client.run({ ...imageParams, taskUUID: 'lost-3', deliveryMethod: 'sync' } as never)
+
+    expect(await settle(outcome, 25_000)).toBe('pending')
+    const error = await settle(outcome, 6000) as RunwareError
+
+    expect(error.retryable).toBe(false)
+    expect(error.message).toContain('getTaskDetails for lost-3')
+    // Reads at 1s, 2.5s, 4.75s and on, slowing to one every 10s, until 30s have passed.
+    expect(calls.filter((call) => call === 'getTaskDetails')).toHaveLength(7)
+  })
+
+  it('gives up with the original error at the deadline while the task still runs', async () => {
+    const { fetchImpl } = replyLostThen([running])
+    const client = await restClient(fetchImpl)
+    jest.useFakeTimers()
+    const outcome = client.run({ ...imageParams, taskUUID: 'lost-4', deliveryMethod: 'sync' } as never, { timeout: 60_000 })
+
+    expect(await settle(outcome, 59_900)).toBe('pending')
+    const error = await settle(outcome, 200) as RunwareError
+
+    expect(error.retryable).toBe(false)
+    expect(error.message).toContain('getTaskDetails for lost-4')
+  })
+
+  it('gives up with the original error when the read fails for another reason', async () => {
+    const rejected = () => json(401, { errors: [{ code: 'invalidApiKey', message: 'Invalid API key' }] })
+    const { calls, fetchImpl } = replyLostThen([rejected])
+    const client = await restClient(fetchImpl)
+    jest.useFakeTimers()
+
+    const error = await settle(client.run({ ...imageParams, taskUUID: 'lost-5', deliveryMethod: 'sync' } as never), 2000) as RunwareError
+
+    expect(error.message).toContain('getTaskDetails for lost-5')
+    expect(calls).toEqual(['imageInference', 'getTaskDetails'])
+  })
+
+  it('stops reading back when the call is aborted', async () => {
+    const { fetchImpl } = replyLostThen([running])
+    const client = await restClient(fetchImpl)
+    const controller = new AbortController()
+    jest.useFakeTimers()
+    const outcome = client.run({ ...imageParams, taskUUID: 'lost-6', deliveryMethod: 'sync' } as never, { signal: controller.signal })
+    await settle(outcome, 3000)
+
+    controller.abort()
+    const error = await settle(outcome, 100) as RunwareError
+
+    expect(error.code).toBe('aborted')
+  })
+
+  it('gives up at the deadline when a read hangs, retries included', async () => {
+    const reads: number[] = []
+    const started = Date.now()
+    const fetchImpl = async (_url: string, init: RequestInit) => {
+      if (taskOf(init).taskType !== 'getTaskDetails') { throw resetError() }
+      reads.push(Date.now() - started)
+      return new Promise((_, reject) => {
+        init.signal?.addEventListener('abort', () => reject(Object.assign(new Error('aborted'), { name: 'AbortError' })))
+      })
+    }
+    const client = await restClient(fetchImpl, { maxRetries: 3 })
+    jest.useFakeTimers()
+    const params = { ...imageParams, taskUUID: 'lost-14', deliveryMethod: 'sync' }
+    const outcome = client.run(params as never, { timeout: 2000 })
+
+    expect(await settle(outcome, 1900)).toBe('pending')
+    const error = await settle(outcome, 200) as RunwareError
+
+    expect(error.retryable).toBe(false)
+    expect(error.message).toContain('getTaskDetails for lost-14')
+    expect(reads.every((at) => at < 2000)).toBe(true)
+  })
+
+  it('stops when the call is aborted during a read', async () => {
+    const fetchImpl = async (_url: string, init: RequestInit) => {
+      if (taskOf(init).taskType !== 'getTaskDetails') { throw resetError() }
+      return new Promise((_, reject) => {
+        init.signal?.addEventListener('abort', () => reject(Object.assign(new Error('aborted'), { name: 'AbortError' })))
+      })
+    }
+    const client = await restClient(fetchImpl)
+    const controller = new AbortController()
+    jest.useFakeTimers()
+    const params = { ...imageParams, taskUUID: 'lost-11', deliveryMethod: 'sync' }
+    const outcome = client.run(params as never, { signal: controller.signal })
+    await settle(outcome, 1500)
+
+    controller.abort()
+    const error = await settle(outcome, 100) as RunwareError
+
+    expect(error.code).toBe('aborted')
+  })
+
+  it('keeps an error the server answered over WebSocket as it is', async () => {
+    const server = createServer()
+    server.onTask((task, deliver) => {
+      if (task.taskType === 'getTaskDetails') {
+        deliver({
+          data: [{
+            taskType: 'getTaskDetails', taskUUID: task.taskUUID, request: [], response: { data: [row(task.taskUUID)] }, 
+          }], 
+        })
+        return
+      }
+      deliver({ errors: [{ code: 'invalidWidth', message: 'Invalid width', taskUUID: task.taskUUID }] })
+    })
+    const client = await createClient({ apiKey: 'test', dependencies: { WebSocket: server.WebSocket }, retryDelay: 10 })
+
+    const params = { ...imageParams, taskUUID: 'lost-13', deliveryMethod: 'sync' }
+    const error = await failureOf(client.run(params as never))
+
+    expect(error.code).toBe('validation')
+    expect(server.sentOn('getTaskDetails')).toEqual([])
+    await client.disconnect()
+  })
+
+  it('calls onResult for a result read back over WebSocket', async () => {
+    const server = createServer()
+    server.onTask((task, deliver, socket) => {
+      if (task.taskType === 'getTaskDetails') {
+        deliver({
+          data: [{
+            taskType: 'getTaskDetails', taskUUID: task.taskUUID, request: [], response: success(task.taskUUID), 
+          }], 
+        })
+        return
+      }
+      if (socket.id === 1) { server.drop() }
+    })
+    const client = await createClient({ apiKey: 'test', dependencies: { WebSocket: server.WebSocket }, retryDelay: 10 })
+    const seen: unknown[] = []
+
+    const params = { ...imageParams, taskUUID: 'lost-15', deliveryMethod: 'sync' }
+    await client.run(params as never, { onResult: (item) => { seen.push(item) } })
+
+    expect(seen).toHaveLength(1)
+    await client.disconnect()
+  })
+
+  it('settles at once when disconnect() comes while it waits to read again', async () => {
+    const server = createServer()
+    server.onTask((task, deliver, socket) => {
+      if (task.taskType === 'getTaskDetails') {
+        deliver({
+          data: [{
+            taskType: 'getTaskDetails', taskUUID: task.taskUUID, request: [], response: null, 
+          }], 
+        })
+        return
+      }
+      if (socket.id === 1) { server.drop() }
+    })
+    const client = await createClient({ apiKey: 'test', dependencies: { WebSocket: server.WebSocket }, retryDelay: 10 })
+    const params = { ...imageParams, taskUUID: 'lost-16', deliveryMethod: 'sync' }
+    const outcome = failureOf(client.run(params as never))
+    await waitFor(() => server.sentOn('getTaskDetails').length === 1)
+    await sleep(50)
+
+    const disconnectedAt = Date.now()
+    await client.disconnect()
+    const error = await outcome
+
+    expect(Date.now() - disconnectedAt).toBeLessThan(500)
+    expect(error.message).toContain('getTaskDetails for lost-16')
+    expect(server.sockets).toHaveLength(2)
+  })
+
+  it('stops over WebSocket when the call is aborted between reads', async () => {
+    const server = createServer()
+    server.onTask((task, deliver, socket) => {
+      if (task.taskType === 'getTaskDetails') {
+        deliver({
+          data: [{
+            taskType: 'getTaskDetails', taskUUID: task.taskUUID, request: [], response: { data: [row(task.taskUUID)] }, 
+          }], 
+        })
+        return
+      }
+      if (socket.id === 1) { server.drop() }
+    })
+    const client = await createClient({ apiKey: 'test', dependencies: { WebSocket: server.WebSocket }, retryDelay: 10 })
+    await client.connect()
+    const controller = new AbortController()
+    const params = { ...imageParams, taskUUID: 'lost-12', deliveryMethod: 'sync' }
+    const outcome = failureOf(client.run(params as never, { signal: controller.signal }))
+    await waitFor(() => server.sockets.length === 2 && client.isConnected())
+    await sleep(50)
+
+    controller.abort()
+    const error = await outcome
+
+    expect(error.code).toBe('aborted')
+    expect(server.sentOn('getTaskDetails')).toEqual([])
+    await client.disconnect()
+  })
+
+  it.each([
+    ['a task with several results', { ...imageParams, numberResults: 2, deliveryMethod: 'sync' }], ['async text, which the server does not dedupe', { taskType: 'textInference', model: 'x:1@1', deliveryMethod: 'async' }],
+  ])('leaves %s to the caller', async (_case, params) => {
+    const { calls, fetchImpl } = replyLostThen([finished])
+    const client = await restClient(fetchImpl)
+
+    const error = await failureOf(client.run({ ...params, taskUUID: 'lost-7' } as never))
+
+    expect(error.retryable).toBe(false)
+    expect(calls.every((call) => call !== 'getTaskDetails')).toBe(true)
+  })
+
+  it('leaves a task type the server does not record to the caller', async () => {
+    const { calls, fetchImpl } = replyLostThen([finished])
+    const client = await restClient(fetchImpl)
+
+    const error = await failureOf(client.imageUpload({ image: 'data:image/png;base64,AA==', taskUUID: 'lost-8' } as never))
+
+    expect(error.retryable).toBe(false)
+    expect(calls).toEqual(['imageUpload'])
+  })
+
+  it('does not read back a sync task that reached the timeout of the call', async () => {
+    const calls: string[] = []
+    const hang = async (_url: string, init: RequestInit) => {
+      calls.push(taskOf(init).taskType as string)
+      return new Promise((_, reject) => {
+        init.signal?.addEventListener('abort', () => reject(Object.assign(new Error('aborted'), { name: 'AbortError' })))
+      })
+    }
+    const client = await restClient(hang)
+    jest.useFakeTimers()
+
+    const error = await settle(client.run({ ...imageParams, taskUUID: 'lost-9', deliveryMethod: 'sync' } as never, { timeout: 500 }), 3000) as RunwareError
+
+    expect(error.code).toBe('timeout')
+    expect(calls).toEqual(['imageInference'])
+  })
+
+  it('reads back a sync task cut off by a dropped connection over the new socket', async () => {
+    const server = createServer()
+    server.onTask((task, deliver, socket) => {
+      if (task.taskType === 'getTaskDetails') {
+        deliver({
+          data: [{
+            taskType: 'getTaskDetails', taskUUID: task.taskUUID, request: [], response: { data: [row(task.taskUUID)] }, 
+          }], 
+        })
+        return
+      }
+      if (socket.id === 1) { server.drop() }
+    })
+    const client = await createClient({ apiKey: 'test', dependencies: { WebSocket: server.WebSocket }, retryDelay: 10 })
+    await client.connect()
+
+    const results = await client.run({ ...imageParams, taskUUID: 'lost-10', deliveryMethod: 'sync' } as never)
+
+    expect(results as unknown).toEqual([row('lost-10')])
+    expect(server.sentOn('imageInference')).toEqual([1])
+    expect(server.sentOn('getTaskDetails')).toEqual([2])
+    await client.disconnect()
   })
 })

@@ -31,7 +31,13 @@ import {
   isNodeJS,
 } from './config.js'
 import { createTransport } from './transport/index.js'
-import { canResend, markMayStillRun } from './transport/resend.js'
+import {
+  canRecover,
+  canResend,
+  isReplyLost,
+  markMayStillRun,
+  markReplyLost,
+} from './transport/resend.js'
 import { createRegistry } from './registry.js'
 import { SCHEMAS_BASE_URL } from './constants.js'
 import { createContentClient, type ContentClient } from './content.js'
@@ -351,10 +357,13 @@ const executeWebSocketSync = async (
 
         if (response.error) {
           cleanup()
-          reject(parseApiError(response.error, {
+          const parsed = parseApiError(response.error, {
             taskType: task.taskType,
             model: task.model as string | undefined,
-          }))
+          })
+          const frames = Array.isArray(response.error) ? response.error : [response.error]
+          // The transport lost the connection after sending this task.
+          reject(frames.some((frame) => frame.code === 'connectionLost') ? markReplyLost(parsed) : parsed)
           return
         }
 
@@ -931,10 +940,116 @@ const pollRestTasks = async (
   return resultsPerTask
 }
 
+// `getTaskDetails` answers `taskNotFound` until the task's first event reaches
+// the store it reads, about 5s (nexus flushes events every 5s). Much longer
+// than that, the task most likely never arrived.
+const RECOVERY_NOT_FOUND_MS = 30_000
+
+// Bounds a read, retries included, by the call's deadline.
+const readTaskDetails = async (
+  taskUUID: string,
+  transport: Transport,
+  config: SDKConfig,
+  signal: AbortSignal | undefined,
+  deadline: number,
+): Promise<Record<string, unknown> | undefined> => {
+  const tasks = normalizeTasks('getTaskDetails', { taskUUID })
+  const controller = new AbortController()
+  const stop = () => { controller.abort() }
+  const timer = setTimeout(stop, deadline - Date.now())
+  signal?.addEventListener('abort', stop, { once: true })
+  const readOptions = { signal: controller.signal, timeout: deadline - Date.now() }
+  try {
+    if (transport.type === 'websocket') {
+      const results = await executeWebSocketSync(tasks, transport, config, readOptions)
+      return results[0] as Record<string, unknown> | undefined
+    }
+    // An answer with errors arrives as a 4xx, which the transport throws.
+    return toResultsArray(await transport.sendRequest(tasks, readOptions))[0]
+  } finally {
+    clearTimeout(timer)
+    signal?.removeEventListener('abort', stop)
+  }
+}
+
+// Waits before the next read. Over WebSocket it also wakes when the transport
+// fails the task's subscribers, as disconnect() does, so the call settles then
+// instead of after the wait.
+const waitBeforeRead = async (
+  taskUUID: string,
+  ms: number,
+  transport: Transport,
+  signal: AbortSignal | undefined,
+): Promise<void> => new Promise<void>((resolve) => {
+  const done = () => {
+    clearTimeout(timer)
+    signal?.removeEventListener('abort', done)
+    resolve()
+  }
+  const timer = setTimeout(done, ms)
+  signal?.addEventListener('abort', done, { once: true })
+  if (transport.type === 'websocket') { transport.subscribeToTask(taskUUID, done) }
+}).finally(() => {
+  if (transport.type === 'websocket') { transport.unsubscribeFromTask(taskUUID) }
+})
+
+/**
+ * Reads the result of a sync task whose reply was lost with `getTaskDetails`,
+ * until the call's deadline. It waits while the task is unknown for a short
+ * while, or recorded with no response yet. Any other answer that is not the
+ * task's outcome gives up with the original error, which says how to read it.
+ */
+const recoverSyncTask = async (
+  task: TaskPayload,
+  lost: unknown,
+  transport: Transport,
+  config: SDKConfig,
+  options: RunOptions | undefined,
+  deadline: number,
+): Promise<unknown[]> => {
+  const signal = options?.signal
+  const notFoundUntil = Date.now() + RECOVERY_NOT_FOUND_MS
+  const dispatcher = createItemDispatcher(config, options)
+  const aborted = () => createRunwareError('aborted', 'Request aborted')
+  config.log.request(`Reply to ${task.taskUUID} lost, reading its result with getTaskDetails`)
+
+  let delay = 1000
+  for (;;) {
+    await waitBeforeRead(task.taskUUID, Math.min(delay, deadline - Date.now()), transport, signal)
+    if (signal?.aborted) { throw aborted() }
+    if (Date.now() >= deadline) { throw lost }
+    delay = Math.min(delay * 1.5, 10_000)
+
+    let details: Record<string, unknown> | undefined
+    try {
+      details = await readTaskDetails(task.taskUUID, transport, config, signal, deadline)
+    } catch (error) {
+      if (signal?.aborted) { throw aborted() }
+      if (isRunwareError(error) && error.code === 'notFound' && Date.now() < notFoundUntil) { continue }
+      throw lost
+    }
+
+    const response = details?.response as { data?: unknown, errors?: unknown } | null | undefined
+    if (Array.isArray(response?.errors) && response.errors.length > 0) {
+      const failure = parseApiError({ errors: response.errors }, {
+        taskType: task.taskType,
+        model: task.model as string | undefined,
+      })
+      failure.taskUUID ??= task.taskUUID
+      throw failure
+    }
+    if (Array.isArray(response?.data) && response.data.length > 0) {
+      dispatcher.dispatch(response.data as Record<string, unknown>[])
+      return response.data
+    }
+  }
+}
+
 /**
  * Dispatch a task to the right transport. Shared prologue handles validation
  * and early-abort checks; transport-specific logic lives in executeWebSocket
- * / executeRest.
+ * / executeRest. A sync task whose reply was lost is read back with
+ * `getTaskDetails` while the call has time left.
  */
 const execute = async (
   taskType: string,
@@ -953,12 +1068,19 @@ const execute = async (
     await validateTasks(tasks, config)
   }
 
-  if (transport.type === 'websocket') {
-    await transport.ensureConnected?.()
-    return executeWebSocket(tasks, transport, config, options)
+  const deadline = Date.now() + (options?.timeout ?? config.timeout)
+  try {
+    if (transport.type === 'websocket') {
+      await transport.ensureConnected?.()
+      return await executeWebSocket(tasks, transport, config, options)
+    }
+    return await executeRest(tasks, transport, config, options)
+  } catch (error) {
+    // run() sends one task, and no other call sends a type canRecover allows.
+    const [task] = tasks
+    if (!task || !isReplyLost(error) || !canRecover(task)) { throw error }
+    return recoverSyncTask(task, error, transport, config, options, deadline)
   }
-
-  return executeRest(tasks, transport, config, options)
 }
 
 type ClientConfig = Partial<SDKConfig> & { apiKey: string }

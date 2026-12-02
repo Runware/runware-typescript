@@ -210,7 +210,7 @@ const videos = await client.run({ model: 'google:3@3', positivePrompt: '...', wi
 await client.disconnect()
 ```
 
-WebSocket connections are automatically recovered on network interruptions. Requests made while the connection is down wait for it to come back. After a reconnect, the SDK sends again any read, and any async request the API refuses to run twice, that had no reply yet. A request that may already have run (sync tasks, uploads, async text and audio) fails with a `connection` error and `retryable: false` instead of being sent twice.
+WebSocket connections are automatically recovered on network interruptions. Requests made while the connection is down wait for it to come back. After a reconnect, the SDK sends again any read, and any async request the API refuses to run twice, that had no reply yet. A request that may already have run is never sent twice. A sync inference task with one result is read back with `getTaskDetails` until its timeout. Anything else that may have run (uploads, async text and audio, a sync task with several results) fails with a `connection` error and `retryable: false`.
 
 Call `client.disconnect()` to close the connection cleanly. This also stops any in-flight reconnect attempts — subsequent `connect()` calls re-enable reconnection.
 
@@ -391,7 +391,7 @@ The constructor derives `code` and the `documentation` URL from the raw code + m
 | `timeout` | `1_200_000` (ms) | per-HTTP-call (one POST, one `getResponse` poll) |
 | `pollTimeout` | `1_200_000` (ms) | end-to-end polling budget on either transport |
 | `authTimeout` | `15_000` (ms) | WebSocket auth handshake |
-| `maxRetries` | `3` | REST retries after a timeout, a network error, a 5xx, a 408 or a 429. A request that could run twice (sync tasks, uploads, async text and audio) is resent only when it never reached the API (408, 429, or a connection that never opened). When its outcome is unknown, it fails with `retryable: false` and the `taskUUID` to read its result |
+| `maxRetries` | `3` | REST retries after a timeout, a network error, a 5xx, a 408 or a 429. A request that could run twice (sync tasks, uploads, async text and audio) is resent only when it never reached the API (408, 429, or a connection that never opened). When its outcome is unknown, a sync inference task with one result is read back with `getTaskDetails`, and anything else fails with `retryable: false` and the `taskUUID` to read its result |
 | `retryDelay` | `1_000` (ms) | base backoff |
 | `retryStrategy` | `'exponential'` | or `'linear'` |
 | `maxReconnectAttempts` | `Infinity` | WebSocket reconnect cap |

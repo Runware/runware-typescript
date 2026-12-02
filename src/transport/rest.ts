@@ -9,6 +9,7 @@ import {
   canResend,
   isDedupedAsyncSubmission,
   markMayStillRun,
+  markReplyLost,
 } from './resend.js'
 
 type TimeoutError = Error & { isTimeoutError: true }
@@ -154,7 +155,7 @@ export const createRestTransport = (config: SDKConfig): RestTransport => {
         ? attempts.mayHaveArrived && payload.some(isDedupedAsyncSubmission)
         : mayHaveRun(error)
       if (unknownOutcome && isRunwareError(failure)) {
-        markMayStillRun(failure, payload)
+        markReplyLost(markMayStillRun(failure, payload))
       }
       throw failure
     }

@@ -40,6 +40,51 @@ export const isDedupedAsyncSubmission = (task: TaskPayload): boolean =>
 export const canResend = (task: TaskPayload): boolean =>
   READ_ONLY_TASK_TYPES.has(task.taskType) || isDedupedAsyncSubmission(task)
 
+// Task types the server records for `getTaskDetails` (nexus
+// `TaskEventLogger::isInferenceTask`). Any other type answers `taskNotFound`.
+const DETAILS_TASK_TYPES = new Set([
+  'imageInference',
+  '3dInference',
+  'imageCaption',
+  'videoCaption',
+  'caption',
+  'audioTranscription',
+  'promptEnhance',
+  'imageUpscale',
+  'upscale',
+  'imageBackgroundRemoval',
+  'removeBackground',
+  'imageMasking',
+  'photoMaker',
+  'videoInference',
+  'audioInference',
+  'textInference',
+  'vectorize',
+  'training',
+  'tools',
+])
+
+/**
+ * Whether a sync task whose reply was lost can be read back with
+ * `getTaskDetails`. It returns only one result of a task that has several
+ * (measured 2026-12-02), so a task qualifies only with a single result.
+ */
+export const canRecover = (task: TaskPayload): boolean =>
+  task.deliveryMethod !== 'async'
+  && DETAILS_TASK_TYPES.has(task.taskType)
+  && (Number(task.numberResults) || 1) === 1
+
+const replyLost = new WeakSet<Error>()
+
+/** Marks the error of a sync submission that may have reached the server and got no reply. */
+export const markReplyLost = <E extends Error>(error: E): E => {
+  replyLost.add(error)
+  return error
+}
+
+export const isReplyLost = (error: unknown): boolean =>
+  error instanceof Error && replyLost.has(error)
+
 const resultReader = (tasks: TaskPayload[]): string => {
   const async = tasks.filter((task) => task.deliveryMethod === 'async').length
   if (async === tasks.length) { return 'getResponse' }

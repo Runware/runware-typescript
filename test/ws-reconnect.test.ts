@@ -373,6 +373,14 @@ describe('run() over a dropping connection', () => {
         return
       }
       if (socket.id === 1) { return }
+      if (task.taskType === 'getTaskDetails') {
+        deliver({
+          data: [{
+            taskType: 'getTaskDetails', taskUUID: task.taskUUID, request: [], response: success(task.taskUUID), 
+          }], 
+        })
+        return
+      }
       if (task.taskType === 'modelSearch') {
         const result = {
           taskType: 'modelSearch',
@@ -416,7 +424,9 @@ describe('run() over a dropping connection', () => {
     expect(doubleOutcome.ok && doubleOutcome.value).toHaveLength(2)
     expect(lastOutcome.ok && lastOutcome.value).toHaveLength(1)
     expect(searchOutcome.ok).toBe(true)
-    expect(!syncOutcome.ok && syncOutcome.error.code).toBe('connection')
+    // The sync task is read back, never sent again.
+    expect(syncOutcome.ok && syncOutcome.value).toHaveLength(1)
+    expect(server.sentOn('getTaskDetails')).toEqual([2])
     expect(server.sentOn('modelSearch')).toEqual([1, 2])
     const syncSends = server.received.filter((entry) => (
       entry.task.taskType === 'imageInference' && entry.task.deliveryMethod === 'sync'
