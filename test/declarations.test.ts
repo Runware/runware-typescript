@@ -18,15 +18,27 @@ const run = (args: string[], cwd: string) => {
 const consumer = `import { createClient } from '@runware/sdk'
 
 const client = await createClient({ apiKey: 'x' })
-const images = await client.run({ model: 'runware:101@1', positivePrompt: 'a cat', width: 1024, height: 1024 })
+declare const seed: number | undefined
+const images = await client.run({ model: 'runware:101@1', positivePrompt: 'a cat', width: 1024, height: 1024, seed })
 const url: string | undefined = images[0]?.imageURL
+declare const textModel: string | undefined
+const messages = [{ role: 'user', content: 'Hi' }] as const
+await client.stream({ model: 'google:gemini@3-flash', messages })
+await client.stream({ model: textModel, messages })
 // @ts-expect-error a typed result refuses this, an untyped one would not
 const wrong: number = images[0]?.imageURL
 export { url, wrong }
 `
 
+// A misspelled field on a curated model, which has to name the field.
+const misspelled = `import { createClient } from '@runware/sdk'
+
+const client = await createClient({ apiKey: 'x' })
+await client.run({ model: 'runware:400@2', positivePromt: 'a cat', width: 1024, height: 1024 })
+`
+
 describe('published declarations', () => {
-  it('type-check in a nodenext project, with and without skipLibCheck', () => {
+  it('type-check in a nodenext project, with and without skipLibCheck, and name a misspelled field', () => {
     const project = mkdtempSync(join(tmpdir(), 'runware-sdk-dts-'))
     const pkg = join(project, 'node_modules', '@runware', 'sdk')
     mkdirSync(pkg, { recursive: true })
@@ -53,6 +65,7 @@ describe('published declarations', () => {
         moduleResolution: 'nodenext',
         target: 'es2022',
         strict: true,
+        exactOptionalPropertyTypes: true,
         noEmit: true,
         types: [],
       },
@@ -61,5 +74,16 @@ describe('published declarations', () => {
 
     expect(run(['-p', '.'], project).output).toBe('')
     expect(run(['-p', '.', '--skipLibCheck'], project).output).toBe('')
+
+    writeFileSync(join(project, 'misspelled.ts'), misspelled)
+    writeFileSync(join(project, 'tsconfig.misspelled.json'), JSON.stringify({
+      extends: './tsconfig.json',
+      include: ['misspelled.ts'],
+    }))
+    expect(run(['-p',
+      'tsconfig.misspelled.json',
+      '--pretty',
+      'false'], project).output)
+      .toContain('\'positivePromt\' does not exist in type \'BflFlux2Klein9bParams')
   }, 120_000)
 })

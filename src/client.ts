@@ -12,6 +12,7 @@ import type {
   UtilityMap,
   RunParams,
 } from './types/task-map.js'
+import type { ModelParamsMap } from './types/model-params.js'
 import type { TextStream } from './types/stream.js'
 import type { Registry } from './registry.js'
 
@@ -51,6 +52,28 @@ import type {
   ServerlessTask,
 } from './types/serverless.js'
 
+// A model with no params type of its own, such as a community fine-tune.
+type OtherModel<M extends string> = M extends ModelAIR ? never : M
+
+type TextModelAIR = {
+  [M in ModelAIR]: ModelParamsMap[M] extends { taskType?: 'textInference' | undefined } ? M : never
+}[ModelAIR]
+
+// A curated AIR written as a literal gets its model's own params type. Any
+// other model, or one held in a `string`, keeps the loose params it always had.
+// `run` and `stream` infer M from a `{ model: M }` beside these: inferred
+// through the conditional, M became `string` whenever the call had another
+// mistake, and the call compiled.
+type RunParamsFor<M extends string> = M extends ModelAIR ? ModelParamsMap[M] : RunParams
+
+type RunResultFor<M extends string> = M extends ModelAIR
+  ? ModelResultMap[M][]
+  : Record<string, unknown>[]
+
+type StreamParamsFor<M extends string> = M extends ModelAIR
+  ? M extends TextModelAIR ? ModelParamsMap[M] : never
+  : Record<string, unknown>
+
 export type RunwareClient = {
   connect: () => Promise<void>
   disconnect: () => Promise<void>
@@ -59,38 +82,36 @@ export type RunwareClient = {
   /**
    * Run an inference task.
    *
-   * With an official model — return type auto-inferred:
+   * With a curated model AIR — params checked against the model's schema,
+   * result type inferred:
    *   client.run({ model: 'inworld:tts@2', ... })  → AudioInferenceResult[]
    *
-   * With an architecture generic — typed params and results:
+   * With an architecture generic — typed params and results, for a
+   * community fine-tune or to skip the curated model's own params type:
    *   client.run<'sdxl'>({ model: '...', positivePrompt: '...' })
    *
-   * Without — loose params, untyped result:
+   * Any other model — loose params:
    *   client.run({ model: '...', positivePrompt: '...' })
    */
   run: {
-    // Inferred from curated model AIR — no generic needed
-    <M extends ModelAIR>(
-      params: { model: M } & Record<string, unknown>,
-      options?: RunOptions,
-    ): Promise<ModelResultMap[M][]>
-
     <T extends RoutedTaskType>(
       params: RoutedMap[T]['params'] & { taskType: T },
       options?: RunOptions,
     ): Promise<RoutedMap[T]['result'][]>
 
-    // Explicit architecture generic
-    <S extends SchemaKey>(
-      params: SchemaMap[S]['params'],
+    // An explicit generic leaves M at `string`, so `run<'image'>` takes any
+    // model. Without one, M is the model, and a curated AIR does not match.
+    <S extends SchemaKey, M extends string = string>(
+      params: SchemaMap[S]['params'] & { model: OtherModel<M> },
       options?: RunOptions,
     ): Promise<SchemaMap[S]['result'][]>
 
-    // Untyped fallback
-    (
-      params: RunParams,
+    // Last, because `Parameters` and `ReturnType` read the last signature, and
+    // with M at `string` it gives the loose types they always gave.
+    <M extends string>(
+      params: RunParamsFor<M> & { model: M },
       options?: RunOptions,
-    ): Promise<Record<string, unknown>[]>
+    ): Promise<RunResultFor<M>>
   }
 
   /**
@@ -109,8 +130,8 @@ export type RunwareClient = {
    *   const stream = client.stream({ model: '...', messages: [...] })
    *   for await (const word of stream.textStream) { console.log(word) }
    */
-  stream: (
-    params: Record<string, unknown>,
+  stream: <M extends string>(
+    params: StreamParamsFor<M> & { model?: M | undefined },
     options?: StreamOptions,
   ) => Promise<TextStream>
 

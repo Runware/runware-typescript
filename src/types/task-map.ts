@@ -4228,6 +4228,7 @@ export type ModelSearchResult = {
   defaultNumberOfFrames?: number
   /** Default duration in seconds. */
   defaultDuration?: number
+  [key: string]: unknown
 })[]
   [key: string]: unknown
 }
@@ -4665,6 +4666,7 @@ export type ApiError = {
   taskUUID?: string
   /** A link to relevant documentation. */
   documentation?: string
+  [key: string]: unknown
 }[]
 }
 

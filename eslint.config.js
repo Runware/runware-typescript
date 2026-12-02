@@ -7,6 +7,7 @@ export default [
       'dist/**',
       'node_modules/**',
       'src/types/task-map.ts',
+      'src/types/model-params.ts',
     ],
   },
   {

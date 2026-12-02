@@ -2,7 +2,8 @@
  * TypeScript type generator for the Runware SDK.
  *
  * Reads `schema-map.json` from the schemas service — the same bundle the
- * Python generator consumes — and emits `src/types/task-map.ts`.
+ * Python generator consumes — and emits `src/types/task-map.ts` and
+ * `src/types/model-params.ts`.
  *
  * Source resolution order:
  *   1. `RUNWARE_SCHEMA_MAP_PATH` env var (a path to a local JSON file)
@@ -22,6 +23,9 @@ import { SCHEMAS_VERSION } from '../src/_schemas-version'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const OUTPUT_PATH = join(ROOT, 'src', 'types', 'task-map.ts')
+// Types only, kept apart from task-map.ts so the bundle's source map does not
+// carry them.
+const MODEL_PARAMS_PATH = join(ROOT, 'src', 'types', 'model-params.ts')
 // Optional local checkout fallback for offline dev. Real usage hits REMOTE_URL.
 const LOCAL_FALLBACK = resolve(ROOT, '..', 'schemas', 'dist-worker', 'schema-map.json')
 const REMOTE_URL = `https://schemas.runware.ai/releases/${SCHEMAS_VERSION}/schema-map.json`
@@ -130,15 +134,20 @@ const SHAPE_KEYWORDS = [
 const describesShape = (schema: any): boolean =>
   SHAPE_KEYWORDS.some((keyword) => schema?.[keyword] !== undefined)
 
+// Under an object with its own properties, a variant's properties narrow those
+// (a field required in one branch), and rendering the variants alone would drop
+// every other field.
 const unionVariants = (schema: any): any[] | undefined => {
   const variants = schema.oneOf ?? schema.anyOf
-  if (!Array.isArray(variants)) { return undefined }
-  const hasOwnShape = schema.type !== undefined || schema.properties !== undefined
-  if (hasOwnShape && !variants.some(describesShape)) { return undefined }
+  if (!Array.isArray(variants) || schema.properties !== undefined) { return undefined }
+  if (schema.type !== undefined && !variants.some(describesShape)) { return undefined }
   return variants
 }
 
-const schemaToTs = (schema: any): string => {
+// Params types (`input`) take readonly arrays and let an optional field hold
+// `undefined`, so a params object declared `as const`, or built under
+// `exactOptionalPropertyTypes`, still fits. Result types keep the schema's shape.
+const schemaToTs = (schema: any, input = false): string => {
   if (!schema || typeof schema !== 'object') { return 'unknown' }
 
   if (schema.const !== undefined) {
@@ -152,11 +161,11 @@ const schemaToTs = (schema: any): string => {
   }
   const variants = unionVariants(schema)
   if (variants) {
-    const types = [...new Set(variants.map((sub: any) => schemaToTs(sub)))]
+    const types = [...new Set(variants.map((sub: any) => schemaToTs(sub, input)))]
     return types.length === 1 ? types[0] : types.join(' | ')
   }
   if (schema.allOf && !schema.type) {
-    return schemaToTs(mergeAllOf(schema.allOf))
+    return schemaToTs(mergeAllOf(schema.allOf), input)
   }
 
   const type = schema.type
@@ -166,14 +175,12 @@ const schemaToTs = (schema: any): string => {
   if (type === 'boolean') { return 'boolean' }
   if (type === 'null') { return 'null' }
   if (type === 'array') {
-    if (schema.items) {
-      const itemType = schemaToTs(schema.items)
-      return itemType.includes('|') ? `(${itemType})[]` : `${itemType}[]`
-    }
-    return 'unknown[]'
+    const itemType = schemaToTs(schema.items, input)
+    const array = /\||^readonly /.test(itemType) ? `(${itemType})[]` : `${itemType}[]`
+    return input ? `readonly ${array}` : array
   }
   if (type === 'object' || schema.properties) {
-    return objectToTs(schema)
+    return objectToTs(schema, input)
   }
   if (Array.isArray(type)) {
     return type.map((t: string) => {
@@ -188,7 +195,10 @@ const schemaToTs = (schema: any): string => {
 }
 
  
-const objectToTs = (schema: any): string => {
+const propertyType = (schema: any, optional: string, input = false): string =>
+  `${schemaToTs(schema, input)}${input && optional ? ' | undefined' : ''}`
+
+const objectToTs = (schema: any, input: boolean): string => {
   const props = schema.properties
   if (!props || Object.keys(props).length === 0) {
     return 'Record<string, unknown>'
@@ -199,8 +209,9 @@ const objectToTs = (schema: any): string => {
   for (const [key, sub] of Object.entries(props) as [string, any][]) {
     if (sub.description) { lines.push(`/** ${sub.description} */`) }
     const optional = required.has(key) ? '' : '?'
-    lines.push(`${key}${optional}: ${schemaToTs(sub)}`)
+    lines.push(`${key}${optional}: ${propertyType(sub, optional, input)}`)
   }
+  if (schema.additionalProperties === true) { lines.push('[key: string]: unknown') }
   return `{\n${lines.map((l) => '  ' + l).join('\n')}\n}`
 }
 
@@ -217,11 +228,14 @@ const mergeAllOf = (allOf: any[]): any => {
 
 type EmitOpts = {
   stripTaskFields?: boolean
+  // Required by the schema but filled in by the SDK when left out.
+  optional?: string[]
+  input?: boolean
   indexSignature?: boolean
   description?: string
 }
 
-const emitType = (name: string, schema: Json | undefined, opts?: EmitOpts): string => {
+export const emitType = (name: string, schema: Json | undefined, opts?: EmitOpts): string => {
   const lines: string[] = []
 
    
@@ -252,13 +266,13 @@ const emitType = (name: string, schema: Json | undefined, opts?: EmitOpts): stri
     }
   }
 
-  const requiredSet = new Set(required)
+  const requiredSet = new Set(required.filter((key) => !opts?.optional?.includes(key)))
   const propLines: string[] = []
    
   for (const [key, sub] of Object.entries(props) as [string, any][]) {
     if (sub.description) { propLines.push(`  /** ${sub.description} */`) }
     const optional = requiredSet.has(key) ? '' : '?'
-    propLines.push(`  ${key}${optional}: ${schemaToTs(sub)}`)
+    propLines.push(`  ${key}${optional}: ${propertyType(sub, optional, opts?.input)}`)
   }
   if (opts?.indexSignature || s.additionalProperties === true) { propLines.push('  [key: string]: unknown') }
 
@@ -315,12 +329,12 @@ const main = async () => {
   const resultMap = new Map<string, string>()
   const utilEntries: Array<{ taskType: string, paramsType: string }> = []
 
-  const output: string[] = []
-  output.push(`/**
+  const header = `/**
  * AUTO-GENERATED from schema-map@${SCHEMAS_VERSION} — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
-`)
+`
+  const output: string[] = [header]
 
   // ----- architectures -----
   const sortedArchitectures = Object.entries(schemaMap.architectures ?? {})
@@ -476,12 +490,15 @@ const main = async () => {
   }
 
   // ----- curated models -----
-  const modelEntries: Array<{ model: string, taskType: string, id: string }> = []
+  type ModelEntry = { model: string, taskType: string, id: string, requestSchema: Json }
+  const modelEntries: ModelEntry[] = []
   for (const entry of schemaMap.inference ?? []) {
     if (!entry.air || !entry.requestSchema) { continue }
     const taskType = extractTaskType(entry.requestSchema)
     if (!taskType) { continue }
-    modelEntries.push({ model: entry.air, taskType, id: entry.slug })
+    modelEntries.push({
+      model: entry.air, taskType, id: entry.slug, requestSchema: entry.requestSchema,
+    })
   }
 
   // ----- SchemaMap + UtilityMap -----
@@ -548,17 +565,32 @@ const main = async () => {
     }
   }
 
-  // ----- models + ModelResultMap -----
+  // ----- models + ModelParamsMap + ModelResultMap -----
   const modelLines: string[] = []
+  const modelParamsLines: string[] = []
   const modelResultLines: string[] = []
+  const modelParamsOutput: string[] = [`${header}import type { ModelAIR } from './task-map.js'
+`]
   const seenModels = new Set<string>()
   const sortedModels = modelEntries.sort((a, b) => a.model.localeCompare(b.model))
-  for (const { model, taskType, id } of sortedModels) {
+  for (const {
+    model, taskType, id, requestSchema,
+  } of sortedModels) {
     if (seenModels.has(model)) { continue }
     seenModels.add(model)
     modelLines.push(`  '${model}': { taskType: '${taskType}', id: '${id}' }`)
     const resultType = resultMap.get(taskType)
-    if (resultType) { modelResultLines.push(`  '${model}': ${resultType}`) }
+    if (!resultType) { continue }
+    const paramsType = toPascalCase(id) + 'Params'
+    modelParamsOutput.push(emitType(paramsType, requestSchema, {
+      stripTaskFields: false,
+      optional: ['taskType', 'taskUUID'],
+      input: true,
+      description: `Params for \`${model}\`.`,
+    }))
+    modelParamsOutput.push('')
+    modelParamsLines.push(`  '${model}': ${paramsType}`)
+    modelResultLines.push(`  '${model}': ${resultType}`)
   }
 
   output.push(`
@@ -638,10 +670,23 @@ export type RunParams = {
 }
 `)
 
+  modelParamsOutput.push(`/**
+ * Curated model AIRs → params type. \`client.run({ model: 'inworld:tts@2', ... })\`
+ * checks its params against this model's own schema.
+ */
+export type ModelParamsMap = {
+${modelParamsLines.join('\n')}
+}
+
+/** Params of one curated model: \`ModelParams<'inworld:tts@2'>\`. */
+export type ModelParams<M extends ModelAIR> = ModelParamsMap[M]
+`)
+
   await writeFile(OUTPUT_PATH, output.join('\n'), 'utf-8')
+  await writeFile(MODEL_PARAMS_PATH, modelParamsOutput.join('\n'), 'utf-8')
 
   const lineCount = output.join('\n').split('\n').length
-  console.log(`\n✅ ${OUTPUT_PATH}`)
+  console.log(`\n✅ ${OUTPUT_PATH}, ${MODEL_PARAMS_PATH}`)
   console.log(`   ${archEntries.length} schema entries, ${utilEntries.length} utilities, ${lineCount} lines`)
 
   if (strict && warnings.length > 0) {
@@ -650,4 +695,6 @@ export type RunParams = {
   }
 }
 
-main().catch((e) => { console.error(e); process.exit(1) })
+if (import.meta.main) {
+  main().catch((e) => { console.error(e); process.exit(1) })
+}

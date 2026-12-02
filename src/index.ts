@@ -59,6 +59,7 @@ export type {
   RoutedUpscaleParams,
   RoutedVectorizeParams,
 } from './types/task-map.js'
+export type { ModelParams, ModelParamsMap } from './types/model-params.js'
 export type { TextStream, TextStreamResult, TextStreamChunk } from './types/stream.js'
 export type {
   ServerlessTask,

@@ -91,7 +91,7 @@ const images = await client.run<'sdxl'>({
   width: 1024,
   height: 1024,
   steps: 30,
-  scheduler: 'DPMSolverMultistep',
+  scheduler: 'DPMSolverMultistepScheduler',
   // ^ TypeScript knows every valid param for SDXL
 })
 
@@ -136,8 +136,8 @@ The registry indexes every curated model under both its AIR (`runware:400@1`) an
 
 ```typescript
 // Both call the same model.
-await client.run({ model: 'runware:400@1', positivePrompt: '...' })
-await client.run({ model: 'bfl-flux-2-dev', positivePrompt: '...' })
+await client.run({ model: 'runware:400@1', positivePrompt: '...', width: 1024, height: 1024 })
+await client.run({ model: 'bfl-flux-2-dev', positivePrompt: '...', width: 1024, height: 1024 })
 ```
 
 The SDK rewrites slugs to canonical AIRs before sending. Non-curated identifiers (custom fine-tunes, unknown strings) pass through unchanged.
@@ -204,7 +204,7 @@ const client = await createClient({
 await client.connect() // optional: the first request connects too
 
 // Persistent connection — low latency for multiple operations
-const images = await client.run({ model: 'runware:400@1', positivePrompt: '...' })
+const images = await client.run({ model: 'runware:400@1', positivePrompt: '...', width: 1024, height: 1024 })
 const videos = await client.run({ model: 'google:3@3', positivePrompt: '...', width: 1280, height: 720 })
 
 await client.disconnect()
@@ -242,6 +242,8 @@ const [images, upscaled, caption] = await Promise.all([
   client.run({
     model: 'runware:400@1',
     positivePrompt: 'Abstract art',
+    width: 1024,
+    height: 1024,
     numberResults: 3,
   }),
   client.run<'upscale-image'>({
@@ -271,6 +273,8 @@ try {
   const images = await client.run({
     model: 'runware:400@1',
     positivePrompt: 'A detailed scene',
+    width: 1024,
+    height: 1024,
   }, { signal: controller.signal })
 } catch (error) {
   if (error.code === 'aborted') {
@@ -334,6 +338,8 @@ try {
   const images = await client.run({
     model: 'runware:400@1',
     positivePrompt: 'A detailed rendering',
+    width: 1024,
+    height: 1024,
   })
 } catch (error) {
   if (error instanceof RunwareError) {
@@ -479,6 +485,8 @@ The second argument to `client.run()` / `client.stream()` and the utility method
 await client.run({
   model: 'runware:400@1',
   positivePrompt: 'A landscape',
+  width: 1024,
+  height: 1024,
 }, {
   timeout: 600_000,                 // ms — override config.pollTimeout, and config.timeout for each REST request, for this call
   signal: controller.signal,        // AbortSignal — cancel this call (see Cancellation)
@@ -510,6 +518,7 @@ const client = await createClient({
 await client.run({
   model: 'runware:400@1',
   positivePrompt: 'A landscape',
+  height: 1024,
   width: -1, // ← caught locally
 })
 ```
@@ -755,6 +764,22 @@ const images = await client.run<'sdxl'>({
 // images is typed as ImageInferenceResult[]
 const url: string = images[0].imageURL
 ```
+
+With a curated model's AIR, `run()` and `stream()` check the params against that model's own schema, so a misspelled field, a value of the wrong type or a missing required field fails to compile. `ModelParams` names that type:
+
+```typescript
+import type { ModelParams } from '@runware/sdk'
+
+const params: ModelParams<'runware:400@1'> = {
+  model: 'runware:400@1',
+  positivePrompt: 'A serene mountain landscape',
+  width: 1024,
+  height: 1024,
+}
+const images = await client.run(params)
+```
+
+Any other model, such as a community fine-tune, takes loose params. A generic such as `run<'image'>` skips a curated model's own type.
 
 ## License
 
