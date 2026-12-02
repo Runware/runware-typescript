@@ -114,6 +114,21 @@ export type StreamOptions = {
   validate?: boolean
 }
 
+declare const resultType: unique symbol
+
+/**
+ * A task `submit()` sent. Pass it to `result()` to wait for its results, now or
+ * later. Its fields are plain data, and another process waits for the task
+ * with `result(taskUUID)`.
+ */
+export type SubmittedTask<R = Record<string, unknown>> = {
+  taskUUID: string
+  taskType: string
+  numberResults: number
+  /** Never set: carries the type `result()` returns. */
+  readonly [resultType]?: R
+}
+
 export type TaskPayload = {
   taskType: string
   taskUUID: string

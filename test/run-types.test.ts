@@ -47,7 +47,21 @@ const curated = async (client: RunwareClient, seed: number | undefined) => {
   // @ts-expect-error a misspelled field in a declared params object
   const misspelled: ModelParams<'runware:400@2'> = { ...image, positivePromt: 'a cat' }
 
-  return [typed, misspelled]
+  const task = await client.submit({ ...image })
+  const collected = await client.result(task)
+  const collectedTyped: Same<typeof collected, ImageInferenceResult[]> = true
+  // @ts-expect-error submit checks a curated model's params as run does
+  await client.submit({ ...image, positivePromt: 'a cat' })
+  const elsewhere = await client.result('a-task-uuid')
+  const elsewhereLoose: Same<typeof elsewhere, Record<string, unknown>[]> = true
+  const annotated = await client.result<ImageInferenceResult>('a-task-uuid')
+  const annotatedTyped: Same<typeof annotated, ImageInferenceResult[]> = true
+
+  return [typed,
+    misspelled,
+    collectedTyped,
+    elsewhereLoose,
+    annotatedTyped]
 }
 
 // Anything that is not a curated AIR written as a literal keeps the params and

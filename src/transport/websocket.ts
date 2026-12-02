@@ -48,8 +48,9 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
   let reconnectTimer: ReturnType<typeof setTimeout> | null = null
   let keyRejection: RunwareError | null = null
 
-  // Per-taskUUID routing prevents concurrent tasks from overwriting callbacks
-  const taskCallbacks = new Map<string, ResponseCallback<WsResponse>>()
+  // Per-taskUUID routing prevents concurrent tasks from overwriting callbacks.
+  // A task can have several, since two waits on one task each read its frames.
+  const taskCallbacks = new Map<string, Set<ResponseCallback<WsResponse>>>()
   const inFlight = new Map<string, InFlightRequest>()
 
   const setupHeartbeat = () => {
@@ -90,6 +91,13 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
     }
   }
 
+  const notify = (taskUUID: string, frame: WsResponse): boolean => {
+    const callbacks = taskCallbacks.get(taskUUID)
+    if (!callbacks) { return false }
+    for (const callback of [...callbacks]) { safeCall(callback, frame) }
+    return true
+  }
+
   const handleMessage = (event: { data: string | Buffer | ArrayBuffer | Buffer[] }): void => {
     connectionState.lastActivity = Date.now()
 
@@ -124,8 +132,7 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
         for (const [taskUUID, taskErrors] of errorsByTask) {
           const request = inFlight.get(taskUUID)
           inFlight.delete(taskUUID)
-          const callback = taskCallbacks.get(taskUUID)
-          if (!callback) { continue }
+          if (!taskCallbacks.has(taskUUID)) { continue }
 
           delivered = true
           const acceptedResend = request?.resent === true
@@ -134,13 +141,13 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
           const frame = acceptedResend
             ? { data: [{ taskType: request.task.taskType, taskUUID }] }
             : { error: taskErrors }
-          safeCall(callback, frame as WsResponse)
+          notify(taskUUID, frame as WsResponse)
         }
 
         if (unrouted.length > 0 || !delivered) {
           config.log.error('Unroutable WebSocket error', errors)
-          for (const [, callback] of taskCallbacks) {
-            safeCall(callback, { error: errors } as WsResponse)
+          for (const taskUUID of [...taskCallbacks.keys()]) {
+            notify(taskUUID, { error: errors } as WsResponse)
           }
         }
         return
@@ -174,10 +181,7 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
 
       for (const [taskUUID, items] of itemsByTask) {
         inFlight.delete(taskUUID)
-        const callback = taskCallbacks.get(taskUUID)
-        if (callback) {
-          safeCall(callback, { data: items } as WsResponse)
-        } else {
+        if (!notify(taskUUID, { data: items } as WsResponse)) {
           config.log.warn(`No callback for taskUUID: ${taskUUID}`)
         }
       }
@@ -190,15 +194,15 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
   // is being polled after its ACK (its taskUUID then carries a getResponse),
   // may be running.
   const failTasks = (code: string, message: string) => {
-    for (const [taskUUID, callback] of taskCallbacks) {
+    for (const taskUUID of [...taskCallbacks.keys()]) {
       const request = inFlight.get(taskUUID)
       if (request && !request.sent) {
-        safeCall(callback, { error: [{ code, message, taskUUID }] })
+        notify(taskUUID, { error: [{ code, message, taskUUID }] })
         continue
       }
       const polled = !request || request.task.taskType === 'getResponse'
       const task = polled ? { taskType: '', taskUUID, deliveryMethod: 'async' } : request.task
-      safeCall(callback, {
+      notify(taskUUID, {
         error: [{
           code, message: `${message}. ${mayStillRunNote([task])}`, taskUUID, retryable: false,
         }],
@@ -654,17 +658,14 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
     for (const [taskUUID, request] of inFlight) {
       if (request.sent && !canResend(request.task)) {
         inFlight.delete(taskUUID)
-        const callback = taskCallbacks.get(taskUUID)
-        if (callback) {
-          safeCall(callback, {
-            error: [{
-              code: 'connectionLost',
-              message: `Connection lost before the response arrived. ${mayStillRunNote([request.task])}`,
-              taskUUID,
-              retryable: false,
-            }],
-          })
-        }
+        notify(taskUUID, {
+          error: [{
+            code: 'connectionLost',
+            message: `Connection lost before the response arrived. ${mayStillRunNote([request.task])}`,
+            taskUUID,
+            retryable: false,
+          }],
+        })
         continue
       }
 
@@ -714,10 +715,18 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
   }
 
   const subscribeToTask = (taskUUID: string, callback: ResponseCallback<WsResponse>): void => {
-    taskCallbacks.set(taskUUID, callback)
+    const callbacks = taskCallbacks.get(taskUUID) ?? new Set()
+    callbacks.add(callback)
+    taskCallbacks.set(taskUUID, callbacks)
   }
 
-  const unsubscribeFromTask = (taskUUID: string): void => {
+  // Without a callback, every subscriber of the task goes.
+  const unsubscribeFromTask = (taskUUID: string, callback?: ResponseCallback<WsResponse>): void => {
+    const callbacks = taskCallbacks.get(taskUUID)
+    if (callback && callbacks) {
+      callbacks.delete(callback)
+      if (callbacks.size > 0) { return }
+    }
     taskCallbacks.delete(taskUUID)
     inFlight.delete(taskUUID)
   }

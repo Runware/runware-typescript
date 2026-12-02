@@ -83,6 +83,7 @@ export type {
   RuntimeDependencies,
   RunOptions,
   StreamOptions,
+  SubmittedTask,
   TaskPayload,
 } from './types/sdk.js'
 export type {

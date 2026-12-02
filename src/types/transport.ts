@@ -68,7 +68,8 @@ export type WebSocketTransport = BaseTransport & {
   getConnectedAt: () => number | undefined
   sendRequest: (data: TaskPayload | TaskPayload[], options?: RequestOptions) => Promise<void>
   subscribeToTask: (taskUUID: string, callback: ResponseCallback<WsResponse>) => void
-  unsubscribeFromTask: (taskUUID: string) => void
+  /** Without a callback, every subscriber of the task goes. */
+  unsubscribeFromTask: (taskUUID: string, callback?: ResponseCallback<WsResponse>) => void
 }
 
 export type RestTransport = BaseTransport & {

@@ -257,11 +257,36 @@ const [images, upscaled, caption] = await Promise.all([
 ])
 ```
 
+## Submit now, collect later
+
+`run()` waits for the results. To send a task and collect it later, from the same process or another, split it in two. `submit()` returns once the API has accepted the task, so a refused request fails there, and `result()` waits for its results as `run()` does:
+
+```typescript
+const task = await client.submit({
+  model: 'google:3@3',
+  positivePrompt: 'Ocean waves at sunset',
+  width: 1280,
+  height: 720,
+  duration: 8,
+})
+console.log(task.taskUUID) // keep it to collect the task later
+
+const videos = await client.result(task)
+```
+
+`task` is plain data (`taskUUID`, `taskType`, `numberResults`), and its type carries the result type. Another process waits for the same task with the taskUUID alone, and gets every result even without `numberResults`:
+
+```typescript
+const videos = await client.result(taskUUID)
+```
+
+A `signal` or `timeout` on `result()` stops the wait, not the task, so a later `result()` picks it up again. A taskUUID the API has no record of fails with a `notFound` error after 30 seconds. To be told when the task finishes instead of waiting, put a `webhookURL` in the params. The task runs, and is billed, whether or not anything waits for it.
+
 ## Cancellation
 
 Pass an `AbortSignal` to cancel a request mid-flight. Works for `run()` and `stream()`, on both transports:
 
-> **Heads-up:** abort is client-side only. The server keeps processing the task and **you will be billed for it**. Aborting just stops the SDK from waiting for the result.
+> **Heads-up:** abort is client-side only. The server keeps processing the task and **you will be billed for it**. Aborting just stops the SDK from waiting for the result. The error carries the task's `taskUUID`, so `client.result(error.taskUUID)` can still collect it (see [Submit now, collect later](#submit-now-collect-later)).
 
 ```typescript
 const controller = new AbortController()
@@ -590,8 +615,8 @@ const account = await client.accountManagement({
 // Retrieve a previously executed task by UUID (archive lookup)
 const archived = await client.getTaskDetails({ taskUUID: 'abc-123' })
 
-// Poll for an async task result (used internally by .run() — rarely needed directly)
-const result = await client.getResponse({ taskUUID: 'abc-123' })
+// Read where an async task stands right now: one row per result, with its status
+const rows = await client.getResponse({ taskUUID: 'abc-123' })
 
 // Upload a custom model
 await client.modelUpload({
@@ -602,7 +627,7 @@ await client.modelUpload({
 })
 ```
 
-`getTaskDetails` vs `getResponse`: use `getTaskDetails` for "look up something I ran before" — it queries the task archive. `getResponse` is the polling mechanism the SDK uses internally during async `.run()`; you generally don't need to call it directly.
+`getTaskDetails` vs `getResponse`: use `getTaskDetails` for "look up something I ran before" — it queries the task archive. `getResponse` reads where an async task stands right now, one row per result with its `status`. To wait for the results, use `result()` (see [Submit now, collect later](#submit-now-collect-later)).
 
 ## Serverless apps
 
