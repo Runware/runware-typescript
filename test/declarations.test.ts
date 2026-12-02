@@ -30,11 +30,13 @@ const wrong: number = images[0]?.imageURL
 export { url, wrong }
 `
 
-// A misspelled field on a curated model, which has to name the field.
+// A misspelled field on a curated model, whose error has to name the field, at
+// the field, without the errors of the signatures that do not apply.
 const misspelled = `import { createClient } from '@runware/sdk'
 
 const client = await createClient({ apiKey: 'x' })
 await client.run({ model: 'runware:400@2', positivePromt: 'a cat', width: 1024, height: 1024 })
+await client.submit({ model: 'runware:400@2', positivePromt: 'a cat', width: 1024, height: 1024 })
 `
 
 describe('published declarations', () => {
@@ -80,10 +82,13 @@ describe('published declarations', () => {
       extends: './tsconfig.json',
       include: ['misspelled.ts'],
     }))
-    expect(run(['-p',
+    const errors = run(['-p',
       'tsconfig.misspelled.json',
       '--pretty',
-      'false'], project).output)
-      .toContain('\'positivePromt\' does not exist in type \'BflFlux2Klein9bParams')
+      'false'], project).output
+    expect(errors).toContain('misspelled.ts(4,44): error TS2769')
+    expect(errors).toContain('misspelled.ts(5,47): error TS2769')
+    expect(errors.split('\'positivePromt\' does not exist in type \'BflFlux2Klein9bParams')).toHaveLength(3)
+    expect(errors).not.toContain('Overload 1 of')
   }, 120_000)
 })

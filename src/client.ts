@@ -108,6 +108,14 @@ export type RunwareClient = {
       options?: RunOptions,
     ): Promise<SchemaMap[S]['result'][]>
 
+    // What the last signature gives a curated AIR. With four candidates, a call
+    // that matches none gets only the last one's error, at the field it names,
+    // where three would list every signature's error first.
+    <M extends ModelAIR>(
+      params: ModelParamsMap[M] & { model: M },
+      options?: RunOptions,
+    ): Promise<ModelResultMap[M][]>
+
     // Last, because `Parameters` and `ReturnType` read the last signature, and
     // with M at `string` it gives the loose types they always gave.
     <M extends string>(
@@ -162,6 +170,12 @@ export type RunwareClient = {
       params: SchemaMap[S]['params'] & { model: OtherModel<M> },
       options?: RunOptions,
     ): Promise<SubmittedTask<SchemaMap[S]['result']>>
+
+    // For the error a curated call gets, as in `run`.
+    <M extends ModelAIR>(
+      params: ModelParamsMap[M] & { model: M },
+      options?: RunOptions,
+    ): Promise<SubmittedTask<ModelResultMap[M]>>
 
     <M extends string>(
       params: RunParamsFor<M> & { model: M },
