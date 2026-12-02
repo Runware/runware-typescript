@@ -45,6 +45,11 @@ const isRetryableStatus = (status: number) =>
 const wasRefused = (error: unknown): boolean =>
   isRunwareError(error) && error.statusCode !== undefined && REFUSED_STATUSES.has(error.statusCode)
 
+// The API answered with a 4xx, so the task did not run: a refused or invalid
+// request, missing credits or flagged content.
+const wasTurnedDown = (error: unknown): boolean => isRunwareError(error)
+  && error.statusCode !== undefined && error.statusCode >= 400 && error.statusCode < 500
+
 // Connection failures before the request was sent: Bun's `ConnectionRefused`
 // and `FailedToOpenSocket` (a DNS failure, the first time and then while it
 // is cached), and the causes of Node's `fetch failed`, whose own connect
@@ -268,7 +273,9 @@ export const createRestTransport = (config: SDKConfig): RestTransport => {
         try {
           return await attempt()
         } catch (error) {
-          if (!wasRefused(error) && !neverReachedServer(error)) { attempts.mayHaveArrived = true }
+          if (!wasRefused(error) && !wasTurnedDown(error) && !neverReachedServer(error)) {
+            attempts.mayHaveArrived = true
+          }
           throw error
         }
       },

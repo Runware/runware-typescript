@@ -935,6 +935,41 @@ describe('REST transport: what it sends again', () => {
       expect(error.message).toBe('slow down')
     }, 10000)
 
+    it.each([
+      [400, { errors: [{ code: 'invalidWidth', message: 'Invalid width', parameter: 'width' }] }], [402, { errors: [{ code: 'insufficientCredits', message: 'Not enough credits' }] }],
+    ])('reports an async submission the API turned down with a %i as it is', async (status, body) => {
+      const mockFetch = vi.fn().mockResolvedValue(respond(status, body))
+      const { transport } = await createTransport(mockFetch, { retryDelay: 0 })
+
+      const error = await failureOf(transport.sendRequest([asyncTask]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(1)
+      expect(error.message).toBe(body.errors[0]!.message)
+      expect(error.taskUUID).toBeUndefined()
+    })
+
+    it('says an async submission may be running after a 500 whose resends failed', async () => {
+      const mockFetch = vi.fn()
+        .mockResolvedValueOnce(respond(500, null))
+        .mockResolvedValue(respond(429, { errors: [{ code: 'rateLimitExceeded', message: 'slow down' }] }))
+      const { transport } = await createTransport(mockFetch, { retryDelay: 0 })
+
+      const error = await failureOf(transport.sendRequest([asyncTask]))
+
+      expect(error.retryable).toBe(false)
+      expect(error.message).toContain('getResponse for a1')
+    }, 10000)
+
+    it('keeps an async submission that Cloudflare could not deliver as retryable', async () => {
+      const mockFetch = vi.fn().mockResolvedValue(respond(521, null))
+      const { transport } = await createTransport(mockFetch, { retryDelay: 0 })
+
+      const error = await failureOf(transport.sendRequest([asyncTask]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(4)
+      expect(error.message).toBe('HTTP 521: 521')
+    }, 10000)
+
     it('keeps a read that failed every time as retryable', async () => {
       const mockFetch = vi.fn()
         .mockImplementationOnce(hangUntilAborted)
