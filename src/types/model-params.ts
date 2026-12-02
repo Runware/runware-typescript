@@ -1,5 +1,5 @@
 /**
- * AUTO-GENERATED from schema-map@20261116211641 — do not edit manually.
+ * AUTO-GENERATED from schema-map@20261202155143 — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
 import type { ModelAIR } from './task-map.js'
@@ -34,7 +34,7 @@ export type AlibabaHappyhorse10Params = {
   resolution?: '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -65,10 +65,12 @@ export type AlibabaHappyhorse10Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -100,7 +102,7 @@ export type AlibabaHappyhorse11Params = {
   resolution?: '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Identifier for the type of task being performed. */
   taskType?: 'videoInference' | undefined
@@ -126,10 +128,12 @@ export type AlibabaHappyhorse11Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -152,7 +156,7 @@ export type AlibabaQwenImageEdit2511Params = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -244,8 +248,10 @@ export type AlibabaQwenImageEdit2511Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -315,8 +321,10 @@ export type AlibabaQwenImage20Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -386,8 +394,10 @@ export type AlibabaQwenImage20ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -426,7 +436,7 @@ export type AlibabaQwenImage21ProParams = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -461,8 +471,10 @@ export type AlibabaQwenImage21ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -501,7 +513,7 @@ export type AlibabaQwenImage21TurboParams = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -536,8 +548,10 @@ export type AlibabaQwenImage21TurboParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -580,7 +594,7 @@ export type AlibabaQwenImage2512Params = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -689,8 +703,10 @@ export type AlibabaQwenImage2512Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -731,7 +747,7 @@ export type AlibabaQwenImage30Params = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -764,8 +780,10 @@ export type AlibabaQwenImage30Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -806,7 +824,7 @@ export type AlibabaQwenImage30ProParams = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -839,8 +857,10 @@ export type AlibabaQwenImage30ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -879,7 +899,7 @@ export type AlibabaQwenImageLayeredParams = {
   positivePrompt: string
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -946,8 +966,10 @@ export type AlibabaQwenImageLayeredParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -1173,7 +1195,7 @@ export type AlibabaWan26Params = {
   resolution?: '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: 5 | 10 | 15 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -1211,10 +1233,12 @@ export type AlibabaWan26Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -1250,7 +1274,7 @@ export type AlibabaWan26FlashParams = {
   resolution?: '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -1288,10 +1312,12 @@ export type AlibabaWan26FlashParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -1311,9 +1337,9 @@ export type AlibabaWan26ImageParams = {
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
   /** Width of the generated media in pixels. */
-  width: number
+  width?: number | undefined
   /** Height of the generated media in pixels. */
-  height: number
+  height?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
   /** Provider-specific settings for Alibaba models. */
@@ -1346,8 +1372,10 @@ export type AlibabaWan26ImageParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -1403,7 +1431,7 @@ export type AlibabaWan27Params = {
   resolution?: '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -1438,10 +1466,12 @@ export type AlibabaWan27Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -1459,10 +1489,10 @@ export type AlibabaWan27ImageParams = {
   /** Text prompt describing elements to include in the generated output. */
   positivePrompt: string
   /** Width of the generated media in pixels. */
-  width: number
+  width?: number | undefined
   /** Height of the generated media in pixels. */
-  height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  height?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -1504,8 +1534,10 @@ export type AlibabaWan27ImageParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -1541,10 +1573,10 @@ export type AlibabaWan27ImageProParams = {
   /** Text prompt describing elements to include in the generated output. */
   positivePrompt: string
   /** Width of the generated media in pixels. */
-  width: number
+  width?: number | undefined
   /** Height of the generated media in pixels. */
-  height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  height?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -1586,8 +1618,10 @@ export type AlibabaWan27ImageProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -1645,7 +1679,7 @@ export type AlibabaWan30Params = {
   resolution?: '480p' | '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | 'auto' | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -1678,10 +1712,12 @@ export type AlibabaWan30Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -1721,7 +1757,7 @@ export type AlibabaWan30PrimeParams = {
   resolution?: '480p' | '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | 'auto' | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -1754,10 +1790,12 @@ export type AlibabaWan30PrimeParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -2147,7 +2185,7 @@ export type BaiduErnieImageParams = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -2218,8 +2256,10 @@ export type BaiduErnieImageParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -2253,7 +2293,7 @@ export type BaiduErnieImageTurboParams = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -2322,8 +2362,10 @@ export type BaiduErnieImageTurboParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -2360,7 +2402,7 @@ export type BflFlux1FillProParams = {
 }
   /** Text prompt describing elements to include in the generated output. */
   positivePrompt: string
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -2372,7 +2414,7 @@ export type BflFlux1FillProParams = {
   bfl?: {
   /** Enable automatic enhancement and expansion of the input prompt. */
   promptUpsampling?: boolean | undefined
-  /** Tolerance level for content moderation. Lower values are stricter; higher values are more permissive. */
+  /** Tolerance level for content moderation. Lower values are stricter, higher values more permissive. */
   safetyTolerance?: number | undefined
 } | undefined
 } | undefined
@@ -2400,8 +2442,10 @@ export type BflFlux1FillProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -2457,7 +2501,7 @@ export type BflFlux1ExpandProParams = {
   bfl?: {
   /** Enable automatic enhancement and expansion of the input prompt. */
   promptUpsampling?: boolean | undefined
-  /** Tolerance level for content moderation. Lower values are stricter; higher values are more permissive. */
+  /** Tolerance level for content moderation. Lower values are stricter, higher values more permissive. */
   safetyTolerance?: number | undefined
 } | undefined
 } | undefined
@@ -2485,8 +2529,10 @@ export type BflFlux1ExpandProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -2520,7 +2566,7 @@ export type BflFlux11ProParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -2528,7 +2574,7 @@ export type BflFlux11ProParams = {
   bfl?: {
   /** Enable automatic enhancement and expansion of the input prompt. */
   promptUpsampling?: boolean | undefined
-  /** Tolerance level for content moderation. Lower values are stricter; higher values are more permissive. */
+  /** Tolerance level for content moderation. Lower values are stricter, higher values more permissive. */
   safetyTolerance?: number | undefined
 } | undefined
 } | undefined
@@ -2556,8 +2602,10 @@ export type BflFlux11ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -2591,7 +2639,7 @@ export type BflFlux11ProUltraParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -2601,7 +2649,7 @@ export type BflFlux11ProUltraParams = {
   promptUpsampling?: boolean | undefined
   /** Enable raw mode to produce images closer to direct model output without post-processing. */
   raw?: boolean | undefined
-  /** Tolerance level for content moderation. Lower values are stricter; higher values are more permissive. */
+  /** Tolerance level for content moderation. Lower values are stricter, higher values more permissive. */
   safetyTolerance?: number | undefined
 } | undefined
 } | undefined
@@ -2629,8 +2677,10 @@ export type BflFlux11ProUltraParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -2669,7 +2719,7 @@ export type BflFlux1KontextProParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -2677,7 +2727,7 @@ export type BflFlux1KontextProParams = {
   bfl?: {
   /** Enable automatic enhancement and expansion of the input prompt. */
   promptUpsampling?: boolean | undefined
-  /** Tolerance level for content moderation. Lower values are stricter; higher values are more permissive. */
+  /** Tolerance level for content moderation. Lower values are stricter, higher values more permissive. */
   safetyTolerance?: number | undefined
 } | undefined
 } | undefined
@@ -2705,8 +2755,10 @@ export type BflFlux1KontextProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -2745,7 +2797,7 @@ export type BflFlux1KontextMaxParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -2753,7 +2805,7 @@ export type BflFlux1KontextMaxParams = {
   bfl?: {
   /** Enable automatic enhancement and expansion of the input prompt. */
   promptUpsampling?: boolean | undefined
-  /** Tolerance level for content moderation. Lower values are stricter; higher values are more permissive. */
+  /** Tolerance level for content moderation. Lower values are stricter, higher values more permissive. */
   safetyTolerance?: number | undefined
 } | undefined
 } | undefined
@@ -2781,8 +2833,10 @@ export type BflFlux1KontextMaxParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -2818,16 +2872,16 @@ export type BflFlux2ProParams = {
   /** Text prompt describing elements to include in the generated output. */
   positivePrompt: string
   /** Width of the generated media in pixels. */
-  width: number
+  width?: number | undefined
   /** Height of the generated media in pixels. */
-  height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  height?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
   /** Provider-specific settings for Black Forest Labs (Flux). */
   bfl?: {
-  /** Tolerance level for content moderation. Lower values are stricter; higher values are more permissive. */
+  /** Tolerance level for content moderation. Lower values are stricter, higher values more permissive. */
   safetyTolerance?: number | undefined
 } | undefined
 } | undefined
@@ -2855,8 +2909,10 @@ export type BflFlux2ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -2892,10 +2948,10 @@ export type BflFlux2FlexParams = {
   /** Text prompt describing elements to include in the generated output. */
   positivePrompt: string
   /** Width of the generated media in pixels. */
-  width: number
+  width?: number | undefined
   /** Height of the generated media in pixels. */
-  height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  height?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -2907,7 +2963,7 @@ export type BflFlux2FlexParams = {
   bfl?: {
   /** Enable automatic enhancement and expansion of the input prompt. */
   promptUpsampling?: boolean | undefined
-  /** Tolerance level for content moderation. Lower values are stricter; higher values are more permissive. */
+  /** Tolerance level for content moderation. Lower values are stricter, higher values more permissive. */
   safetyTolerance?: number | undefined
 } | undefined
 } | undefined
@@ -2935,8 +2991,10 @@ export type BflFlux2FlexParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -2975,7 +3033,7 @@ export type BflFlux2MaxParams = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -2983,7 +3041,7 @@ export type BflFlux2MaxParams = {
   bfl?: {
   /** Enable automatic enhancement and expansion of the input prompt. */
   promptUpsampling?: boolean | undefined
-  /** Tolerance level for content moderation. Lower values are stricter; higher values are more permissive. */
+  /** Tolerance level for content moderation. Lower values are stricter, higher values more permissive. */
   safetyTolerance?: number | undefined
 } | undefined
 } | undefined
@@ -3011,8 +3069,10 @@ export type BflFlux2MaxParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -3070,7 +3130,7 @@ export type BflFlux3ImageParams = {
 })[] | undefined
   /** Web and image search before generating. */
   grounding?: boolean | undefined
-  /** Tolerance level for content moderation. Lower values are stricter; higher values are more permissive. */
+  /** Tolerance level for content moderation. Lower values are stricter, higher values more permissive. */
   safetyTolerance?: number | undefined
 } | undefined
   /** Identifier for the type of task being performed. */
@@ -3097,8 +3157,10 @@ export type BflFlux3ImageParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -3137,7 +3199,7 @@ export type BflFlux3ImageKleinParams = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -3183,8 +3245,10 @@ export type BflFlux3ImageKleinParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -3225,7 +3289,7 @@ export type BflFlux3ImageKleinBaseParams = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -3273,8 +3337,10 @@ export type BflFlux3ImageKleinBaseParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -3325,7 +3391,7 @@ export type BflFlux3VideoParams = {
   /** Height of the generated media in pixels. */
   height?: number | undefined
   /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
-  resolution?: '720p' | '1080p' | undefined
+  resolution?: '720p' | '1080p' | '2k' | '4k' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | 'auto' | undefined
   /** Global inference settings. */
@@ -3334,7 +3400,7 @@ export type BflFlux3VideoParams = {
   audio?: boolean | undefined
   /** Enable draft mode for rapid iteration. Generates a fast preview. Use the returned draft cache with `inputs.draftCache` to produce full quality output from an approved draft. */
   draft?: boolean | undefined
-  /** Tolerance level for content moderation. Lower values are stricter; higher values are more permissive. */
+  /** Tolerance level for content moderation. Lower values are stricter, higher values more permissive. */
   safetyTolerance?: number | undefined
 } | undefined
   /** Identifier for the type of task being performed. */
@@ -3361,10 +3427,12 @@ export type BflFlux3VideoParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -3410,8 +3478,10 @@ export type BflFluxEraseParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -3486,8 +3556,10 @@ export type BflFluxOutpaintingParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -3524,7 +3596,7 @@ export type BflFluxVideoEditFastParams = {
   positivePrompt: string
   /** Global inference settings. */
   settings?: {
-  /** Tolerance level for content moderation. Lower values are stricter; higher values are more permissive. */
+  /** Tolerance level for content moderation. Lower values are stricter, higher values more permissive. */
   safetyTolerance?: number | undefined
 } | undefined
   /** Identifier for the type of task being performed. */
@@ -3551,10 +3623,12 @@ export type BflFluxVideoEditFastParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -3572,7 +3646,7 @@ export type BflFlux3UpscalerParams = {
   settings?: {
   /** Level of fine detail the model restores or invents. */
   creativity?: 0 | 1 | undefined
-  /** Tolerance level for content moderation. Lower values are stricter; higher values are more permissive. */
+  /** Tolerance level for content moderation. Lower values are stricter, higher values more permissive. */
   safetyTolerance?: number | undefined
 } | undefined
   /** Identifier for the type of task being performed. */
@@ -3620,7 +3694,7 @@ export type BflFluxVirtualTryOnParams = {
 }
   /** Text prompt describing elements to include in the generated output. */
   positivePrompt: string
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -3648,8 +3722,10 @@ export type BflFluxVirtualTryOnParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -3686,7 +3762,7 @@ export type BooguImage01EditParams = {
   positivePrompt: string
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -3716,8 +3792,10 @@ export type BooguImage01EditParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -3752,7 +3830,7 @@ export type BooguImage01EditTurboParams = {
 }
   /** Text prompt describing elements to include in the generated output. Read as the edit instruction applied to the reference image. */
   positivePrompt: string
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -3780,8 +3858,10 @@ export type BooguImage01EditTurboParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -3817,7 +3897,7 @@ export type Bria32Params = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -3861,8 +3941,10 @@ export type Bria32Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -3901,7 +3983,7 @@ export type BriaImageReplaceBackgroundParams = {
   positivePrompt?: string | undefined
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -3943,8 +4025,10 @@ export type BriaImageReplaceBackgroundParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -4024,7 +4108,7 @@ export type BriaFibo20Params = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -4058,8 +4142,10 @@ export type BriaFibo20Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -4100,7 +4186,7 @@ export type BriaFiboLiteParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Guidance scale representing how closely the output will resemble the prompt. Higher values produce results more aligned with the prompt. */
   CFGScale?: 3 | 4 | 5 | undefined
@@ -4136,8 +4222,10 @@ export type BriaFiboLiteParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -4180,7 +4268,7 @@ export type BriaFibo20EditParams = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -4214,8 +4302,10 @@ export type BriaFibo20EditParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -4309,8 +4399,10 @@ export type BriaFiboEditToolsParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -4513,10 +4605,12 @@ export type BriaVideoEraserParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -4546,7 +4640,7 @@ export type BytedanceSeedance10ProParams = {
   resolution?: '480p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -4580,10 +4674,12 @@ export type BytedanceSeedance10ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -4613,7 +4709,7 @@ export type BytedanceSeedance10ProFastParams = {
   resolution?: '480p' | '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -4647,10 +4743,12 @@ export type BytedanceSeedance10ProFastParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -4671,7 +4769,7 @@ export type BytedanceSeedream40Params = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -4702,8 +4800,10 @@ export type BytedanceSeedream40Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -4762,10 +4862,12 @@ export type BytedanceOmnihuman1Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -4786,7 +4888,7 @@ export type BytedanceOmnihuman15Params = {
 }
   /** Text prompt describing elements to include in the generated output. */
   positivePrompt?: string | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -4820,10 +4922,12 @@ export type BytedanceOmnihuman15Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -4938,7 +5042,7 @@ export type BytedanceSeedance20Params = {
   referenceAudios?: readonly string[] | undefined
 } | undefined
   /** Text prompt describing elements to include in the generated output. */
-  positivePrompt: string
+  positivePrompt?: string | undefined
   /** Width of the generated media in pixels. */
   width?: number | undefined
   /** Height of the generated media in pixels. */
@@ -4946,11 +5050,13 @@ export type BytedanceSeedance20Params = {
   /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
   resolution?: '480p' | '720p' | '1080p' | '4k' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
-  duration?: number | undefined
+  duration?: number | 'auto' | undefined
   /** Global inference settings. */
   settings?: {
   /** Generate synchronized audio. */
   audio?: boolean | undefined
+  /** Bitrate of the output video encode. */
+  bitrateMode?: 'standard' | 'high' | undefined
 } | undefined
   /** Identifier for the type of task being performed. */
   taskType?: 'videoInference' | undefined
@@ -4976,10 +5082,12 @@ export type BytedanceSeedance20Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -5006,7 +5114,7 @@ export type BytedanceSeedance20FastParams = {
   referenceAudios?: readonly string[] | undefined
 } | undefined
   /** Text prompt describing elements to include in the generated output. */
-  positivePrompt: string
+  positivePrompt?: string | undefined
   /** Width of the generated media in pixels. */
   width?: number | undefined
   /** Height of the generated media in pixels. */
@@ -5014,11 +5122,13 @@ export type BytedanceSeedance20FastParams = {
   /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
   resolution?: '480p' | '720p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
-  duration?: number | undefined
+  duration?: number | 'auto' | undefined
   /** Global inference settings. */
   settings?: {
   /** Generate synchronized audio. */
   audio?: boolean | undefined
+  /** Bitrate of the output video encode. */
+  bitrateMode?: 'standard' | 'high' | undefined
 } | undefined
   /** Identifier for the type of task being performed. */
   taskType?: 'videoInference' | undefined
@@ -5044,10 +5154,12 @@ export type BytedanceSeedance20FastParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -5074,7 +5186,7 @@ export type BytedanceSeedance20MiniParams = {
   referenceAudios?: readonly string[] | undefined
 } | undefined
   /** Text prompt describing elements to include in the generated output. */
-  positivePrompt: string
+  positivePrompt?: string | undefined
   /** Width of the generated media in pixels. */
   width?: number | undefined
   /** Height of the generated media in pixels. */
@@ -5082,11 +5194,13 @@ export type BytedanceSeedance20MiniParams = {
   /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
   resolution?: '480p' | '720p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
-  duration?: number | undefined
+  duration?: number | 'auto' | undefined
   /** Global inference settings. */
   settings?: {
   /** Generate synchronized audio. */
   audio?: boolean | undefined
+  /** Bitrate of the output video encode. */
+  bitrateMode?: 'standard' | 'high' | undefined
 } | undefined
   /** Identifier for the type of task being performed. */
   taskType?: 'videoInference' | undefined
@@ -5112,10 +5226,12 @@ export type BytedanceSeedance20MiniParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -5155,16 +5271,18 @@ export type BytedanceSeedance25Params = {
   resolution?: '480p' | '720p' | '1080p' | '4k' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | 'auto' | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
   /** Generate synchronized audio. */
   audio?: boolean | undefined
+  /** Bitrate of the output video encode. */
+  bitrateMode?: 'standard' | 'high' | undefined
   /** Enable draft mode for rapid iteration. Generates a fast 480p preview. Use the returned draft ID with `inputs.draftId` to produce full quality output from an approved draft. */
   draft?: boolean | undefined
-  /** Operation to perform on the source video. When omitted, the prompt decides which one runs. */
-  operation?: 'edit' | 'extend' | undefined
+  /** Task to run. When omitted, the prompt decides which one runs. */
+  operation?: 'edit' | 'extend' | 'reference' | undefined
 } | undefined
   /** Identifier for the type of task being performed. */
   taskType?: 'videoInference' | undefined
@@ -5190,10 +5308,12 @@ export type BytedanceSeedance25Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -5231,14 +5351,16 @@ export type BytedanceSeedance25FlashParams = {
   resolution?: '480p' | '720p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | 'auto' | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
   /** Generate synchronized audio. */
   audio?: boolean | undefined
-  /** Operation to perform on the source video. When omitted, the prompt decides which one runs. */
-  operation?: 'edit' | 'extend' | undefined
+  /** Bitrate of the output video encode. */
+  bitrateMode?: 'standard' | 'high' | undefined
+  /** Task to run. When omitted, the prompt decides which one runs. */
+  operation?: 'edit' | 'extend' | 'reference' | undefined
 } | undefined
   /** Identifier for the type of task being performed. */
   taskType?: 'videoInference' | undefined
@@ -5264,10 +5386,12 @@ export type BytedanceSeedance25FlashParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -5290,7 +5414,7 @@ export type BytedanceSeedream45Params = {
   height?: number | undefined
   /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
   resolution?: '2K' | '4K' | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -5321,8 +5445,10 @@ export type BytedanceSeedream45Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -5394,8 +5520,10 @@ export type BytedanceSeedream50FlashParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -5431,9 +5559,9 @@ export type BytedanceSeedream50LiteParams = {
   /** Text prompt describing elements to include in the generated output. */
   positivePrompt: string
   /** Width of the generated media in pixels. */
-  width: number
+  width?: number | undefined
   /** Height of the generated media in pixels. */
-  height: number
+  height?: number | undefined
   /** Global inference settings. */
   settings?: {
   /** Maximum number of sequential images to generate. Combined total of reference images plus sequential images cannot exceed 15. The model may generate fewer images than requested depending on prompt complexity. */
@@ -5463,8 +5591,10 @@ export type BytedanceSeedream50LiteParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -5538,8 +5668,10 @@ export type BytedanceSeedream50ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -5578,8 +5710,8 @@ export type BytedanceSeedream55Params = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. Without a reference image, the model picks the aspect ratio from the prompt. */
-  resolution?: '1K' | '1.5K' | '2K' | undefined
+  /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. Without a reference image, the model picks the aspect ratio from the prompt. `3K` is the largest output, up to 8,294,400 pixels in the aspect ratio of the first reference image. */
+  resolution?: '1K' | '1.5K' | '2K' | '3K' | undefined
   /** Global inference settings. */
   settings?: {
   /** Background handling in generated images. */
@@ -5617,8 +5749,10 @@ export type BytedanceSeedream55Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -5753,7 +5887,7 @@ export type StabilityaiStableDiffusionXlV10VaeFixParams = {
   positivePrompt: string
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Scheduler to use for the diffusion process. */
   scheduler?: 'DDIM' | 'DDIMScheduler' | 'DDPMScheduler' | 'DEISMultistepScheduler' | 'Default' | 'DPM++' | 'DPM++ 2M' | 'DPM++ 2M Beta' | 'DPM++ 2M Exponential' | 'DPM++ 2M Karras' | 'DPM++ 2M SDE' | 'DPM++ 2M SDE Beta' | 'DPM++ 2M SDE Exponential' | 'DPM++ 2M SDE Karras' | 'DPM++ 2M SDE Uniform' | 'DPM++ 2M Uniform' | 'DPM++ 3M' | 'DPM++ 3M Beta' | 'DPM++ 3M Exponential' | 'DPM++ 3M Karras' | 'DPM++ 3M SDE Uniform' | 'DPM++ 3M Uniform' | 'DPM++ Beta' | 'DPM++ Exponential' | 'DPM++ Karras' | 'DPM++ SDE' | 'DPM++ SDE Beta' | 'DPM++ SDE Exponential' | 'DPM++ SDE Karras' | 'DPM++ Uniform' | 'DPM++ Uniform Beta' | 'DPM++ Uniform Exponential' | 'DPM++ Uniform Karras' | 'DPMSolverMultistepInverse' | 'DPMSolverMultistepScheduler' | 'DPMSolverSinglestepScheduler' | 'EDMDPMSolverMultistepScheduler' | 'EDMEulerScheduler' | 'Euler' | 'Euler a' | 'Euler Beta' | 'Euler Exponential' | 'Euler Karras' | 'EulerAncestralDiscreteScheduler' | 'EulerDiscreteScheduler' | 'FlowMatchEulerDiscreteScheduler' | 'Heun' | 'HeunDiscreteScheduler' | 'Heun Karras' | 'IPNDMScheduler' | 'IPNDM Uniform' | 'IPNDM Uniform Beta' | 'IPNDM Uniform Exponential' | 'IPNDM Uniform Karras' | 'KDPM2AncestralDiscreteScheduler' | 'KDPM2DiscreteScheduler' | 'LCM' | 'LCMScheduler' | 'LMS' | 'LMSDiscreteScheduler' | 'LMS Karras' | 'PNDMScheduler' | 'TCDScheduler' | 'UniPC' | 'UniPC 2M' | 'UniPC 2M Karras' | 'UniPC 2M Uniform' | 'UniPC 3M' | 'UniPC 3M Karras' | 'UniPC 3M Uniform' | 'UniPC Karras' | 'UniPC Uniform' | 'UniPC Uniform Beta' | 'UniPC Uniform Exponential' | 'UniPC Uniform Karras' | undefined
@@ -5929,8 +6063,10 @@ export type StabilityaiStableDiffusionXlV10VaeFixParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -5993,10 +6129,12 @@ export type CreatifyAuroraV1Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -6041,10 +6179,12 @@ export type CreatifyAuroraV1FastParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -6130,8 +6270,10 @@ export type ExactlyPhotoBrightPulseParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -6197,8 +6339,10 @@ export type ExactlyPhotoDistantRealityParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -6264,8 +6408,10 @@ export type ExactlyPhotoExtremeContrastParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -6331,8 +6477,10 @@ export type ExactlyPhotoGrainFilmLookParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -6398,8 +6546,10 @@ export type ExactlyPhotoJourneyParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -6465,8 +6615,10 @@ export type ExactlyPhotoWarmLightParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -6603,7 +6755,7 @@ export type GoogleVeo31Params = {
   resolution?: '720p' | '1080p' | '4K' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: 4 | 6 | 7 | 8 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -6641,10 +6793,12 @@ export type GoogleVeo31Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -6678,7 +6832,7 @@ export type GoogleVeo31FastParams = {
   resolution?: '720p' | '1080p' | '4K' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: 4 | 6 | 7 | 8 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -6716,10 +6870,12 @@ export type GoogleVeo31FastParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -6742,7 +6898,7 @@ export type GoogleNanoBananaProParams = {
   height?: number | undefined
   /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
   resolution?: '1K' | '2K' | '4K' | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -6787,8 +6943,10 @@ export type GoogleNanoBananaProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -6831,7 +6989,7 @@ export type GoogleNanoBanana2Params = {
   height?: number | undefined
   /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
   resolution?: '0.5K' | '1K' | '2K' | '4K' | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -6880,8 +7038,10 @@ export type GoogleNanoBanana2Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -6920,7 +7080,7 @@ export type GoogleGemini3FlashParams = {
   /** Array of video inputs (UUID, URL, or Base64). */
   videos?: readonly string[] | undefined
 } | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -6999,7 +7159,7 @@ export type GoogleGemini31FlashLiteParams = {
   /** Array of video inputs (UUID, URL, or Base64). */
   videos?: readonly string[] | undefined
 } | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -7065,7 +7225,7 @@ export type GoogleGemini31FlashLiteParams = {
 export type GoogleGemini31FlashTtsParams = {
   /** Identifier of the model to use for generation. */
   model: 'google:gemini@3.1-flash-tts'
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Settings for speech generation. */
   speech: {
@@ -7136,7 +7296,7 @@ export type GoogleGemini31ProParams = {
   /** Array of video inputs (UUID, URL, or Base64). */
   videos?: readonly string[] | undefined
 } | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -7215,7 +7375,7 @@ export type GoogleGemini35FlashParams = {
   /** Array of video inputs (UUID, URL, or Base64). */
   videos?: readonly string[] | undefined
 } | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -7298,6 +7458,64 @@ export type GoogleGemini35FlashParams = {
 }
 
 /**
+ * Params for `google:gemini@3.8-flash-tts`.
+ */
+export type GoogleGemini38FlashTtsParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'google:gemini@3.8-flash-tts'
+  /** Include token usage statistics in the response. */
+  includeUsage?: boolean | undefined
+  /** Settings for speech generation. */
+  speech: {
+  /** Text to convert to speech. Inline tags such as `<laugh>`, `<sigh>` and `<short pause>` add sounds and pauses. In dialogue mode, each turn starts with a speaker tag such as `[Sam]`. */
+  text: string
+  /** Voice identifier to use for speech generation. */
+  voice?: 'Achernar' | 'Achird' | 'Algenib' | 'Algieba' | 'Alnilam' | 'Aoede' | 'Autonoe' | 'Callirrhoe' | 'Charon' | 'Despina' | 'Enceladus' | 'Erinome' | 'Fenrir' | 'Gacrux' | 'Iapetus' | 'Kore' | 'Laomedeia' | 'Leda' | 'Orus' | 'Puck' | 'Pulcherrima' | 'Rasalgethi' | 'Sadachbia' | 'Sadaltager' | 'Schedar' | 'Sulafat' | 'Umbriel' | 'Vindemiatrix' | 'Zephyr' | 'Zubenelgenubi' | undefined
+  /** Two-speaker dialogue configuration. */
+  voices?: readonly ({
+  /** Unique speaker alias. Must appear in the text as `[Alias]`. */
+  speaker: string
+  /** Voice identifier to use for speech generation. */
+  voice: 'Achernar' | 'Achird' | 'Algenib' | 'Algieba' | 'Alnilam' | 'Aoede' | 'Autonoe' | 'Callirrhoe' | 'Charon' | 'Despina' | 'Enceladus' | 'Erinome' | 'Fenrir' | 'Gacrux' | 'Iapetus' | 'Kore' | 'Laomedeia' | 'Leda' | 'Orus' | 'Puck' | 'Pulcherrima' | 'Rasalgethi' | 'Sadachbia' | 'Sadaltager' | 'Schedar' | 'Sulafat' | 'Umbriel' | 'Vindemiatrix' | 'Zephyr' | 'Zubenelgenubi'
+})[] | undefined
+}
+  /** Global inference settings. */
+  settings?: {
+  /** Delivery direction for the speech, such as tone, pace or emotion. Applies to every turn. */
+  style?: string | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'audioInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Audio output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated audio. */
+  outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  audioSettings?: {
+  /** Audio bitrate in kbps. */
+  bitrate?: number | undefined
+  /** Number of audio channels. 1 for mono, 2 for stereo. */
+  channels?: 1 | 2 | undefined
+  /** Audio sample rate in Hz. */
+  sampleRate?: number | undefined
+} | undefined
+}
+
+/**
  * Params for `google:gemini@omni-flash-1.1`.
  */
 export type GoogleGeminiOmniFlash11Params = {
@@ -7360,10 +7578,12 @@ export type GoogleGeminiOmniFlash11Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -7432,10 +7652,100 @@ export type GoogleGeminiOmniFlash12Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+}
+
+/**
+ * Params for `google:lyria@3-clip`.
+ */
+export type GoogleLyria3ClipParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'google:lyria@3-clip'
+  /** Input assets for the task. */
+  inputs?: {
+  /** List of reference images (UUID, URL, Data URI, or Base64). */
+  referenceImages?: readonly string[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. Lyrics, tempo and intensity also go in the prompt, with section tags such as `[Verse]` and `[Chorus]`. The output is always a 30-second clip. */
+  positivePrompt: string
+  /** Identifier for the type of task being performed. */
+  taskType?: 'audioInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Audio output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated audio. */
+  outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  audioSettings?: {
+  /** Audio bitrate in kbps. */
+  bitrate?: number | undefined
+  /** Number of audio channels. 1 for mono, 2 for stereo. */
+  channels?: 1 | 2 | undefined
+  /** Audio sample rate in Hz. */
+  sampleRate?: number | undefined
+} | undefined
+}
+
+/**
+ * Params for `google:lyria@3-pro`.
+ */
+export type GoogleLyria3ProParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'google:lyria@3-pro'
+  /** Input assets for the task. */
+  inputs?: {
+  /** List of reference images (UUID, URL, Data URI, or Base64). */
+  referenceImages?: readonly string[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. Lyrics, song structure, tempo and intensity also go in the prompt, with section tags such as `[Verse]` and `[Chorus]`. A length in the prompt guides the song without fixing its duration, which runs up to 184 seconds. */
+  positivePrompt: string
+  /** Identifier for the type of task being performed. */
+  taskType?: 'audioInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Audio output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated audio. */
+  outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  audioSettings?: {
+  /** Audio bitrate in kbps. */
+  bitrate?: number | undefined
+  /** Number of audio channels. 1 for mono, 2 for stereo. */
+  channels?: 1 | 2 | undefined
+  /** Audio sample rate in Hz. */
+  sampleRate?: number | undefined
 } | undefined
 }
 
@@ -7445,6 +7755,8 @@ export type GoogleGeminiOmniFlash12Params = {
 export type GoogleNanoBanana2LiteParams = {
   /** Identifier of the model to use for generation. */
   model: 'google:nano-banana@2-lite'
+  /** Include token usage statistics in the response. */
+  includeUsage?: boolean | undefined
   /** Input assets for the task. */
   inputs?: {
   /** List of reference images (UUID, URL, Data URI, or Base64). */
@@ -7460,7 +7772,7 @@ export type GoogleNanoBanana2LiteParams = {
   height?: number | undefined
   /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
   resolution?: '1K' | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -7505,8 +7817,10 @@ export type GoogleNanoBanana2LiteParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -7534,6 +7848,8 @@ export type GoogleNanoBanana2LiteParams = {
 export type GoogleNanoBanana21Params = {
   /** Identifier of the model to use for generation. */
   model: 'google:nano-banana@2.1'
+  /** Include token usage statistics in the response. */
+  includeUsage?: boolean | undefined
   /** Input assets for the task. */
   inputs?: {
   /** List of reference images (UUID, URL, Data URI, or Base64). */
@@ -7549,7 +7865,7 @@ export type GoogleNanoBanana21Params = {
   height?: number | undefined
   /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
   resolution?: '1K' | '2K' | '4K' | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -7592,8 +7908,10 @@ export type GoogleNanoBanana21Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -7641,7 +7959,7 @@ export type GoogleVeo31LiteParams = {
   resolution?: '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: 4 | 6 | 8 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -7679,10 +7997,12 @@ export type GoogleVeo31LiteParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -7757,10 +8077,12 @@ export type HeygenAvatarIvParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -7806,7 +8128,7 @@ export type HeygenAvatarVParams = {
   backgroundColor?: string | undefined
   /** Enable captions. When true, returns a sidecar SRT file and burns captions into the rendered video. */
   caption?: boolean | undefined
-  /** How the avatar is scaled to the output canvas. 'cover' scales to fill (may crop edges), 'contain' scales to fit entirely (may show background). When omitted, the server picks the best option based on source and canvas orientations. */
+  /** How the avatar is scaled to the output canvas. When omitted, the server picks the best option based on source and canvas orientations. */
   fit?: 'cover' | 'contain' | undefined
   /** Remove the avatar background. Video avatars must be trained with matting enabled. */
   removeBackground?: boolean | undefined
@@ -7835,10 +8157,188 @@ export type HeygenAvatarVParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+}
+
+/**
+ * Params for `heygen:avatar@6`.
+ */
+export type HeygenAvatar6Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'heygen:avatar@6'
+  /** Input assets for the task. */
+  inputs: {
+  /** List of reference images (UUID, URL, Data URI, or Base64). Photo of the person to animate. */
+  referenceImages?: readonly string[] | undefined
+  /** List of reference videos (UUID or URL). Footage of the character whose likeness and gestures the avatar takes. A video of a realistic person is rejected. For a realistic person, use `referenceImages` or `avatar`. */
+  referenceVideos?: readonly string[] | undefined
+  /** Audio input (UUID or URL). Speech the avatar performs. The video runs the length of the audio. */
+  audio?: string | undefined
+  /** HeyGen avatar ID for a photo or video avatar. */
+  avatar?: 'Abigail_sitting_sofa_front' | 'Abigail_sitting_sofa_side' | 'Abigail_standing_office_front' | 'Abigail_standing_office_side' | 'Amelia_lying_lounge_front' | 'Amelia_lying_lounge_side' | 'Amelia_sitting_business_training_front' | 'Amelia_sitting_business_training_side' | 'Amelia_sitting_yoga_front' | 'Amelia_sitting_yoga_side' | 'Amelia_standing_business_training_front' | 'Amelia_standing_business_training_side' | 'Amelia_standing_lounge_front' | 'Amelia_standing_lounge_side' | 'Amelia_standing_yoga_front' | 'Amelia_standing_yoga_side' | 'Anja_sitting_sofa_front' | 'Anja_sitting_sofa_side' | 'Anja_standing_office_front' | 'Anja_standing_office_side' | 'Ann_Doctor_Sitting_public' | 'Ann_Doctor_Standing2_public' | 'Ann_Therapist_public' | 'Annie_Bar_Sitting_Front_public' | 'Annie_Bar_Sitting_Side_public' | 'Annie_Bar_Standing_Front_2_public' | 'Annie_Bar_Standing_Front_3_public' | 'Annie_Bar_Standing_Front_public' | 'Annie_Bar_Standing_Side_2_public' | 'Annie_Bar_Standing_Side_3_public' | 'Annie_Bar_Standing_Side_public' | 'Annie_Business_Casual_Standing_Front_2_public' | 'Annie_Business_Casual_Standing_Front_public' | 'Annie_Business_Casual_Standing_Side_2_public' | 'Annie_Business_Casual_Standing_Side_public' | 'Annie_Casual_Sitting_Front_2_public' | 'Annie_Casual_Sitting_Front_public' | 'Annie_Casual_Sitting_Side_2_public' | 'Annie_Casual_Sitting_Side_public' | 'Annie_Casual_Standing_Front_2_public' | 'Annie_Casual_Standing_Front_public' | 'Annie_Casual_Standing_Side_2_public' | 'Annie_Casual_Standing_Side_public' | 'Annie_Desk_Sitting_Front_2_public' | 'Annie_Desk_Sitting_Front_public' | 'Annie_Desk_Sitting_Side_2_public' | 'Annie_Desk_Sitting_Side_public' | 'Annie_Lounge_Standing_Front_public' | 'Annie_Lounge_Standing_Side_public' | 'Annie_Office_Sitting_Front_2_public' | 'Annie_Office_Sitting_Front_public' | 'Annie_Office_Sitting_Side_2_public' | 'Annie_Office_Sitting_Side_public' | 'Annie_Office_Standing_Front_public' | 'Annie_Office_Standing_Side_public' | 'Annie_Sofa_Sitting_Front_3_public' | 'Annie_Sofa_Sitting_Front_public' | 'Annie_Sofa_Sitting_Side1_public' | 'Annie_Sofa_Sitting_Side_2_public' | 'Annie_Sofa_Sitting_Side_3_public' | 'Annie_Sofa_Sitting_Side_public' | 'Annie_Studio_Pink_Sitting_Front_public' | 'Annie_Studio_Pink_Sitting_Side_public' | 'Annie_Studio_Pink_Standing_Front_public' | 'Annie_Studio_Pink_Standing_Side_public' | 'Artur_sitting_office_front' | 'Artur_sitting_office_side' | 'Artur_sitting_sofacasual_front' | 'Artur_sitting_sofacasual_side' | 'Artur_standing_office_front' | 'Artur_standing_office_side' | 'Artur_standing_sofacasual_front' | 'Artur_standing_sofacasual_side' | 'Aubrey_sitting_sofa_front' | 'Aubrey_sitting_sofa_side' | 'Aubrey_standing_night_scene_front' | 'Aubrey_standing_outdoor_sport_front' | 'Aubrey_standing_outdoor_sport_side' | 'Blanka_lying_outfoorreading_front' | 'Blanka_lying_outfoorreading_side' | 'Blanka_sitting_lounge_front' | 'Blanka_sitting_lounge_side' | 'Blanka_sitting_picnic_front' | 'Blanka_sitting_picnic_side' | 'Blanka_standing_outfoorbusiness_front' | 'Blanka_standing_outfoorbusiness_side' | 'Bojan_lying_lounge_front' | 'Bojan_lying_lounge_side' | 'Bojan_sitting_businesstraining_front' | 'Bojan_sitting_businesstraining_side' | 'Bojan_sitting_sport_front' | 'Bojan_sitting_sport_side' | 'Bojan_standing_businesstraining_front' | 'Bojan_standing_businesstraining_side' | 'Bojan_standing_lounge_front' | 'Bojan_standing_lounge_side' | 'Bojan_standing_sport_front' | 'Bojan_standing_sport_side' | 'Brandon_Business_Sitting_Front_public' | 'Brandon_Business_Sitting_Side_public' | 'Brandon_Business_Standing_Front_public' | 'Brandon_Business_Standing_Side_public' | 'Brandon_Casual_Sitting_Front_public' | 'Brandon_Casual_Sitting_Side_public' | 'Brandon_Kitchen_Standing_Front_public' | 'Brandon_Kitchen_Standing_Side_public' | 'Brandon_Lobby_Sitting_Front_public' | 'Brandon_Lobby_Sitting_Side_public' | 'Brandon_Lobby_Standing_Front_public' | 'Brandon_Lobby_Standing_Side_public' | 'Brandon_Office_Sitting_Front_public' | 'Brandon_Office_Sitting_Side_public' | 'Brandon_Office_Standing_Front_public' | 'Brandon_Office_Standing_Side_public' | 'Brandon_Sofa_Sitting_Front_public' | 'Brandon_Sofa_Sitting_Side_public' | 'Brent_sitting_office_front' | 'Brent_sitting_office_side' | 'Brent_sitting_sofa_front' | 'Brent_sitting_sofa_side' | 'Brent_standing_office_front' | 'Brent_standing_office_side' | 'Brent_standing_sofa_front' | 'Brent_standing_sofa_side' | 'Bryan_FitnessCoach_public' | 'Bryan_IT_Sitting_public' | 'Caroline_Business_Sitting_Front_public' | 'Caroline_Business_Sitting_Side_public' | 'Caroline_Business_Standing_Front_public' | 'Caroline_Business_Standing_Side_public' | 'Caroline_Casual_Sitting_Front_public' | 'Caroline_Casual_Sitting_Side_public' | 'Caroline_Kitchen_Standing_Front_public' | 'Caroline_Kitchen_Standing_Side_public' | 'Caroline_Lobby_Sitting_Front_public' | 'Caroline_Lobby_Sitting_Side_public' | 'Caroline_Lobby_Standing_Front_public' | 'Caroline_Lobby_Standing_Side_public' | 'Caroline_Office_Sitting_Front_public' | 'Caroline_Office_Sitting_Side_public' | 'Caroline_Office_Standing_Front_public' | 'Caroline_Office_Standing_Side_public' | 'Caroline_Sofa_Sitting_Front_public' | 'Caroline_Sofa_Sitting_Side_public' | 'Chloe_standing_lounge_front' | 'Chloe_standing_lounge_side' | 'Chloe_standing_outdoor_side' | 'Conrad_sitting_house_side' | 'Conrad_sitting_sofa_front' | 'Conrad_standing_house_front' | 'Conrad_standing_sofa_side' | 'Derya_sitting_indoor_front' | 'Derya_sitting_indoor_side' | 'Derya_sitting_office_front' | 'Derya_sitting_office_side' | 'Derya_standing_indoor_front' | 'Derya_standing_indoor_side' | 'Derya_standing_office_front' | 'Derya_standing_office_side' | 'Dexter_Doctor_Sitting2_public' | 'Dexter_Doctor_Standing2_public' | 'Dexter_Lawyer_Sitting_public' | 'Elenora_FitnessCoach2_public' | 'Elenora_FitnessCoach_public' | 'Elenora_IT_Sitting_public' | 'Emanuel_sitting_Sofa_side' | 'Emanuel_sitting_sofa_front' | 'Emanuel_standing_office_front' | 'Emanuel_standing_office_side' | 'Emilia_sitting_outdooryoga2_front' | 'Emilia_sitting_outdooryoga_front' | 'Emilia_sitting_outdooryoga_side' | 'Emilia_sitting_picnic_front' | 'Emilia_sitting_picnic_side' | 'Emilia_standing_outdoorbusiness_front' | 'Emilia_standing_outdoorbusiness_side' | 'Eric_public_lite1_20230601' | 'Fernando_sitting_businessindoor_front' | 'Fernando_sitting_businessindoor_side' | 'Fernando_sitting_outdoorchair_front' | 'Fernando_sitting_outdoorchair_front_close' | 'Fernando_sitting_outdoorchair_side' | 'Fernando_sitting_outdoortable_front' | 'Fernando_sitting_outdoortable_side' | 'Fernando_standing_outdoor_front' | 'Fernando_standing_outdoor_side' | 'Gala_lying_bedroom_front' | 'Gala_lying_sofa_front' | 'Gala_lying_sofa_side' | 'Gala_sitting_businesssofa_front' | 'Gala_sitting_businesssofa_side' | 'Gala_sitting_casualsofawithipad_front' | 'Gala_sitting_casualsofawithipad_side' | 'Gala_sitting_casualsofawithipad_side_close' | 'Gala_sitting_office_front' | 'Gala_sitting_office_side' | 'Gala_sitting_sofa_front' | 'Gala_sitting_sofa_front_close' | 'Gala_sitting_sofa_side' | 'Gala_sitting_sofa_side_close' | 'Gala_standing_businesssofa_front' | 'Gala_standing_businesssofa_front_close' | 'Gala_standing_businesssofa_side' | 'Gala_standing_businesssofa_side_close' | 'Georgia_sitting_office_front' | 'Georgia_sitting_office_side' | 'Georgia_standing_casual_front' | 'Georgia_standing_casual_side' | 'Gerardo_sitting_indoor_front' | 'Gerardo_sitting_indoor_side' | 'Gerardo_sitting_sofa_front' | 'Gerardo_sitting_sofa_side' | 'Gerardo_standing_nightscene2_front' | 'Gerardo_standing_nightscene_front' | 'Gerardo_standing_outdoorsport_front' | 'Gerardo_standing_outdoorsport_side' | 'Giulia_sitting_office_front' | 'Giulia_sitting_office_side' | 'Giulia_sitting_sofa_front' | 'Giulia_sitting_sofa_side' | 'Giulia_standing_office_front' | 'Giulia_standing_office_side' | 'Giulia_standing_sofa_front' | 'Giulia_standing_sofa_side' | 'Ida_sitting_lounge_front' | 'Ida_sitting_lounge_side' | 'Ida_sitting_sofa_front' | 'Ida_sitting_sofa_side' | 'Ida_standing_lounge_front' | 'Ida_standing_lounge_side' | 'Ida_standing_sofa_front' | 'Ida_standing_sofa_side' | 'Jocelyn_sitting_office_front' | 'Jocelyn_sitting_office_side' | 'Jocelyn_sitting_sofa_front' | 'Jocelyn_sitting_sofa_side' | 'Jocelyn_standing_office_front' | 'Jocelyn_standing_office_side' | 'Jocelyn_standing_sofa_front' | 'Jocelyn_standing_sofa_side' | 'Joel_sitting_couch_front' | 'Joel_sitting_couch_side' | 'Joel_standing_gym_front' | 'Joel_standing_gym_side' | 'Joel_standing_mountain_front' | 'Joel_standing_mountain_side' | 'Jonas_sitting_gym_front' | 'Jonas_sitting_gym_side' | 'Jonas_standing_gym_front' | 'Jonas_standing_gym_side' | 'Juan_sitting_office_front' | 'Juan_sitting_office_side' | 'Juan_sitting_sofa_front' | 'Juan_sitting_sofa_side' | 'Juan_sitting_sofacasual_front' | 'Juan_standing_office_front' | 'Juan_standing_office_side' | 'Juan_standing_sofa_front' | 'Juan_standing_sofa_side' | 'Juan_standing_sofacasual_front' | 'Judita_sitting_yoga_front' | 'Judita_sitting_yoga_side' | 'Judita_standing_yoga_front' | 'Judita_standing_yoga_side' | 'Judy_Doctor_Sitting2_public' | 'Judy_Doctor_Standing2_public' | 'Judy_Lawyer_Sitting2_public' | 'Judy_Teacher_Sitting2_public' | 'Judy_Teacher_Sitting_public' | 'Judy_Teacher_Standing_public' | 'June_HR_public' | 'June_sitting_office_front' | 'June_sitting_office_side' | 'June_sitting_sofacasual_side' | 'June_standing_office_side' | 'June_standing_sofacasual_side' | 'Kavya_sitting_sofa_front' | 'Kavya_sitting_sofa_side' | 'Kavya_standing_indoor_front' | 'Kavya_standing_indoor_side' | 'Kavya_standing_outdoor_side' | 'Kavya_standing_outdoorsport_front' | 'Kavya_standing_outdoorsport_side' | 'Leos_sitting_office_front' | 'Leos_sitting_office_side' | 'Leos_sitting_sofa_front' | 'Leos_sitting_sofa_side' | 'Leos_standing_office_front' | 'Leos_standing_office_side' | 'Leos_standing_sofa_front' | 'Leos_standing_sofa_side' | 'Leszek_sitting_lounge_front' | 'Leszek_sitting_lounge_side' | 'Leszek_sitting_sofa_front' | 'Leszek_sitting_sofa_side' | 'Leszek_standing_outdoorbusiness_front' | 'Leszek_standing_outdoorbusiness_side' | 'Leszek_standing_outdoorcasual_front' | 'Leszek_standing_outdoorcasual_side' | 'Lily_public_lite1_20230601' | 'Martina_sitting_office_front' | 'Martina_sitting_office_side' | 'Martina_sitting_sofa_front' | 'Martina_sitting_sofa_side' | 'Martina_standing_office_front' | 'Martina_standing_office_side' | 'Martina_standing_sofa_front' | 'Martina_standing_sofa_side' | 'Masha_sitting_office_front' | 'Masha_sitting_office_side' | 'Masha_sitting_sofacasual_front' | 'Masha_sitting_sofacasual_side' | 'Masha_standing_office_front' | 'Masha_standing_office_side' | 'Masha_standing_sofacasual_front' | 'Masha_standing_sofacasual_side' | 'Matteo_sitting_office_front' | 'Matteo_sitting_office_side' | 'Matteo_sitting_sofa_front' | 'Matteo_sitting_sofa_side' | 'Matteo_standing_office_front' | 'Matteo_standing_office_side' | 'Matteo_standing_sofa_front' | 'Matteo_standing_sofa_side' | 'Max_sitting_indoor_front' | 'Max_sitting_indoor_side' | 'Max_standing_outdoorsport_front' | 'Max_standing_outdoorsport_side' | 'Mido-lite-20221128' | 'Milena_sitting_office_front' | 'Milena_sitting_office_side' | 'Milena_sitting_sofa_front' | 'Milena_sitting_sofa_side' | 'Milena_standing_office_front' | 'Milena_standing_office_side' | 'Milena_standing_sofa_front' | 'Milena_standing_sofa_side' | 'Miles_sitting_sofa_front' | 'Miles_sitting_sofa_side' | 'Miles_standing_outdoor_front' | 'Miles_standing_outdoor_side' | 'Miles_standing_sofa_front' | 'Miles_standing_sofa_side' | 'Mireia_sitting_businessindoor_front' | 'Mireia_sitting_businessindoor_side' | 'Mireia_sitting_outdoorchair_front' | 'Mireia_sitting_outdoortable_front' | 'Mireia_sitting_outdoortable_side' | 'Mireia_standing_outdoor_front' | 'Mireia_standing_outdoor_side' | 'Miyu_sitting_office_front' | 'Miyu_sitting_office_side' | 'Miyu_sitting_sofabusiness_front' | 'Miyu_sitting_sofabusiness_side' | 'Miyu_sitting_sofacasual_front' | 'Miyu_sitting_sofacasual_side' | 'Miyu_standing_office_front' | 'Miyu_standing_office_side' | 'Miyu_standing_sofacasual_front' | 'Miyu_standing_sofacasual_side' | 'Noah_sitting_lobby_front' | 'Noah_sitting_lobby_side' | 'Noah_sitting_office_front' | 'Noah_sitting_office_side' | 'Noah_sitting_sofa_front' | 'Noah_sitting_sofa_side' | 'Noah_standing_lobby_front' | 'Noah_standing_lobby_side' | 'Noah_standing_office_front' | 'Noah_standing_office_side' | 'Noah_standing_sofa_front' | 'Noah_standing_sofa_side' | 'Oxana_sitting_gym_front' | 'Oxana_sitting_gym_side' | 'Oxana_sitting_office_front' | 'Oxana_sitting_office_side' | 'Oxana_sitting_sofa_front' | 'Oxana_sitting_sofa_side' | 'Oxana_sitting_yoga_front' | 'Oxana_sitting_yoga_side' | 'Oxana_standing_gym_front' | 'Oxana_standing_gym_side' | 'Oxana_standing_office_front' | 'Oxana_standing_office_side' | 'Oxana_standing_sofa_front' | 'Oxana_standing_sofa_side' | 'Oxana_standing_yoga_front' | 'Oxana_standing_yoga_side' | 'Patrizio_sitting_office_front' | 'Patrizio_sitting_office_side' | 'Patrizio_sitting_sofa_front' | 'Patrizio_sitting_sofa_side' | 'Patrizio_standing_businesstraining_front' | 'Patrizio_standing_businesstraining_side' | 'Patrizio_standing_office_side' | 'Piper_sitting_businesssofa_front' | 'Piper_sitting_businesssofa_side' | 'Piper_standing_education_front' | 'Piper_standing_education_side' | 'Rasmus_sitting_lounge_front' | 'Rasmus_sitting_lounge_side' | 'Rasmus_sitting_sofa_front' | 'Rasmus_sitting_sofa_side' | 'Rasmus_standing_lounge_front' | 'Rasmus_standing_lounge_side' | 'Rasmus_standing_sofa_front' | 'Rasmus_standing_sofa_side' | 'Raul_Sitting_businesssofa_front' | 'Raul_Sitting_businesssofa_front_close' | 'Raul_sitting_businesssofa_side' | 'Raul_sitting_casualsofanoipad_front' | 'Raul_sitting_casualsofanoipad_side' | 'Raul_sitting_casualsofawithipad_front' | 'Raul_sitting_casualsofawithipad_side' | 'Raul_sitting_office_front' | 'Raul_sitting_office_side' | 'Raul_sitting_sofa_front' | 'Raul_sitting_sofa_front_close' | 'Raul_sitting_sofa_side' | 'Raul_sitting_sofa_side_close' | 'Raul_standing_businesssofa_side' | 'Raul_standing_casualsofa_front' | 'Raul_standing_casualsofa_front_close' | 'Raul_standing_casualsofa_side' | 'Raul_standing_casualsofa_side_close' | 'Raul_standing_office_front' | 'Ren_sitting_office_front' | 'Ren_sitting_office_side' | 'Ren_sitting_sofabusiness_front' | 'Ren_sitting_sofabusiness_side' | 'Ren_sitting_sofacasual_front' | 'Ren_sitting_sofacasual_side' | 'Ren_standing_office_front' | 'Ren_standing_office_side' | 'Ren_standing_sofacasual_front' | 'Ren_standing_sofacasual_side' | 'Riley_siting_casual_front' | 'Riley_sitting_casual_side' | 'Riley_sitting_office_front' | 'Riley_sitting_office_side' | 'Roman_standing_outdoorsport_front' | 'Roman_standing_outdoorsport_side' | 'Sabine_sitting_office_front' | 'Sabine_sitting_sofa_side' | 'Sabine_standing_office_front' | 'Sabine_standing_office_side' | 'Santa_Fireplace_Front_public' | 'Santa_Fireplace_Side_public' | 'Scarlett_siiting_fireplace_front' | 'Scarlett_sitting_couch2_front' | 'Scarlett_sitting_couch2_side' | 'Scarlett_sitting_couch_front' | 'Scarlett_sitting_couch_side' | 'Scarlett_sitting_fireplace_side' | 'Scarlett_sitting_yoga_front' | 'Scarlett_sitting_yoga_side' | 'Scarlett_standing_hall_front' | 'Scarlett_standing_hall_side' | 'Shawn_Therapist_public' | 'SilasHR_public' | 'Silas_CustomerSupport_public' | 'Silas_sitting_lounge_front' | 'Silas_sitting_lounge_side' | 'Silas_sitting_sofa_side' | 'Silas_sitting_sofa_side_close' | 'Teodor_sitting_office_front' | 'Teodor_sitting_office_side' | 'Teodor_sitting_sofa_front' | 'Teodor_sitting_sofa_side' | 'Teodor_standing_office_front' | 'Teodor_standing_office_side' | 'Teodor_standing_sofa_front' | 'Teodor_standing_sofa_side' | 'Timothy_sitting_casual_front' | 'Timothy_sitting_casual_side' | 'Timothy_sitting_office_front' | 'Timothy_sitting_office_side' | 'Veit_sitting_sofa_front' | 'Veit_sitting_sofa_side' | 'Veit_standing_office_front' | 'Veit_standing_office_side' | 'Vemon_sitting_office_front' | 'Vemon_sitting_office_side' | 'Vemon_standing_office_front' | 'Vemon_standing_office_side' | 'Verena_sitting_sofa_front' | 'Verena_sitting_sofa_side' | 'Verena_standing_office_front' | 'Verena_standing_office_side' | 'Vernon_sitting_lounge_side' | 'Vernon_standing_lounge_front' | 'Vernon_standing_lounge_side' | 'Vince_sitting_businesssofa_front' | 'Vince_sitting_businesssofa_side' | 'Vince_sitting_sofacasual_front' | 'Vince_sitting_sofacasual_side' | 'Vince_standing_businesstraining_front' | 'Vince_standing_businesstraining_side' | 'Vince_standing_sofacasual_front' | 'Vince_standing_sofacasual_side' | undefined
+  /** Background image for the generated video (UUID, URL, Data URI, or Base64). */
+  background?: string | undefined
+}
+  /** Text prompt describing elements to include in the generated output. Directs gestures, facial expression, posture and camera. */
+  positivePrompt?: string | undefined
+  /** Width of the generated media in pixels. */
+  width?: number | undefined
+  /** Height of the generated media in pixels. */
+  height?: number | undefined
+  /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. With reference media, `1080p` gives a short edge of about 1080 px with the long edge capped at 1920 px, and `2k` about 1620 px with the long edge capped at 2880 px. */
+  resolution?: '1080p' | '2k' | undefined
+  /** Settings for speech generation. */
+  speech?: {
+  /** Text to convert to speech. */
+  text?: string | undefined
+  /** Voice identifier to use for speech generation. */
+  voice?: 'chill_brian_male_english' | 'allison_female_english' | 'ivy_female_english' | 'john_doe_male_english' | 'mark_male_english_5d8c37' | 'monika_sogam_female_english' | 'hope_female_english_42d00d' | 'archer_male_english_453c20' | 'brittney_female_english' | 'patrick_male_english' | 'david_castlemore_male_english' | 'michael_c_male_english' | 'adam_stone_male_english' | 'alex_male_english' | 'james_male_english' | 'juniper_female_english' | 'cassidy_female_english' | 'jessica_anne_bogart_female_english' | 'arabella_female_english' | 'andrew_male_english_6be738' | 'spuds_oxley_male_english' | 'terry_male_english' | 'jenny_female_english' | 'radio_rick_male_english' | 'denise_female_english' | 'tim_in_car_excited_male_english' | 'iskander_male_english' | 'thompson_male_english' | 'delicate_daisy_excited_female_english' | 'kingston_male_english' | 'george_ugc_1_male_english' | 'bold_blake_male_english' | 'jane_female_english_662f98' | 'expressive_evan_male_english_6638ff' | 'marianne_ia_female_english' | 'aaron_male_english' | 'modern_recipe_host_voice_1_male_english' | 'willow_female_english' | 'cute_chloe_friendly_female_english' | 'rafael_male_english' | 'june_lifelike_female_english_68deda' | 'crisp_chloe_female_english' | 'slick_simon_male_english' | 'nassim_informative_male_english' | 'baritone_ben_male_english' | 'maxwell_male_english' | 'ellie_faye_excited_female_english' | 'milani_female_english_6a5abd' | 'feisty_fiona_excited_female_english' | 'professor_dean_male_english' | 'rose_ugc_1_mp4_female_english' | 'shona_female_english' | 'hudson_wilder_male_english' | 'ann_ia_female_english_6bc024' | 'alastair_kensington_male_english' | 'oxley_male_english' | 'christina_female_english' | 'andrew_rizz_male_english' | 'peyton_female_english' | 'gerardo_outdoor_male_english' | 'chloe_lifelike_female_english' | 'ann_ia_female_english_6eafa4' | 'stephanie_female_english_6edde9' | 'anthony_ia_male_english' | 'signal_voice_1_male_english' | 'luca_male_english_6HiVde' | 'lisa_voice_1_unknown_english' | 't_w_tucker_male_english' | 'jack_sullivan_serious_male_english' | 'winter_female_english' | 'mireia_lifelike_female_english' | 'georgia_female_english' | 'stella_female_english' | 'masha_lifelike_female_english' | 'charming_charles_friendly_male_english' | 'sophie_vale_excited_female_english' | 'serenity_female_english' | 'june_lifelike_female_english_748d08' | 'ralph_male_english' | 'bethany_female_english_758fe6' | 'dominic_male_english' | 'mason_finn_male_english_75af67' | 'leena_female_english' | 'veteran_victor_male_english' | 'tamara_female_english' | 'nik_public_male_english' | 'storyteller_ollie_serious_male_english' | 'calm_chloe_female_english' | 'brenda_ugc_3_mp4_female_english' | 'sevik_male_english' | 'reilly_female_english' | 'raul_male_english' | 'imposing_ian_male_english' | 'georgia_lifelike_friendly_female_english' | 'relaxed_ray_male_english' | 'dexter_professional_male_english' | 'peppy_priya_excited_female_english' | 'relaxed_rick_male_english' | 'autumn_ugc_2_female_english' | 'instructive_isabelle_excited_female_english' | 'edwin_male_english' | 'rupert_blackwood_male_english' | 'ginny_female_english' | 'milo_baxter_male_english' | 'baltazar_voice_1_unknown_english' | 'reliable_nora_female_english' | 'news_reporter_voice_1_unknown_english' | 'gentle_gemma_female_english_7c66cd' | 'julie_female_english' | 'aya_voice_1_unknown_english' | 'melody_mae_female_english' | 'clarity_catherine_female_english' | 'lovely_lucy_female_english' | 'tee_female_english' | 'nicholas_male_english_96d72b' | 'lillian_female_english' | 'chike_obi_male_english' | 'william_prescott_soothing_male_english' | 'hargrove_male_english' | 'william_prescott_friendly_male_english' | 'william_prescott_serious_male_english' | 'harrison_cole_male_english' | 'harlan_male_english' | 'quentin_informative_male_english' | 'uncle_amos_male_english' | 'assertive_adam_male_english' | 'coach_cooper_male_english' | 'rina_female_english' | 'nathan_reed_male_english' | 'jansen_female_english' | 'carl_hudson_male_english' | 'lehka_female_english' | 'keisha_female_english' | 'teen_tara_female_english' | 'husky_harold_serious_male_english' | 'thanos_broadcaster_male_english_9ceb5d' | 'avery_lane_female_english' | 'barnaby_thorne_serious_male_english' | 'catherine_excited_female_english' | 'malcolm_jr_excited_male_english' | 'taylor_female_english' | 'madison_female_english' | 'tiffany_excited_female_english' | 'noble_nigel_male_english_9ec46d' | 'jay_voice_1_male_english' | 'kelly_female_english' | 'hazel_everly_female_english' | 'dylan_male_english' | 'elder_brooks_broadcaster_male_english' | 'cordial_christopher_male_english' | 'great_voice_1_male_english' | 'henry_worthington_male_english' | 'hada_female_english' | 'dale_male_english' | 'hannah_female_english' | 'haley_female_english' | 'elisa_voice_1_unknown_english' | 'rhosyn_female_english' | 'saskia_female_english' | 'max_outdoor_male_english' | 'georgia_lifelike_excited_female_english' | 'jayden_male_english' | 'miles_lifelike_male_english' | 'dynamic_devin_male_english' | 'calvin_male_english' | 'barbara_female_english' | 'choi_female_english' | 'marcel_ugc_1_mp4_male_english' | 'katya_ia_female_english' | 'melvin_male_english' | 'victor_hayes_serious_male_english' | 'uno_voice_1_male_english' | 'daran_outside_walking_excited_male_english' | 'connor_male_english' | 'leslie_female_english' | 'morgan_female_english_a96402' | 'amaris_female_english' | 'custom_voice_voice_1_unknown_english_A98UML' | 'rupert_blackwood_broadcaster_male_english' | 'jibran_male_english_aac0f7' | 'bill_male_english' | 'raviy_male_english' | 'myriam_female_english' | 'kenzo_male_english' | 'oliver_bennett_male_english' | 'serene_samuel_male_english' | 'youssef_male_english' | 'warm_young_adult_female_english' | 'rika_ia_female_english' | 'nancy_female_english' | 'jessica_female_english' | 'spunky_sam_male_english' | 'stella_2_female_english_ace0c7' | 'max_lifelike_male_english' | 'radiant_raven_female_english' | 'leonardo_male_english' | 'zara_okeke_female_english' | 'kind_kathleen_female_english' | 'sophia_voice_3_female_english' | 'dom_male_english' | 'thomas_blake_male_english' | 'kavya_female_english' | 'aly_female_english' | 'piper_lifelike_female_english' | 'byron_professional_male_english' | 'lovely_luna_female_english' | 'shawn_lifelike_male_english' | 'william_prescott_male_english' | 'evelyn_harper_friendly_female_english' | 'mature_morgan_male_english' | 'claire_lawson_excited_female_english' | 'roisin_female_english' | 'shirley_professional_female_english' | 'leonie_female_english' | 'neo_male_english' | 'lush_leonard_male_english' | 'wayne_liang_2_male_english' | 'emery_female_english' | 'kavya_outdoor_female_english' | 'artur_lifelike_male_english' | 'steve_male_english' | 'rey_male_english' | 'claire_female_english_e66d40' | 'george_ugc_3_male_english' | 'jada_female_english' | 'wesley_male_english' | 'karolina_female_english' | 'iris_female_english' | 'hada_excited_female_english' | 'ricardo_male_english' | 'hunter_male_english' | 'mabel_forsythe_female_english' | 'kristoff_male_english' | 'kwame_the_great_male_english' | 'tahlia_brooks_friendly_female_english' | 'tyler_kurk_informative_male_english' | 'biblico_voice_1_male_english' | 'jace_male_english' | 'kwame_the_great_serious_male_english' | 'julia_female_english' | 'gerardo_male_english' | 'shirley_female_english' | 'denyse_female_english' | 'barnaby_thorne_male_english' | 'asher_male_english' | 'catherine_female_english' | 'scarlett_lifelike_female_english' | 'mendoza_female_english' | 'sensual_sapphira_excited_female_english' | 'greg_male_english' | 'aswas_voice_1_unknown_english' | 'nina_voice_1_unknown_english' | 'melchor_voice_1_unknown_english_eHTH85' | 'tck_voice_1_female_english' | 'lucas_voice_1_male_english' | 'shah_voice_3_male_english' | 'dilai_voice_1_female_english_EqyAD9' | 'shah_voice_1_male_english' | 'voice_1_unknown_english_exlth8' | 'margaret_female_english' | 'peppy_priya_friendly_female_english' | 'kwaku_male_english' | 'june_female_english' | 'confident_connor_male_english' | 'olsson_female_english' | 'izzy_female_english' | 'chase_male_english' | 'yumi_female_english' | 'ten_voice_1_male_english' | 'rhonda_female_english' | 'lovely_luna_excited_female_english' | 'spunky_sandra_excited_female_english' | 'justo_male_english' | 'chill_chase_male_english' | 'lucien_male_english' | 'yogi_scott_male_english' | 'erin_female_english' | 'jin_professional_female_english' | 'myra_female_english' | 'timothy_lifelike_male_english' | 'archer_male_english_f6e122' | 'evelyn_harper_excited_female_english' | 'graham_male_english' | 'sebastian_male_english_f79b2a' | 'vibrant_vince_male_english' | 'mysterious_michael_broadcaster_male_english' | 'meilin_female_english' | 'lori_female_english' | 'alvarez_female_english' | 'victor_hayes_male_english' | 'narrative_nora_broadcaster_female_english' | 'alba_female_english' | 'vibrant_violet_friendly_female_english' | 'baritone_bryce_male_english' | 'margaret_thatcher_serious_female_english' | 'warrior_rohan_male_english' | 'journey_female_english' | 'dr_sterling_male_english' | 'pedro_ia_male_english' | 'professor_dean_angry_male_english' | 'arianna_female_english' | 'nadim_male_english' | 'malcolm_jr_male_english' | 'cute_chloe_female_english_fc3a1b' | 'levi_male_english' | 'sina_female_english' | 'mysterious_michael_male_english' | 'lulu_lollipop_female_english' | 'jon_male_english' | 'judy_professional_female_english_fd9c68' | 'ryan_male_english' | 'robin_female_english' | 'milani_female_english_fe1eb4' | 'arthur_blackwood_male_english' | 'dynamic_daisy_female_english_1b4dd4' | 'bd_male_english' | 'marcel_ugc_3_mp4_male_english' | 'gregory_male_english' | 'kaison_male_english' | 'hi_voice_1_male_english' | 'thanos_excited_male_english' | 'cute_chloe_excited_female_english' | 'calm_eva_soothing_female_english' | 'kurt_male_english' | 'michael_male_english' | 'lush_leonard_serious_male_english' | 'jayla_female_english_1f2f09' | 'sunny_male_english' | 'bastien_male_english' | 'mark_voice_1_unknown_english' | 'bruce_male_english' | 'quinn_female_english_207e0f' | 'douglas_male_english' | 'zesty_zeke_male_english' | 'adeline_female_english' | 'vince_lifelike_male_english' | 'alec_best_voice_male_english' | 'vivacious_vince_male_english' | 'abigail_female_english' | 'chill_chase_friendly_male_english' | 'nevaeh_female_english' | 'leif_male_english' | 'arnav_male_english' | 'finn_male_english' | 'epic_eli_male_english' | 'epic_eli_excited_male_english' | 'engaging_evan_male_english' | 'gentle_gabe_male_english' | 'tristan_male_english' | 'mikkel_male_english' | 'an_ugc_3_female_english' | 'frances_female_english' | 'regal_roger_male_english' | 'bo_male_english' | 'william_prescott_angry_male_english' | 'baraka_mwangi_male_english' | 'bethany_female_english_250a27' | 'elise_female_english' | 'larry_male_english' | 'energetic_mikey_male_english' | 'isabelle_female_english' | 'karen_female_english' | 'leyla_female_english' | 'jeyla_female_english' | 'pragmatic_peter_male_english' | 'ellie_faye_serious_female_english' | 'deepened_dave_male_english' | 'intense_isaac_male_english' | 'vivian_hartley_female_english' | 'feisty_fiona_broadcaster_female_english' | 'melina_voice_1_female_english' | 'dynamic_derek_broadcaster_male_english' | 'warm_william_serious_male_english' | 'margaret_thatcher_female_english' | 'luna_bright_female_english' | 'ross_male_english' | 'composed_carla_female_english' | 'refined_rupert_male_english' | 'sebastian_male_english_2bed55' | 'zoya_female_english' | 'maya_female_english_2cca78' | 'kyle_male_english' | 'lively_liam_serious_male_english' | 'supply_voice_1_unknown_english' | 'adriana_female_english' | 'declan_male_english' | 'lea_female_english' | 'radiant_riley_female_english_2e28aa' | 'sporty_shane_male_english' | 'ann_professional_female_english' | 'cliff_male_english' | 'charlie_female_english' | 'husky_harold_male_english_2eb11e' | 'tao_avatar_by_heygen_voice_1_female_english' | 'rugged_ron_male_english' | 'derya_lifelike_serious_female_english' | 'gruff_greg_male_english' | 'lucas_male_english' | 'playful_priti_female_english' | 'griffin_steele_male_english' | 'lp_voice_1_unknown_english' | 'oso_peloso_voice_1_unknown_english' | 'kaitlyn_female_english' | 'ross_ugc_1_mp4_male_english' | 'bentley_male_english' | 'harriet_female_english' | 'george_ugc_4_male_english' | 'surfer_girl_female_english' | 'tck_voice_1_male_english' | 'jessica_voice_1_unknown_english' | 'archimedes_voice_1_male_english' | 'centa_new_voice_1_male_english' | 'lucas_voice_1_unknown_english' | 'tuta_voice_1_male_english' | 'abhishek_voice_1_male_english' | 'toto_voice_1_female_english' | 'biobloom_male_pro_voice_1_unknown_english' | 'ally_voice_1_unknown_english' | 'voice_1_female_english_aWRKid' | 'emma_voice_1_female_english' | 'lincoln_male_english' | 'olivia_female_english_b07347' | 'jennifer_ugc_2_mp4_female_english' | 'ryan_carter_male_english' | 'magical_riya_female_english' | 'professor_percy_male_english' | 'cute_chloe_female_english_b24662' | 'kendra_female_english' | 'vesperi_female_english' | 'derya_lifelike_female_english' | 'jayla_female_english_b37f74' | 'thanos_male_english' | 'ethan_grant_male_english' | 'anisa_female_english' | 'judy_female_english' | 'gritty_george_male_english' | 'daphne_female_english_b4efe5' | 'juniper_male_english' | 'fena_female_english' | 'cody_male_english_b54cd1' | 'robert_informative_male_english' | 'ella_hastings_excited_female_english' | 'benedict_shaw_male_english' | 'tony_male_english' | 'diana_female_english_b5f67a' | 'maya_female_english_b6313b' | 'fabian_male_english' | 'graham_ia_male_english' | 'gane_female_english' | 'annie_neutral_female_english' | 'derya_lifelike_soothing_female_english' | 'malcolm_jr_friendly_male_english' | 'nyah_female_english' | 'stirring_samuel_male_english' | 'bryan_informative_male_english' | 'kyra_female_english' | 'faria_female_english' | 'sloane_female_english' | 'david_carder_voice_1_male_english' | 'sensual_sapphira_friendly_female_english' | 'ji_soo_voice_1_female_english' | 'bojan_male_english' | 'oskar_male_english' | 'katherine_female_english' | 'lila_quinn_female_english' | 'mike_male_english' | 'fernando_male_english' | 'daniela_voice_1_unknown_english' | 'sonja_female_english' | 'hank_male_english' | 'anders_male_english' | 'zihan_male_english' | 'grim_gregory_male_english' | 'linda_female_english' | 'annie_soothing_female_english' | 'theo_male_english' | 'kwame_the_great_angry_male_english' | 'lovely_luna_friendly_female_english' | 'bryan_professional_male_english_bd9106' | 'noble_nathan_male_english' | 'yuna_female_english' | 'callum_male_english' | 'logan_hayes_soothing_male_english' | 'lehka_excited_female_english' | 'bryan_professional_male_english_beda79' | 'betania_female_english_bf3ceb' | 'olivia_female_english_bfa319' | 'dynamic_derek_excited_male_english' | 'loly_voice_1_female_english' | 'ellie_female_english' | 'neo_voice_1_female_english' | 'hpt_nam_2_voice_1_male_english' | 'atlas_voice_1_male_english' | 'mark_male_english_c022ff' | 'tranquil_tim_male_english' | 'mathis_male_english' | 'albert_male_english' | 'hudson_male_english' | 'frdo_le_jurassien_male_english' | 'morgan_female_english_c0c5cc' | 'silvia_female_english_c1d64d' | 'affable_alex_male_english' | 'samuel_male_english' | 'yogi_scott_friendly_male_english' | 'sir_henry_male_english' | 'bradley_informative_male_english' | 'jonas_male_english' | 'onat_male_english' | 'abigail_lifelike_female_english' | 'kathy_female_english' | 'silvia_female_english_c45c98' | 'owen_male_english_c46978' | 'brit_narrator_male_english' | 'barry_male_english' | 'teresa_female_english' | 'tariq_male_english' | 'george_male_english' | 'fresh_faith_female_english' | 'ricky_male_english_c701a9' | 'rex_male_english' | 'matt_male_english' | 'chaim_male_english' | 'marcel_ugc_4_mp4_male_english' | 'hada_lifelike_female_english' | 'tijs_male_english' | 'arthur_male_english' | 'peppy_priya_female_english' | 'reliable_nora_excited_female_english' | 'breezy_bob_male_english' | 'annie_calm_female_english' | 'dynamic_daisy_female_english_4d2044' | 'patel_male_english' | 'eleanor_grey_female_english' | 'vibrant_violet_female_english' | 'aiden_male_english' | 'tessa_female_english' | 'sajan_male_english' | 'mason_finn_male_english_4f0de4' | 'baron_deep_male_english' | 'arman_male_english' | 'ashley_female_english' | 'ramisa_female_english' | 'georgia_lifelike_female_english' | 'annelore_female_english' | 'brandon_male_english' | 'kevin_male_english' | 'gabriela_female_english_517a8d' | 'ann_professional_public_female_english' | 'grace_female_english' | 'quinn_female_english_52231d' | 'brenda_ugc_2_mp4_female_english' | 'bouncy_bailey_excited_female_english' | 'ross_ugc_4_mp4_male_english' | 'sturdy_simon_male_english' | 'bryce_male_english' | 'owen_male_english_53c5db' | 'nour_female_english' | 'autumn_ugc_1_female_english' | 'gravelly_grant_male_english' | 'armando_lifelike_male_english' | 'alden_male_english' | 'monica_harris_female_english' | 'joel_outdoor_male_english' | 'assertive_adam_excited_male_english' | 'college_girl_lexi_female_english' | 'genesis_female_english' | 'joy_female_english_550dbf' | 'diana_female_english_55a250' | 'xavier_male_english' | 'quinn_male_english' | 'mellow_mandy_female_english' | 'ethan_west_male_english' | 'noble_nigel_friendly_male_english' | 'anastasia_ia_female_english' | 'sandoval_female_english' | 'holden_male_english' | 'joel_lifelike_male_english' | 'ryanhoover_male_english' | 'marcus_male_english' | 'aubrey_outdoor_female_english' | 'fortress_finn_male_english' | 'sadie_female_english' | 'georgia_lifelike_broadcaster_female_english' | 'pam_female_english' | 'intense_isaac_serious_male_english' | 'ellie_faye_soothing_female_english' | 'aria_james_female_english' | 'emory_female_english' | 'blunt_ben_male_english' | 'gritty_george_broadcaster_male_english' | 'silas_lifelike_male_english_5c8379' | 'pamela_female_english' | 'raya_female_english' | 'travis_male_english' | 'elegant_evan_male_english' | 'holly_female_english' | 'barnaby_thorne_excited_male_english' | 'oliver_hart_excited_male_english' | 'lila_whisper_female_english' | 'mr_thunder_male_english' | 'rita_female_english' | 'brooklyn_female_english_5eb15f' | 'emma_female_english' | 'gravelly_gwen_female_english' | 'imani_female_english' | 'claire_lawson_broadcaster_female_english' | 'morgan_female_english_5f8bdd' | 'ellie_faye_female_english' | 'obamcharm_voice_2_unknown_english' | 'mistica_misteriosa_3_voice_1_female_english' | 'shawn_ia_male_english' | 'elenora_professional_female_english' | 'bouncy_bailey_female_english' | 'david_boles_informative_male_english' | 'armando_male_english' | 'allen_male_english' | 'crisanto_male_english' | 'grace_elder_female_english' | 'helen_female_english' | 'canyon_rivers_male_english' | 'derya_lifelike_excited_female_english' | 'mellow_marcus_male_english' | 'jack_sterling_broadcaster_male_english' | 'brenda_ugc_1_mp4_female_english' | 'reid_male_english' | 'reagan_female_english' | 'anchorman_tony_male_english' | 'jane_female_english_c83c9f' | 'damian_male_english' | 'tahlia_brooks_female_english' | 'hazel_female_english' | 'bennett_male_english' | 'gabrielle_female_english' | 'catherine_soothing_female_english' | 'sergio_male_english' | 'zain_female_english_cac50a' | 'wayne_ia_male_english' | 'instructive_isabelle_female_english' | 'ruben_male_english' | 'jett_male_english' | 'leszek_male_english' | 'julian_male_english' | '9_voice_1_unknown_english' | 'joanne_female_english' | 'freya_female_english' | 'hope_informative_female_english' | 'elora_female_english' | 'jinwoo_male_english' | 'emre_male_english' | 'zuri_female_english' | 'yogi_scott_soothing_male_english' | 'harmony_harper_female_english' | 'aparna_voice_1_female_english' | 'albert_keinstein_voice_3_male_english' | 'boda_voice_1_male_english' | 'akhil_voice_1_male_english' | 'annie_pvc_versatile_female_english' | 'silas_lifelike_male_english_d03bf9' | 'alexis_female_english' | 'giulia_female_english' | 'polished_piper_female_english' | 'fola_female_english' | 'epic_eli_friendly_male_english' | 'casual_chris_male_english' | 'obi_male_english' | 'evan_male_english' | 'darrell_male_english' | 'susannah_female_english' | 'ellie_faye_friendly_female_english' | 'nelly_female_english' | 'serene_simon_excited_male_english' | 'plain_joe_male_english' | 'jasmine_female_english' | 'hugo_male_english' | 'silvia_voice_1_female_english' | 'andrew_male_english_d642ce' | 'jovial_jack_male_english' | 'captivating_clark_male_english' | 'darlene_female_english' | 'esposito_female_english' | 'connie_professional_female_english' | 'percy_b_shelley_voice_1_male_english' | 'dynamic_derek_male_english_d84493' | 'calistina_female_english' | 'ernest_male_english' | 'thanos_friendly_male_english' | 'kaleb_male_english' | 'thaddeus_ia_male_english' | 'betty_female_english_da3cad' | 'elder_brooks_male_english' | 'orson_male_english' | 'ed_engineer_voice_1_male_english' | 'lively_liam_male_english' | 'lucy_female_english' | 'jason_male_english_db7868' | 'derya_lifelike_friendly_female_english' | 'victor_male_english' | 'varrick_male_english' | 'ella_hastings_female_english' | 'instructor_ishaan_male_english' | 'lush_leonard_friendly_male_english' | 'colton_male_english' | 'kennedy_female_english' | 'ameila_female_english' | 'minho_male_english' | 'wyatt_male_english' | 'sven_male_english' | 'lian_male_english' | 'corsaro_female_english' | 'clint_male_english' | 'eva_voice_1_unknown_english' | 'sally_sourcing_voice_1_female_english' | 'custom_voice_voice_1_female_english' | 'ai_voice_1_male_english' | 'annelise_female_english' | 'yola_professional_female_english' | 'leos_lifelike_male_english' | 'ruth_female_english' | 'emanuel_male_english' | 'mr_evil_male_english' | 'charming_charlie_excited_male_english' | 'brayden_male_english' | 'wizie_girl_voice_1_female_english' | 'mentis_voice_1_male_english' | 'sal_supplier_voice_1_male_english' | 'fausetonic_voice_1_female_english' | 'santa_voice_1_unknown_english' | 'yash_voice_1_unknown_english' | 'voice_1_female_english_gllmNj' | 'tennyson_voice_1_male_english' | 'anand_voice_1_male_english' | 'argos_voz_male_english' | 'haemin_voice_1_unknown_english' | 'tech_podcast_aesthetic_voice_1_male_english' | 'test_1_voice_1_female_english' | 'michelle_voice_1_female_english_h2DYdw' | 'tim_voice_1_unknown_english' | 'jolie_voice_2_female_english' | 'pete_voice_2_male_english' | 'urea_voice_1_female_english' | 'kalamah_voice_1_female_english' | 'zanele_voice_1_male_english' | 'technical_townhall_host_voice_1_female_english' | 'david_carter_voice_1_male_english' | 'grumpy_gravel_68_male_english' | 'sarah_voice_1_unknown_english' | 'voice_1_unknown_english_isOAZh' | 'john_voice_1_male_english' | 'sofia_voice_1_female_english' | 'imaan_voice_1_female_english' | 'monemacer_voice_1_unknown_english' | 'doctor_voice_1_unknown_english' | 'line_voice_1_female_english' | 'gato_voice_1_male_english' | 'voice_1_female_english_JSoUd4' | 'jonn_voice_1_male_english' | 'my_avatar_voice_1_male_english' | 'sunmi_voice_1_female_english' | 'fiona_voice_1_female_english' | 'aiko_female_english' | 'marc_voice_1_unknown_english' | 'zain_voice_1_male_english_KTFmHV' | 'araj_voice_1_male_english' | 'enge_voice_1_unknown_english' | 'young_lady_voice_1_female_english' | 'voice_1_unknown_english_Lh04Cq' | 'annie_voice_3_female_english' | 'jeyla_voice_1_female_english' | 'shivani_voice_3_female_english' | 'raman_voice_1_male_english' | 'ellie_operation_voice_1_female_english' | 'daniel_voice_3_unknown_english' | 'aakash_voice_1_female_english' | 'danny_voice_1_male_english' | 'shirley_voice_1_female_english' | 'mona_voice_1_unknown_english' | 'rae_voice_1_unknown_english' | 'elena_rossi_voice_1_female_english' | 'the_wilderness_trapper_voice_1_male_english' | 'sal_supplier_male_english' | 'lyra2_voice_1_female_english_nt01na' | 'linda_voice_1_female_english' | 'argos_voice_1_male_english' | 'sue_voice_1_female_english' | 'maryann_voice_1_female_english' | 'sara_voice_2_female_english' | 'juliet_bilikov_voice_1_female_english' | 'terra_voice_1_female_english' | 'custom_voice_voice_1_unknown_english_PiqKSP' | 'voice_3_female_english' | 'ripple_ron_voice_1_male_english' | 'bruce_voice_1_unknown_english' | 'karren_voice_1_female_english' | 'flava_voice_1_unknown_english' | 'anna_voice_1_female_english' | 'synergen_voice_1_female_english' | 'sehrina_voice_1_female_english' | 'bozhena_voice_1_unknown_english' | 'babbo_natale_voice_1_male_english' | 'alex_wild_voice_3_male_english' | 'mirror_selfie_voice_1_unknown_english' | 'podcaster_voice_1_male_english' | 'lexy_voice_1_unknown_english' | 'zanele_voice_1_female_english' | 'ed_engineer_male_english' | 'charles_voice_1_unknown_english' | 'kalamah_voice_2_female_english' | 'mark_voice_1_male_english' | 'nidhi_1_female_english' | 'urea_voice_1_unknown_english' | 'blake_voice_1_male_english' | 'e_voice_1_female_english' | 'boda_voice_2_male_english' | 'melchor_voice_1_unknown_english_SzFSpl' | 'flava_voice_3_male_english' | 'thommy_voice_1_male_english' | 'nayyara_voice_1_unknown_english' | 'clu_voice_1_male_english_theSuq' | 'news_voice_1_male_english' | 'voice_1_female_english_U9FnQt' | 'denis_voice_3_male_english' | 'nima_juli_female_english' | 'matias_voice_1_male_english' | 'sophie_female_english' | 'gonalo_voice_1_unknown_english' | 'clu_voice_1_male_english_vElehP' | 'recidivista_unknown_english' | 'imelda_voice_1_unknown_english' | 'la_cubana_voice_1_female_english' | 'bruno_voice_1_male_english' | 'elias_voice_1_male_english' | 'remona_voice_1_unknown_english' | 'carlos_voice_1_male_english' | '3_voice_1_female_english' | 'sara_voice_1_female_english' | 'mc_lp_phc_voice_1_unknown_english' | 'bill_voice_1_unknown_english' | 'storyteller_voice_1_female_english' | 'danil_voice_1_male_english' | 'shivani_voice_1_unknown_english' | 'demo_voice_1_female_english' | 'ossus_avatar_voice_1_unknown_english' | 'manuela_2_voice_1_female_english' | 'teacher_voice_1_unknown_english' | 'lyra2_voice_1_female_english_y0iMe4' | 'lisa_female_english' | 'dialagent_voice_1_unknown_english' | 'diego_voice_1_female_english' | 'sdsad_voice_1_female_english' | 'coleridge_voice_1_male_english' | 'xdynomoney_voice_1_male_english' | 'soft_glam_look_voice_1_unknown_english' | 'mimi_voice_1_female_english' | 'lisa_voice_1_female_english' | 'mirror_voice_1_male_english' | 'zain_female_english_004773' | 'aria_female_english' | 'caryns_female_english' | 'klara_female_english' | 'shaun_male_english' | 'senthil_male_english' | 'cody_male_english_01f98e' | 'saffron_female_english' | 'blanka_lifelike_female_english' | 'rami_male_english' | 'rhodes_female_english' | 'michelle_voice_1_female_english_02X8sH' | 'autumn_ugc_3_female_english' | 'reassuring_rupert_male_english' | 'rose_ugc_2_mp4_female_english' | 'derya_lifelike_broadcaster_female_english' | 'dynamic_derek_male_english_0516c2' | 'augustus_male_english' | 'thanos_broadcaster_male_english_054af4' | 'marcia_female_english' | 'camden_male_english' | 'rumi_female_english' | 'william_prescott_broadcaster_male_english' | 'sammy_female_english' | 'ben_male_english' | 'smooth_dev_male_english' | 'peppy_stella_female_english' | 'silas_male_english' | 'aditya_male_english' | 'christy_female_english' | 'elio_male_english' | 'ida_lifelike_female_english' | 'jeff_male_english' | 'tahlia_brooks_excited_female_english' | 'ben_hart_male_english' | 'skylar_female_english' | 'relaxed_reece_male_english' | 'daniel_male_english' | 'melani_female_english' | 'clover_female_english' | 'alex_wright_informative_male_english' | 'confident_connor_excited_male_english' | 'paisley_female_english' | 'palma_female_english' | 'leigh_female_english' | 'radiant_riley_friendly_female_english' | 'marcus_professional_male_english' | 'charming_charles_male_english' | 'nichalia_schwartz_informative_female_english' | 'georgia_lifelike_soothing_female_english' | 'axel_voice_1_unknown_english' | 'lucy_voice_1_unknown_english' | 'zain_voice_1_male_english_0mQ33G' | 'toto_voice_3_female_english' | 'kristy_female_english' | 'gerardo_lifelike_male_english' | 'delicate_daisy_female_english' | 'ross_ugc_3_mp4_male_english' | 'iker_male_english' | 'atlas_male_english' | 'canyon_rivers_broadcaster_male_english' | 'reginald_hawke_male_english' | 'fresh_finn_male_english' | 'grandpa_joe_male_english' | 'leonard_male_english' | 'mellow_michael_male_english' | 'william_prescott_excited_male_english' | 'jane_female_english_142e37' | 'menon_male_english' | 'lily_female_english_149796' | 'travis_friendly_male_english' | 'april_female_english' | 'serene_simon_male_english' | 'tiffany_friendly_female_english' | 'brianna_female_english' | 'knox_male_english' | 'an_ugc_1_female_english' | 'dustin_male_english' | 'evelyn_harper_female_english' | 'laurel_female_english' | 'seema_professional_female_english' | 'morris_male_english' | 'jibran_male_english_16b83d' | 'clive_male_english' | 'soothing_sage_male_english' | 'noah_lewis_male_english' | 'autumn_ugc_4_female_english' | 'affable_aaron_male_english' | 'griffin_male_english' | 'calm_eva_female_english' | 'solveig_female_english' | 'sawyer_male_english' | 'dynamic_dylan_male_english' | 'norman_male_english' | 'alexander_male_english' | 'warrior_rohan_broadcaster_male_english' | 'norman_serious_male_english' | 'samantha_female_english' | 'mature_morgan_excited_male_english' | 'voice_1_female_english_1az9h5' | 'rose_ugc_3_mp4_female_english' | 'relaxed_reece_broadcaster_male_english' | 'veronica_female_english' | 'warm_william_male_english' | 'ariana_female_english' | 'adventure_alex_excited_female_english' | 'lush_leonard_excited_male_english' | 'ethan_male_english' | 'jude_male_english' | 'claire_lawson_friendly_female_english' | 'annie_lifelike_female_english' | 'joy_female_english_3314e5' | 'madelyn_female_english' | 'krista_female_english' | 'rowain_male_english' | 'idris_male_english' | 'kristen_female_english' | 'obamcharm_voice_1_male_english' | 'alyssa_female_english' | 'catherine_friendly_female_english' | 'gentleman_george_male_english' | 'theatrical_thomas_male_english' | 'norman_friendly_male_english' | 'gentle_gemma_excited_female_english' | 'zosia_female_english' | 'sophie_blake_friendly_female_english' | 'brandon_public_male_english' | 'energetic_edmund_male_english' | 'aurora_female_english' | 'aubrey_lifelike_female_english' | 'wendy_female_english' | 'solemn_scott_male_english' | 'legendary_lawrence_male_english' | 'eric_male_english' | 'lily_female_english_39f19a' | 'ricky_male_english_3a270e' | 'adventure_alex_friendly_female_english' | 'fresh_faith_excited_female_english' | 'chukwu_female_english' | 'sullivan_male_english' | 'esmond_male_english' | 'narrative_nora_serious_female_english' | 'geoff_male_english' | 'harmonious_hannah_female_english' | 'expressive_evan_male_english_3c2a9d' | 'raspy_rupert_male_english' | 'melina_female_english' | 'devlin_male_english' | 'sophie_vale_serious_female_english' | 'jennifer_ugc_3_mp4_female_english' | 'luciana_female_english' | 'monica_female_english' | 'echoing_eric_male_english' | 'adventure_alex_female_english' | 'annie_excited_female_english' | 'lush_leonard_broadcaster_male_english' | 'james_hawthorne_male_english' | 'kumar_male_english' | 'callahan_male_english' | 'quiet_quinn_male_english' | 'roland_male_english' | 'betty_female_english_3f7ca7' | 'nico_male_english' | 'prueba_voice_1_unknown_english' | 'voice_3_male_english' | 'zoe_female_english' | 'malik_male_english' | 'caroline_public_female_english' | 'george_ugc_male_english' | 'obi_broadcaster_male_english' | 'norman_broadcaster_male_english' | 'logan_hayes_male_english' | 'sarita_female_english' | 'husky_harold_male_english_42edca' | 'antea_female_english' | 'emmett_male_english' | 'oxana_female_english' | 'leah_female_english' | 'david_male_english' | 'mabel_forsythe_serious_female_english' | 'amit_male_english' | 'amina_ia_female_english' | 'okafor_male_english' | 'luca_male_english_48a24f' | 'rachel_female_english' | 'elder_ambrose_male_english' | 'harper_female_english' | 'nick_male_english' | 'justo_professional_male_english' | 'jolie_voice_1_unknown_english' | 'vinan_female_english' | 'empathetic_eli_male_english' | 'plain_joe_broadcaster_male_english' | 'lauren_female_english' | 'silvia_female_english_7df8d9' | 'dj_troy_male_english' | 'daniel_hayes_male_english' | 'stella_zhu_female_english' | 'judy_professional_female_english_7ffb69' | 'mr_cristmas_voice_1_unknown_english' | 'dilai_voice_1_female_english_7UIMGg' | 'mimimi_voice_1_female_english' | 'maximilian_male_english' | 'stephanie_female_english_80b0df' | 'deep_douglas_male_english' | 'ann_female_english' | 'ezran_male_english' | 'shawn_male_english' | 'daphne_female_english_812d4e' | 'claire_lawson_female_english' | 'affable_alice_female_english' | 'tahlia_female_english' | 'jennifer_ugc_1_mp4_female_english' | 'anxious_allen_male_english' | 'jack_sterling_friendly_male_english' | 'zayne_male_english' | 'nina_female_english' | 'oliver_hart_male_english' | 'lea_in_car_friendly_female_english' | 'santa_public_male_english' | 'reliable_tom_male_english' | 'georgia_lifelike_serious_female_english' | 'august_professional_male_english' | 'diora_female_english' | 'lesly_female_english' | 'gala_excited_female_english' | 'elisabetta_female_english' | 'barb_female_english' | 'finlay_male_english' | 'fleur_female_english' | 'chester_male_english' | 'alexa_female_english' | 'freja_female_english' | 'nicholas_male_english_89732a' | 'pierce_male_english' | 'cecil_male_english' | 'soothed_samuel_male_english' | 'gritty_griffin_male_english' | 'gabriela_female_english_8b1fe3' | 'riley_lifelike_male_english' | 'carolyn_female_english' | 'sage_spencer_male_english' | 'betania_female_english_8bfb4e' | 'henry_male_english' | 'gary_male_english' | 'jack_sterling_serious_male_english' | 'bright_beatrice_female_english' | 'an_ugc_4_female_english' | 'shane_male_english' | 'naya_female_english' | 'daran_outside_sitting_2_excited_male_english' | 'storyteller_ollie_male_english' | 'madeline_female_english' | 'javier_male_english' | 'professor_dean_serious_male_english' | 'radiant_riley_female_english_8f0350' | 'jocelyn_female_english' | 'grand_richard_male_english' | 'brooks_male_english' | 'tough_timothy_male_english' | 'sally_sourcing_female_english' | 'v_voice_1_female_english' | 'little_annie_female_english' | 'swift_sam_male_english' | 'lively_liam_friendly_male_english' | 'deep_douglas_serious_male_english' | 'william_axel_male_english' | 'lia_female_english' | 'sophie_blake_female_english' | 'adele_female_english' | 'feisty_fiona_female_english' | 'kenny_male_english' | 'playful_paige_female_english' | 'jack_sullivan_male_english' | 'chill_chase_excited_male_english' | 'ross_ugc_2_mp4_male_english' | 'marek_male_english' | 'araj_male_english' | 'elder_brooks_friendly_male_english' | 'noble_nicholas_male_english' | 'hope_female_english_94e5f7' | 'savannah_female_english' | 'optimist_ollie_male_english' | 'celestine_female_english' | 'zaire_male_english' | 'narrative_nolan_male_english' | 'eliza_1_female_english' | 'becca_5_female_english' | 'daran_inside_sitting_male_english' | 'juliet_4_female_english' | 'tonya_4_female_english' | 'janelle_5_female_english' | 'kira_3_female_english' | 'amber_4_female_english' | 'clara_5_female_english' | 'lea_in_car_2_female_english' | 'stella_5_female_english' | 'lucas_inside_standing_male_english' | 'dora_3_female_english' | 'janelle_1_female_english' | 'lucas_inside_black_hoodie_male_english' | 'lila_4_female_english' | 'eliza_5_female_english' | 'daran_outside_sitting_2_male_english' | 'dora_5_female_english' | 'lea_on_balcony_female_english' | 'kira_2_female_english' | 'kelsey_5_female_english' | 'kim_inside_sitting_female_english' | 'kelsey_2_female_english' | 'juliet_3_female_english' | 'amber_1_female_english' | 'stella_2_female_english_f541fb' | 'avery_4_female_english' | 'juliet_5_female_english' | 'ariella_5_female_english' | 'kelsey_4_female_english' | 'amber_5_female_english' | 'ariella_3_female_english' | 'jacob_2_male_english' | 'kira_4_female_english' | 'juliet_2_female_english' | 'tim_outside_sitting_male_english' | 'juliet_1_female_english' | 'tim_at_cafe_male_english' | 'kelsey_3_female_english' | 'gail_outside_walking_female_english' | 'kelsey_1_female_english' | 'jacob_4_male_english' | 'dora_2_female_english' | 'jacob_5_male_english' | 'nash_4_male_english' | 'dora_1_female_english' | 'daran_outside_walking_male_english' | 'belinda_3_female_english' | 'lukas_in_car_male_english' | 'lea_inside_sitting_female_english' | 'lea_outside_walking_female_english' | 'daran_outside_sitting_male_english' | 'gail_inside_standing_female_english' | 'avery_5_female_english' | 'belinda_2_female_english' | 'jacob_1_male_english' | 'lea_inside_beige_top_female_english' | 'kim_gym_walking_female_english' | 'eliza_3_female_english' | 'ariella_2_female_english' | 'becca_2_female_english' | 'janelle_2_female_english' | 'tim_in_car_male_english' | 'stella_4_female_english' | 'becca_4_female_english' | 'eliza_2_female_english' | 'jacob_3_male_english' | 'lea_inside_female_english' | 'tim_laying_inside_male_english' | 'tonya_5_female_english' | 'tonya_2_female_english' | 'belinda_4_female_english' | 'becca_3_female_english' | 'janelle_4_female_english' | 'avery_1_female_english' | 'tim_outside_at_cafe_male_english' | 'lila_3_female_english' | 'eliza_4_female_english' | 'becca_1_female_english' | 'nash_2_male_english' | 'janelle_3_female_english' | 'clara_1_female_english' | 'lucas_outside_at_cafe_male_english' | 'daran_inside_booth_male_english' | 'lila_1_female_english' | 'avery_2_female_english' | 'belinda_1_female_english' | 'jackson_narration_angry_male_english' | 'scarlett_professional_female_english' | 'jackson_narration_male_english' | 'alexander_narration_male_english' | 'glenn_natural_male_english' | 'lester_natural_male_english' | 'levi_friendly_male_english' | 'claire_cheerful_female_english' | 'charlotte_narration_female_english' | 'dylan_cheerful_male_english' | 'caleb_cheerful_male_english' | 'warren_narration_male_english' | 'samuel_narration_male_english' | 'douglas_professional_male_english' | 'mason_natural_male_english' | 'hailey_calm_female_english' | 'kenneth_natural_male_english' | 'jeffery_natural_male_english' | 'audrey_cheerful_female_english' | 'troy_natural_male_english' | 'harry_narration_male_english' | 'arnold_cheerful_male_english' | 'ethan_professional_male_english' | 'julian_narration_male_english' | 'sophia_narration_friendly_female_english' | 'adam_natural_male_english' | 'grace_natural_female_english' | 'paul_natural_male_english' | 'benjamin_professional_male_english' | 'alison_cheerful_female_english' | 'bruce_natural_male_english' | 'dean_natural_male_english' | 'roy_natural_male_english' | 'dennis_cheerful_male_english' | 'keith_cheerful_male_english' | 'noah_bennett_male_english' | 'noble_nigel_male_english_337466' | 'chloe_rivers_female_english' | 'carter_lee_male_english' | 'grace_parker_female_english' | 'assertive_adam_friendly_male_english' | 'ethan_cole_male_english' | 'assertive_adam_serious_male_english' | 'timid_tommy_male_english' | 'bubbly_bella_female_english' | 'bold_ben_male_english' | 'millennial_molly_female_english' | 'zane_the_zany_friendly_male_english' | 'whispering_will_soothing_male_english' | 'sage_sawyer_friendly_male_english' | 'vivacious_veronica_excited_female_english' | 'daisy_female_english' | 'evangeline_wilder_female_english' | 'relaxed_rachel_female_english' | 'hushed_heather_female_english' | 'zippy_zoe_female_english' | 'bright_bella_female_english' | 'brooklyn_excited_female_english' | 'maverick_stone_male_english' | 'sarah_stone_female_english' | 'calm_caleb_male_english' | 'pixie_piper_excited_female_english' | 'catalina_professional_female_english' | 'assertive_anna_female_english' | 'claire_female_english_768069' | 'pleasant_pete_friendly_male_english' | 'breezy_beatrice_excited_female_english' | 'miss_loreta_female_english' | 'zippy_zoe_excited_female_english' | 'valley_girl_vicky_female_english' | 'formal_fiona_excited_female_english' | 'whispering_will_male_english' | 'vivacious_veronica_female_english' | 'nervous_nick_male_english' | 'classic_christopher_male_english' | 'spirited_sophie_serious_female_english' | 'kiara_female_english' | 'breezy_beatrice_serious_female_english' | 'evangeline_wilder_excited_female_english' | 'kai_chen_male_english' | 'lively_lily_female_english' | 'pixie_piper_female_english' | 'spirited_suraj_male_english' | 'jason_broadcaster_male_english' | 'millennial_molly_excited_female_english' | 'lively_liam_excited_male_english' | 'formal_fiona_female_english' | 'gentle_george_male_english' | 'trendy_tyrone_male_english' | 'earnest_edward_male_english' | 'pixie_piper_friendly_female_english' | 'energetic_ella_broadcaster_female_english' | 'robo_rex_male_english' | 'alistair_blackwood_male_english' | 'barrister_bennett_male_english' | 'meadow_lark_female_english' | 'zane_brooks_male_english' | 'luminous_lara_female_english' | 'relaxed_rachel_excited_female_english' | 'bright_bella_excited_female_english' | 'breezy_beatrice_female_english' | 'claire_excited_female_english' | 'energetic_elijah_male_english' | 'gentle_gemma_female_english_7f0f09' | 'smiley_stacy_female_english' | 'rugged_rob_male_english' | 'energetic_ella_female_english' | 'gerald_male_english' | 'zane_the_zany_broadcaster_male_english' | 'spirited_sophie_excited_female_english' | 'pleasant_pete_male_english' | 'spirited_sophie_friendly_female_english' | 'stately_simon_male_english' | 'spirited_sophie_female_english' | 'zane_the_zany_male_english' | 'sage_silas_male_english' | 'jason_male_english_cc24de' | 'alfie_male_english' | 'evangeline_wilder_friendly_female_english' | 'zane_the_zany_excited_male_english' | 'jason_friendly_male_english' | 'sage_sawyer_male_english' | 'brooklyn_female_english_d9546f' | 'ethan_brooks_male_english' | 'millennial_molly_friendly_female_english' | 'kira_1_female_english' | 'algieba_male_english' | 'laomedeia_female_english' | 'cerise_cheerful_female_english' | 'rudi_friendly_male_english' | 'keanan_natural_male_english' | 'jahmai_friendly_male_english' | 'wilder_natural_male_english' | 'tony_professional_male_english' | 'jenny_professional_female_english' | 'ryan_professional_male_english' | 'sara_cheerful_female_english' | 'christopher_calm_male_english' | 'bella_friendly_female_english' | 'eric_newscaster_male_english' | 'liam_professional_male_english' | 'sherry_friendly_female_english' | 'michelle_natural_female_english' | 'johan_friendly_male_english' | 'tracy_cheerful_male_english' | 'josie_cheerful_female_english' | 'delbert_cheerful_male_english' | 'ana_cheerful_female_english' | 'davis_professional_male_english' | 'isabella_cheerful_female_english' | 'sonia_warm_female_english' | 'luke_professional_male_english' | 'clara_professional_female_english' | 'wayne_natural_male_english' | 'natasha_professional_female_english' | 'leah_natural_female_english' | 'amber_friendly_female_english' | 'luna_natural_female_english' | 'neerja_newscaster_female_english' | 'emily_natural_female_english' | 'kuya_jerry_male_filipino' | 'violet_female_' | 'august_male_' | 'sbastien_male_french' | 'satoshi_male_japanese' | 'dynamic_derya_female_turkish' | 'y_voice_3_female_unknown' | 'galle_female_french' | 'pedro_lima_male_portuguese' | 'sara_martin_female_spanish' | 'etienne_lefebvre_male_french' | 'mc_anh_c_male_vietnamese' | 'savvy_stefano_male_italian' | 'string_voice_3_male_unknown' | 'tech_podcast_aesthetic_voice_3_unknown_unknown' | 'darnell_male_' | 'seb_male_indonesian' | 'ana_carvalho_friendly_female_portuguese' | 'camila_vega_female_spanish' | 'screaming_george_male_german' | 'sofia_brazil_excited_female_portuguese' | 'tran_kim_hung_male_vietnamese' | 'brent_male_' | 'barb_female_' | 'harper_female_' | 'muskaan_female_hindi_6dffed' | 'jean_petit_male_french' | 'ashley_female_' | 'sana_female_arabic' | 'lively_laura_female_spanish' | 'antonio_male_spanish' | 'larisa_actrisa_female_russian' | 'conrad_male_' | 'jokesh_male_' | 'yaroslava_female_ukrainian' | 'marcel_male_french_722e1d' | 'lise_laurent_female_french' | 'curious_diego_friendly_male_spanish' | 'serene_marco_male_italian' | 'martin_li_male_chinese' | 'marie_female_french' | 'enrique_m_nieto_male_spanish' | 'lex_male_' | 'audrey_female_french_7459d7' | 'diego_martinez_male_spanish' | 'david_voice_3_unknown_unknown' | 'amit_gupta_male_italian' | 'murmuring_matteo_male_italian' | 'amina_voice_2_unknown_unknown' | 'thomas_male_unknown' | 'vibrant_victor_friendly_male_spanish' | 'steady_surya_male_indonesian' | 'thomas_hansen_male_danish' | 'shelley_female_japanese' | 'giovanni_rossi_male_italian_7b6722' | 'poised_pilar_female_spanish' | 'ranga_male_hindi_7cc104' | 'khanhlq_male_vietnamese' | 'lucrezia_voice_2_female_unknown' | 'jase_male_' | 'voice_2_male_unknown' | 'mo_male_arabic' | 'steadfast_stefan_excited_male_german' | 'dudu_female_' | 'karl_weber_male_german' | 'tho_lan_male_french' | 'luca_brasi_male_japanese' | 'uploaded_avatar_voice_2_male_unknown' | 'vit_dng_male_vietnamese' | 'borges_male_portuguese' | 'david_voice_2_unknown_unknown' | 'alexander_kensington_male_portuguese' | 'quiet_dieter_serious_male_german' | 'daran_male_' | 'jaxon_male_unknown' | 'mellow_manuel_male_spanish' | 'dexter_male_' | 'aubrey_female_' | 'demi_female_unknown' | 'arjun_male_hindi' | 'radiant_rio_male_indonesian' | 'tiago_male_portuguese' | 'nolan_male_unknown' | 'arabella_female_portuguese' | 'amina_voice_1_unknown_unknown' | 'rami_idris_male_arabic' | 'rick_male_hindi' | 'amelia_female_' | 'marcus_male__a17f4c' | 'martin_dupont_aimable_male_french' | 'nichalia_schwartz_female_japanese' | 'luca_sabia_friendly_female_spanish' | 'marco_male_en' | 'rafael_cruz_excited_male_spanish' | 'gentle_gita_female_hindi' | 'jeevan_male_portuguese' | 'scarlett_female_' | 'haseeb_male_french' | 'ate_lyn_female_filipino' | 'carmelo_la_rosa_male_hindi' | 'shakuntala_female_hindi' | 'nadia_female_russian' | 'izzy_female_' | 'gentle_greta_soothing_female_german' | 'gravitas_giovanni_excited_male_italian' | 'david_voice_1_unknown_unknown' | 'manav_male_hindi' | 'serene_sofia_female_portuguese' | 'abrar_sabbah_female_arabic' | 'tahlia_female_' | 'wolf_spencer_male_german' | 'saanu_female_hindi_ae132a' | 'milena_female_bulgarian' | 'hushed_hiba_female_arabic' | 'camilla_female_unknown' | 'mario_male_spanish' | 'pleasant_petra_excited_female_german' | 'fajar_hadi_male_indonesian' | 'dash_voice_1_male_unknown' | 'dng_hong_male_vietnamese' | 'camila_vega_excited_female_spanish' | 'bintang_male_indonesian' | 'diran_male_' | 'ishibashi_male_japanese_ea9245' | 'devi_female_hindi' | 'hinata_male_japanese' | 'kanika_female_hindi_ebb41c' | 'lea_brandt_female_german' | 'jhenny_female_spanish' | 'mauricio_male_spanish' | 'gentle_greta_friendly_female_german' | 'serena_narrador_female_spanish' | 'david_studio_male_hungarian' | 'jodie_female_' | 'violetta_female_italian_f004a8' | 'riya_rao_female_hindi_f09ffc' | 'jacob_male_unknown' | 'lucrezia_voice_1_female_unknown' | 'sanna_hartfield_female_swedish_f28d58' | 'antoine_male_french' | 'tijs_male_dutch' | 'azzla_male_vietnamese' | 'milena_female_' | 'nguyn_luci_male_vietnamese' | 'monika_sogam_female_hindi' | 'gentle_greta_female_german' | 'nicolas_p_male_french' | 'eric_sijbesma_male_dutch_f72854' | 'jann_male_dutch_f89d03' | 'will_male_portuguese' | 'maarten_de_vries_male_dutch' | 'lizy_female_spanish' | 'zephlyn_male_japanese' | 'guillaume_male_french' | 'kenzo_male_japanese' | 'lucas_male_dutch' | 'lena_von_berlin_female_german' | 'aaditya_k_male_hindi' | 'fernando_martinez_male_portuguese' | 'huyen_female_vietnamese' | 'calm_cinta_female_indonesian' | 'humanis_voice_2_female_unknown' | 'ranga_male_hindi_1b4b76' | 'amy_female_chinese' | 'aahana_verma_female_hindi' | 'aneta_female_polish' | 'young_olivier_male_french' | 'news_host_voice_2_female_unknown' | 'cavit_pancar_male_turkish' | 'manu_male_hindi_1dd92b' | 'aravinda_c_male_italian' | 'ranbir_m_male_hindi_1e028a' | 'vivian_voice_2_female_unknown' | 'camila_vega_friendly_female_spanish' | 'mellow_mara_female_spanish' | 'quiet_dewa_male_indonesian' | 'leon_stern_male_german_1fead5' | 'voice_3_male_unknown' | 'joanne_van_zwolgen_male_dutch' | 'nicolas_male_french_20ddf9' | 'lena_suzuki_female_polish' | 'greta_stein_female_german' | 'voce_minatore_audiolibro_male_italian' | 'amelia_female_spanish' | 'liberty_x_female_german' | 'mile_noir_male_french' | 'maria_female_polish' | 'doga_male_german' | 'theos_male_greek' | 'eric_sijbesma_male_dutch_263c00' | 'string_voice_1_male_unknown' | 'cornelius_male_spanish' | 'minh_quang_male_vietnamese' | 'aida_female_portuguese' | 'mateo_plcido_male_spanish' | 'artur_male_' | 'saanu_female_hindi_28f6d8' | 'marcel_male_french_297206' | 'solemn_sachin_male_hindi' | 'thomas_male_french' | 'rafael_cruz_male_spanish' | 'dr_clark_male_' | 'mila_female_german' | 'curious_diego_excited_male_spanish' | 'jann_male_dutch_2c708d' | 'lena_von_berlin_excited_female_german' | 'vietnam_dangtungduy_male_vietnamese' | 'vivian_voice_3_female_unknown' | 'enrique_mondragn_male_spanish' | 'tienne_moreau_friendly_male_french' | 'casual_fernando_male_spanish' | 'olivia_female_' | 'ray_male_en' | 'melanie_female_dutch' | 'ana_carvalho_excited_female_portuguese' | 'carlos_claro_male_spanish' | 'pedro_lima_friendly_male_portuguese' | 'guillaume_male_italian' | 'lively_laura_excited_female_spanish' | 'danny_male_spanish' | 'narrator_mateo_friendly_male_spanish' | 'seor_fernando_excited_male_spanish' | 'johnny_kid_male_italian' | 'ben_male_german' | 'dmitry_male_german' | 'eager_eko_male_indonesian' | 'ishibashi_male_japanese_b3367f' | 'mc_ni_ting_male_vietnamese' | 'haytham_male_arabic' | 'jessica_anne_bogart_female_german' | 'tienne_moreau_excited_male_french' | 'saira_female_hindi' | 'kanika_female_hindi_b80cfd' | 'lina_female_' | 'attila_male_hungarian' | 'matteo_male_' | 'putra_male_indonesian' | 'oleg_male_russian' | 'anas_male_arabic' | 'marianne_v3_voice_2_female_unknown' | 'grim_gkhan_male_turkey' | 'tienne_moreau_male_french' | 'christian_avils_male_spanish' | 'antonio_farina_male_german' | 'tranquil_tessa_female_spanish' | 'decisive_dylan_male_german' | 'marco_santini_male_italian' | 'bahar_female_' | 'chris_basetta_male_italian_bcba53' | 'lea_female_german' | 'violetta_female_italian_bf0470' | 'bradley_male_italian' | 'juliana_voice_1_female_es' | 'diego_martinez_excited_male_spanish' | 'martin_dupont_male_french' | 'vijay_male_portuguese' | 'gentle_gabriel_male_spanish' | 'christoffer_weiss_male_finnish' | 'crisp_kumar_male_hindi' | 'adam_male_german' | 'curious_diego_male_spanish' | 'linda_fiore_female_italian_c3b0f4' | 'andrei_male_russian' | 'humanis_voice_3_female_unknown' | 'sully_male_japanese' | 'marcotrox_male_german' | 'luca_brasi_gentile_male_italian' | 'daniela_female_spanish' | 'lana_female_' | 'aida_female_italian' | 'young_yumna_female_hindi' | 'martin_osborne_male_japanese' | 'chloe_female_french' | 'luki_zajo_male_slovak' | 'voice_1_male_unknown' | 'patrick_male_portuguese' | 'archer_male_italian' | 'maisha_female_' | 'petra_vlaams_female_dutch' | 'muskaan_female_hindi_4df129' | 'masha_female_' | 'nguyn_ngn_female_vietnamese' | 'henry_male_' | 'dash_voice_2_male_unknown' | 'byron_male_' | 'hansc_male_dutch_50f5d0' | 'huyentrang_female_vietnamese' | 'david_male_hungarian' | 'andrea_loco_male_portuguese' | 'ruhaan_male_hindi' | 'carlos_male_' | 'mathias_male_portuguese' | 'navya_voice_3_female_unknown' | 'james_gao_male_chinese' | 'mia_female_' | 'vira_female_ukrainian' | 'araj_male_' | 'archie_male_japanese' | 'violante_female_' | 'tech_podcast_aesthetic_voice_1_unknown_unknown' | 'sinnbad_male_hindi' | 'ly_hai_male_vietnamese' | 'vihan_a_male_hindi' | 'camille_martin_female_french' | 'dynamic_dev_male_hindi' | 'manoel_dias_cotafcil_male_portuguese' | 'phil_male_german' | 'leila_voice_3_female_unknown' | 'vibrant_viktor_male_german' | 'norman_male_' | 'serge_de_beer_male_dutch_5c2254' | 'seor_fernando_male_spanish' | 'tom_male_' | 'audrey_female_french_5d078a' | 'leonie_female_german_5d2520' | 'david_martin_male_spanish_5d2964' | 'riya_rao_female_hindi_5d2fe6' | 'beth_female_unknown' | 'efrayn_male_spanish_5eb6da' | 'hale_male_italian' | 'dmitry_male_russian' | 'lively_laura_friendly_female_spanish' | 'tomasz_friendly_male_polish' | 'matt_male_' | 'rumi_female_' | 'tranquil_tulin_female_turkish' | 'hakeem_hassan_male_arabic' | 'anika_mehra_female_hindi' | 'raju_male_hindi' | 'narrator_mateo_male_spanish' | 'tim_male_unknown' | 'adriano_male_portuguese' | 'gravitas_giovanni_male_italian' | 'carmelo_la_rosa_male_italian' | 'bold_kasia_female_polish' | 'danish_khan_male_japanese' | 'mathias_male_danish' | 'agustin_male_spanish' | 'trung_caha_male_vietnamese' | 'marcotrox_male_italian' | 'hushed_hiba_friendly_female_arabic' | 'morgan_female_' | 'thunderblade_male_french' | 'vivian_voice_1_female_unknown' | 'anika_female_hindi' | 'vivaan_mehta_female_hindi' | 'david_male_' | 'zane_hype_male_spanish' | 'felix_male_german' | 'adele_female_' | 'francis_male_' | 'viraj_male_hindi' | 'arjuna_male_indonesian' | 'jase_male_unknown' | 'niraj_male_hindi_d86b65' | 'bruce_male_' | 'bastiaan_male_dutch' | 'scholarly_sergio_male_spanish' | 'otto_male_german_da4db4' | 'string_voice_2_male_unknown' | 'efrayn_male_spanish_db19b5' | 'jin_female_' | 'lucrezia_voice_3_female_unknown' | 'mc_the_hao_male_vietnamese' | 'ranbir_m_male_hindi_de3de3' | 'gentle_greta_excited_female_german' | 'humanis_voice_1_female_unknown' | 'karo_yang_male_chinese' | 'lehka_modulated_female_hindi' | 'morioki_female_japanese' | 'christian_brison_male_dutch' | 'doga_male_turkish' | 'hushed_horatiu_male_romanian' | 'bob_voice_1_unknown_chinese' | 'bram_meijer_male_dutch' | 'mc_khnh_ly_female_vietnamese' | 'luk_balcer_male_dutch' | 'mathieu_male_french' | 'david_martin_male_spanish_e14c56' | 'linda_fiore_female_italian_ff6084' | 'gala_female_' | 'amy_voice_1_female_en' | 'tai_voice_1_male_thai' | 'toolseeker_voice_1_unknown_unknown' | 'lobna_voice_1_unknown_arabic' | 'mia_starset_female_norwegian' | 'william_shanks_male_spanish' | 'jora_slobod_male_romanian' | 'narrator_mateo_excited_male_spanish' | 'son_tran_male_vietnamese' | 'bold_kasia_excited_female_polish' | 'marc_aurle_male_french' | 'tuba_female_' | 'ghizlane_female_arabic' | 'bradford_male_portuguese' | 'charles_pestel_male_french' | 'moncellence_male_arabic' | 'w_clint_oxley_male_german' | 'peter_male_dutch' | 'ava_female_german' | 'lax_male_portuguese' | 'breezy_bagus_male_indonesian' | 'eric_sijbesma_male_dutch_0842b1' | 'kuya_chris_cruz_male_filipino' | 'leon_stern_male_german_0932ba' | 'otto_male_german_0971fe' | 'leonardo_male_' | 'luminous_laksh_male_hindi' | 'riya_mehta_female_hindi' | 'tiya_maria_makuwento_female_filipino' | 'aaron_male_italian' | 'pedro_lima_serious_male_portuguese' | 'ana_carvalho_female_portuguese' | 'hushed_hiba_excited_female_arabic' | 'steadfast_stefan_male_german' | 'sofia_brazil_friendly_female_portuguese' | 'jhenny_antiques_female_spanish' | 'chris_basetta_male_italian_101a52' | 'navya_voice_2_female_unknown' | 'nichalia_schwartz_female_german' | 'vibrant_victor_male_spanish' | 'deep_dieter_male_german' | 'nicolas_petit_male_french' | 'louis_boutin_male_french' | 'dash_voice_3_male_unknown' | 'pawel_male_polish' | 'news_host_voice_3_female_unknown' | 'mark_male_spanish' | 'leonie_female_german_148b50' | 'yuri_male_portuguese' | 'gnther_goodnight_male_german' | 'madeline_female_' | 'andi_male_indonesian' | 'reserved_rainer_male_german' | 'dodong_macoy_male_filipino' | 'leila_voice_2_female_unknown' | 'juan_carlos_male_spanish_17852e' | 'nicolas_male_french_179359' | 'mamicha_female_french' | 'judith_female_' | 'sanna_hartfield_female_swedish_1a4256' | 'liam_voice_1_unknown_unknown' | 'diana_female_' | 'hansc_male_dutch_3060fb' | 'roy_male_dutch' | 'anika_female_italian' | 'storyteller_satya_male_hindi' | 'bollywood_priyanka_female_hindi' | 'caroline_female_' | 'adam_male_czech' | 'bold_kasia_friendly_female_polish' | 'floyd_male_' | 'hanka_female_czech' | 'mahaputra_male_indonesian' | 'niraj_male_hindi_361c2d' | 'tomasz_male_polish' | 'loulou_female_french' | 'piper_female_' | 'cabalen_jeffrey_male_filipino' | 'anya_female_russian' | 'sofa_female_' | 'shaun_male_' | 'uno_voice_2_male_unknown' | 'heinrich_bass_serious_male_german' | 'hope_female_spanish' | 'carlos_claro_broadcaster_male_spanish' | 'luca_sabia_female_spanish' | 'mike_male_en' | 'calm_carlos_male_portuguese' | 'phillip_male_' | 'minhtrung_male_vietnamese' | 'susi_female_german' | 'beata_female_japanese' | 'social_santiago_male_spanish' | 'sam_female_' | 'serena_narrador_excited_female_spanish' | 'fernando_sanz_male_spanish' | 'laya_female_unknown' | 'carla_female_portuguese' | 'carmen_velzquez_female_spanish' | 'calm_siddharth_male_hindi' | 'naveen_male_hindi' | 'kristy_female_' | 'giovanni_rossi_male_italian_436da9' | 'oliver_male_czech' | 'seor_fernando_friendly_male_spanish' | 'quiet_dieter_male_german' | 'sunny_sofia_female_spanish' | 'steadfast_stefan_friendly_male_german' | 'hamid_male_arabic' | 'kamal_male_german' | 'magyar_frfi_male_hungarian' | 'harper_female_french' | 'mark_male_portuguese' | 'peter_male_slovak' | 'alex_nekrasov_male_ukrainian' | 'husky_hctor_male_spanish' | 'ivanna_female_italian' | 'bedtime_bjorn_male_german' | 'otto_mller_male_german' | 'navya_voice_1_female_unknown' | 'derya_female_' | 'kuya_pedro_meditasyon_male_filipino' | 'uploaded_avatar_voice_3_male_unknown' | 'martin_osborne_male_spanish_7d51b5' | 'beata_female_polish' | 'arcadias_male_russian' | 'luca_ortega_female_spanish' | 'christian_plasa_male_german' | 'nisha_kapoor_female_hindi' | 'leo_male_portuguese' | 'commanding_clemens_male_german' | 'ravi_female_hindi' | 'liam_voice_2_unknown_unknown' | 'emre_kadir_male_turkish' | 'eleni_female_greek' | 'manu_male_french' | 'ido_male_dutch' | 'tatiana_martin_female_spanish' | 'leila_voice_1_female_unknown' | 'danny_broadcaster_male_spanish' | 'martin_osborne_male_spanish_835561' | 'deniz_ylmaz_male_turkish' | 'sunny_sahil_male_hindi' | 'calm_cinta_excited_female_indonesian' | 'dominic_male_unknown' | 'russell_male_italian' | 'nirmala_female_hindi' | 'sara_martin_female_portuguese' | 'diego_martinez_broadcaster_male_spanish' | 'lena_fischer_female_german' | 'tech_podcast_aesthetic_voice_2_unknown_unknown' | 'pleasant_petra_female_german' | 'anton_male_ukrainian' | 'uno_voice_1_male_unknown' | 'cuong_male_vietnamese' | 'charming_ceyda_female_turkish' | 'liam_voice_3_unknown_unknown' | 'serge_de_beer_male_dutch_8ef998' | 'anjali_female_german' | 'juan_carlos_male_spanish_8f2c47' | 'koen_male_dutch' | 'pierre_narrateur_male_french' | 'uno_voice_3_male_unknown' | 'kyoko_female_japanese' | 'uploaded_avatar_voice_1_male_unknown' | 'kiko_hdz_male_spanish' | 'ben_male_' | 'huynhduong_male_vietnamese' | 'manu_male_hindi_93f070' | 'marcus_male__93f7f2' | 'news_host_voice_1_female_unknown' | 'ethan_male_' | 'sofia_brazil_female_portuguese' | 'santa_male_' | 'jhenny_female_japanese' | 'takumi_warm_male_japanese' | 'cristiano_friendly_male_portuguese' | 'ricardo_calm_male_portuguese' | 'aditi_calm_female_hindi' | 'camila_friendly_female_portuguese' | 'astrid_friendly_female_swedish' | 'arlet_natural_female_catalan' | 'ines_friendly_female_portuguese' | 'elin_warm_female_swedish' | 'mads_natural_male_danish' | 'naja_natural_female_danish' | 'aalia_natural_female_bangla' | 'jaidev_professional_male_hindi' | 'marcus_natural_male_swedish' | 'abhijit_natural_male_bangla' | 'aruna_natural_female_hindi' | 'fabian_male_german' | 'nathan_male_filipino' | 'luningnig_female_filipino' | 'bhavin_newscaster_male_hindi' | 'leon_male_german' | 'hemlata_natural_female_hindi' | 'lucia_friendly_female_spanish' | 'adriana_natural_female_portuguese' | 'paulo_natural_male_portuguese' | 'hugo_friendly_male_swedish' | 'tilda_natural_female_swedish' | 'roland_natural_male_swedish' | 'alicia_natural_female_swedish' | 'von_friendly_male_swedish' | 'norain_natural_male_malay' | 'adi_natural_male_indonesian' | 'razif_natural_male_malay' | 'miriam_natural_female_hebrew' | 'tomass_natural_male_latvian' | 'norazila_natural_female_malay' | 'ruth_calm_female_hebrew' | 'intan_natural_female_malay' | 'citra_warm_female_indonesian' | 'somsak_gently_female_thai' | 'nhung_gently_female_vietnamese' | 'sarah_natural_female_hebrew' | 'slamet_natural_male_indonesian' | 'aiman_natural_male_malay' | 'julia_warm_female_spanish' | 'claudia_natural_female_catalan' | 'storm_kindly_female_vietnamese' | 'mia_professional_female_spanish' | 'chau_natural_female_vietnamese' | 'murat_male_turkish' | 'amir_natural_male_malay' | 'mateo_warm_male_spanish' | 'avigail_calm_female_hebrew' | 'aharon_calm_male_hebrew' | 'isaac_natural_male_hebrew' | 'ratna_warm_female_indonesian' | 'isaiah_serious_male_hebrew' | 'mustafa_male_turkish' | 'fatma_female_turkish' | 'aryeh_natural_male_hebrew' | 'hugo_newscaster_male_spanish' | 'dung_excited_male_vietnamese' | 'sofia_calm_female_spanish' | 'maria_serious_female_spanish' | 'ernestine_natural_male_dutch' | 'ernie_friendly_male_dutch' | 'gerard_natural_male_dutch' | 'harriet_natural_female_dutch' | 'hanna_natural_female_dutch' | 'rita_natural_female_swedish' | 'onyx_male_multilingual' | 'coral_female_multilingual' | 'nova_female_multilingual' | 'alloy_male_' | 'echo_male_' | 'ash_male_' | 'shimmer_female_multilingual' | 'sage_female_' | 'xiaoxin_professional_female_chinese' | 'brenda_professional_female_portuguese' | 'fatima_professional_female_arabic' | 'amal_natural_female_arabic' | 'salma_friendly_female_arabic' | 'dario_natural_male_spanish' | 'honza_professional_male_czech' | 'leonas_natural_male_lithuanian' | 'keita_newscaster_male_japanese' | 'jamal_newscaster_male_arabic' | 'gagan_natural_male_kannada' | 'omar_calm_male_arabic' | 'saleh_professional_male_arabic' | 'amala_warm_female_german' | 'pradeep_newscaster_male_bangla' | 'himari_natural_female_japanese' | 'blessica_natural_female_filipino' | 'fahed_calm_male_arabic' | 'sana_professional_female_arabic' | 'ahmet_male_turkish' | 'gadis_natural_female_indonesian' | 'colette_newscaster_female_dutch' | 'athina_natural_female_greek' | 'agnieszka_professional_female_polish' | 'zariyah_professional_female_arabic' | 'marek_natural_male_polish' | 'amina_newscaster_female_arabic' | 'taim_natural_male_arabic' | 'avril_natural_male_hebrew' | 'angelo_natural_male_filipino' | 'estrella_natural_female_spanish' | 'sapna_natural_female_kannada' | 'dmitry_professional_male_russian' | 'ingrid_natural_female_german' | 'ona_natural_female_lithuanian' | 'hila_natural_female_hebrew' | 'alain_professional_male_french' | 'shruti_female_telugu' | 'nestoras_natural_male_greek' | 'ardi_natural_male_indonesian' | 'amany_warm_female_arabic' | 'hamdan_natural_male_arabic' | 'ralf_professional_male_german' | 'iman_professional_female_arabic' | 'maryam_natural_female_arabic' | 'antonio_natural_male_portuguese' | 'moaz_professional_male_arabic' | 'laith_warm_male_arabic' | 'klarissa_professional_female_german' | 'diego_natural_male_italian' | 'emel_female_turkish' | 'hedi_friendly_male_arabic' | 'noura_natural_female_arabic' | 'denise_friendly_female_french' | 'lukas_natural_male_slovak' | 'mouna_newscaster_female_arabic' | 'ismael_serious_male_arabic' | 'viktoria_natural_female_slovak' | 'shakir_professional_male_arabic' | 'nabanita_natural_female_bangla' | 'gabriella_natural_female_italian' | 'vlasta_natural_female_czech' | 'yunyang_professional_male_chinese' | 'tamas_natural_male_hungarian' | 'hoai_natural_female_vietnamese' | 'mohan_male_telugu' | 'injoon_natural_male_korean' | 'hamed_natural_male_arabic' | 'rana_natural_female_arabic' | 'kalina_professional_female_bulgarian' | 'ali_newscaster_male_arabic' | 'bassel_friendly_male_arabic' | 'borislav_professional_male_bulgarian' | 'laila_friendly_female_arabic' | 'zofia_natural_female_polish' | 'dariya_professional_female_russian' | 'sunhi_natural_female_korean' | 'namminh_natural_male_vietnamese' | 'noemi_natural_female_hungarian' | 'joana_natural_female_catalan' | 'reem_friendly_female_arabic' | 'yunjhe_natural_male_chinese' | 'sakura_cheerful_female_japanese' | 'sylvie_professional_female_french' | 'elsa_cheerful_female_italian' | 'fernanda_natural_female_portuguese' | 'hiumaan_natural_female_chinese' | 'jonas_friendly_male_german' | 'dalia_friendly_female_spanish' | 'antoine_natural_male_french' | 'jorge_professional_male_spanish' | 'swara_friendly_female_hindi' | 'duarte_natural_male_portuguese' | 'donato_natural_male_portuguese' | 'leni_friendly_female_german' | 'wanlung_natural_male_chinese' | 'hsiaochen_friendly_female_chinese' | 'lorenzo_natural_male_spanish' | 'madhur_natural_male_hindi' | 'jan_natural_male_german' | 'ariane_natural_female_french' | 'fabrice_friendly_male_french' | 'catalina_warm_female_spanish' | 'gerard_professional_male_french' | 'elke_warm_female_german' | 'charline_natural_female_french' | 'paloma_natural_female_spanish' | 'kasper_newscaster_male_german' | 'xiaoshuang_cheerful_female_chinese' | 'maria_natural_female_portuguese' | 'alonso_professional_male_spanish' | 'xiaoxuan_serious_female_chinese' | 'celeste_professional_female_french' | 'yunye_calm_male_chinese' | 'xiaowen_cheerful_female_chinese' | 'louisa_natural_female_german' | 'elza_warm_female_portuguese' | 'yves_newscaster_male_french' | 'marcelo_warm_male_spanish' | 'hsiaoyu_natural_female_chinese' | 'klaus_natural_male_german' | 'henri_natural_male_french' | 'elena_natural_female_spanish' | 'killian_professional_male_german' | 'maja_newscaster_female_german' | 'tomas_natural_male_spanish' | 'fabio_newscaster_male_portuguese' | 'brigitte_natural_female_french' | 'humberto_professional_male_portuguese' | 'yvette_warm_female_french' | 'qiujing_warm_female_chinese' | 'alvaro_natural_male_spanish' | 'yunxi_friendly_male_chinese' | 'francisca_cheerful_female_portuguese' | 'salome_natural_female_spanish' | 'claude_friendly_male_french' | 'josephine_calm_female_french' | 'tanja_serious_female_german' | 'gunter_calm_male_german' | 'gonzalo_natural_male_spanish' | 'xiaomeng_warm_female_chinese' | 'gisela_natural_female_german' | 'xiaoyan_newscaster_female_chinese' | 'maurice_professional_male_french' | 'bernd_natural_male_german' | 'coralie_natural_female_french' | 'jerome_professional_male_french' | 'elvira_natural_female_spanish' | 'eloise_natural_female_french' | 'arnaud_professional_male_dutch' | 'dena_natural_female_dutch' | 'maarten_natural_male_dutch' | 'raquel_warm_female_portuguese' | 'sofia_cheerful_female_spanish' | 'osman_natural_male_malay' | 'yasmin_natural_female_malay' | 'xiaomo_friendly_female_chinese' | 'xiaocheng_natural_female_chinese' | 'xiaohan_peaceful_female_chinese' | 'xiaorui_cheerful_female_chinese' | 'hiugaai_natural_female_chinese' | 'jean_friendly_male_french' | 'sofie_natural_female_swedish' | 'manohar_natural_male_marathi' | 'sameera_natural_male_sinhala' | 'niranjan_natural_male_gujarati' | 'pernille_natural_female_norwegian' | 'marta_natural_female_spanish' | 'enric_natural_male_catalan' | 'salman_natural_male_urdu' | 'elias_natural_male_spanish' | 'nils_affinity_male_latvian' | 'polina_professional_female_ukrainian' | 'eka_natural_female_georgian' | 'anu_natural_female_estonian' | 'thilini_natural_female_sinhala' | 'alba_natural_female_catalan' | 'rehema_natural_female_kiswahili' | 'valluvar_natural_male_tamil' | 'alina_natural_female_romanian' | 'gabrijela_calm_female_croatian' | 'iselin_natural_female_norwegian' | 'gul_natural_female_urdu' | 'selma_natural_female_finnish' | 'niwat_natural_male_thai' | 'arnau_natural_male_spanish' | 'ostap_professional_male_ukrainian' | 'valentina_natural_female_spanish' | 'hemkala_natural_female_nepali' | 'noora_natural_female_finnish' | 'sagar_natural_male_nepali' | 'laia_friendly_female_spanish' | 'aarohi_natural_female_marathi' | 'kert_natural_male_estonian' | 'asad_natural_male_urdu' | 'dilara_female_persian' | 'jeppe_natural_male_danish' | 'emil_natural_male_romanian' | 'vera_friendly_female_spanish' | 'paola_cheerful_female_spanish' | 'achara_friendly_female_thai' | 'pallavi_natural_female_tamil' | 'srecko_natural_male_croatian' | 'mattias_natural_male_swedish' | 'christel_natural_female_danish' | 'dhwani_natural_female_gujarati' | 'finn_natural_male_norwegian' | 'farid_male_persian' | 'everita_gently_female_latvian' | 'irene_natural_female_spanish' | 'giorgi_natural_male_georgian' | 'harri_natural_male_finnish' | 'larissa_friendly_female_spanish' | 'premwadee_natural_female_thai' | 'abril_natural_female_spanish' | 'pierina_natural_female_italian' | 'uzma_natural_female_urdu' | 'lorena_natural_female_spanish' | 'benigno_natural_male_italian' | 'daudi_natural_male_kiswahili' | 'daran_outside_sitting_2_male_multilingual' | 'lukas_in_car_male_multilingual' | 'lea_in_car_female_multilingual' | 'lea_on_balcony_female_multilingual' | 'lea_in_car_2_female_multilingual' | 'lucas_inside_black_hoodie_male_multilingual' | 'daran_in_car_male_multilingual' | 'daran_inside_booth_male_multilingual_fe5b9e' | 'lea_inside_sitting_female_multilingual' | 'lea_inside_female_multilingual' | 'daran_outside_sitting_male_multilingual' | 'gail_inside_standing_female_multilingual' | 'lucas_outside_at_cafe_male_multilingual' | 'daran_inside_2_with_mic_male_multilingual' | 'gail_outside_walking_female_multilingual' | 'lea_outside_walking_female_multilingual_c4be40' | 'daran_inside_booth_male_multilingual_3833c2' | 'gail_in_car_female_multilingual' | 'daran_outside_walking_male_multilingual' | 'tim_outside_sitting_male_multilingual' | 'lea_outside_walking_female_multilingual_1753e5' | 'lea_inside_sitting_down_female_multilingual' | 'paul_broadcaster_male_multilingual' | 'paul_soothing_male_multilingual' | 'theo_soothing_male_multilingual' | 'ceecee_serious_female_multilingual' | 'rex_soothing_male_multilingual' | 'melissa_friendly_female_multilingual' | 'ceecee_soothing_female_multilingual' | 'ceecee_excited_female_multilingual' | 'rex_friendly_male_multilingual' | 'melissa_broadcaster_female_multilingual' | 'rex_broadcaster_male_multilingual' | 'melissa_serious_female_multilingual' | 'melissa_excited_female_multilingual' | 'elizabeth_excited_female_multilingual' | 'rex_excited_male_multilingual' | 'elizabeth_broadcaster_female_multilingual' | 'christine_serious_female_multilingual' | 'elizabeth_friendly_female_multilingual' | 'paul_serious_male_multilingual' | 'theo_friendly_male_multilingual' | 'paul_friendly_male_multilingual' | 'theo_serious_male_multilingual' | 'theo_broadcaster_male_multilingual' | 'christine_friendly_female_multilingual' | 'melissa_soothing_female_multilingual' | 'ceecee_broadcaster_female_multilingual' | 'paul_excited_male_multilingual' | 'christine_broadcaster_female_multilingual' | 'rex_serious_male_multilingual' | 'christine_soothing_female_multilingual' | 'ceecee_friendly_female_multilingual' | 'elizabeth_serious_female_multilingual' | 'christine_excited_female_multilingual' | 'theo_excited_male_multilingual' | 'elizabeth_soothing_female_multilingual' | undefined
+  /** Language code for speech generation. */
+  language?: 'af-ZA' | 'sq-AL' | 'am-ET' | 'ar' | 'ar-DZ' | 'ar-BH' | 'ar-EG' | 'ar-IQ' | 'ar-JO' | 'ar-KW' | 'ar-LB' | 'ar-LY' | 'ar-MA' | 'ar-OM' | 'ar-QA' | 'ar-SA' | 'ar-SY' | 'ar-TN' | 'ar-AE' | 'ar-001' | 'ar-YE' | 'hy-AM' | 'az-AZ' | 'bn-BD' | 'eu-ES' | 'be-BY' | 'bn-IN' | 'bs-BA' | 'bg' | 'bg-BG' | 'my-MM' | 'ca-ES' | 'zh' | 'zh-HK' | 'zh-CN-shandong' | 'zh-CN' | 'zh-CN-liaoning' | 'zh-CN-sichuan' | 'zh-TW' | 'wuu-CN' | 'zh-CN-henan' | 'zh-CN-shaanxi' | 'hr' | 'hr-HR' | 'cs' | 'cs-CZ' | 'da' | 'da-DK' | 'nl' | 'nl-BE' | 'nl-NL' | 'en' | 'en-AU' | 'en-CA' | 'en-HK' | 'en-IN' | 'en-IE' | 'en-KE' | 'en-NZ' | 'en-NG' | 'en-PH' | 'en-SG' | 'en-ZA' | 'en-TZ' | 'en-GB' | 'en-US' | 'et-EE' | 'fil' | 'ceb-PH' | 'fil-PH' | 'fi' | 'fi-FI' | 'fr' | 'fr-BE' | 'fr-CA' | 'fr-FR' | 'fr-CH' | 'gl-ES' | 'ka-GE' | 'de' | 'de-AT' | 'de-DE' | 'de-CH' | 'el' | 'el-GR' | 'gu-IN' | 'ht-HT' | 'he-IL' | 'hi' | 'hi-IN' | 'hu-HU' | 'is-IS' | 'id' | 'id-ID' | 'ga-IE' | 'it' | 'it-IT' | 'ja' | 'ja-JP' | 'jv-ID' | 'kn-IN' | 'kk-KZ' | 'km-KH' | 'ko' | 'ko-KR' | 'lo-LA' | 'la-VA' | 'lv-LV' | 'lt-LT' | 'lb-LU' | 'mk-MK' | 'mg-MG' | 'ms' | 'ms-MY' | 'ml-IN' | 'mt-MT' | 'mr-IN' | 'mn-MN' | 'ne-NP' | 'nb-NO' | 'nn-NO' | 'or-IN' | 'ps-AF' | 'fa-IR' | 'pl' | 'pl-PL' | 'pt' | 'pt-BR' | 'pt-PT' | 'pa-IN' | 'ro' | 'ro-RO' | 'ru' | 'ru-RU' | 'sr-LATN-RS' | 'si-LK' | 'sk' | 'sk-SK' | 'sl-SI' | 'so-SO' | 'es' | 'es-AR' | 'es-BO' | 'es-CL' | 'es-CO' | 'es-CR' | 'es-CU' | 'es-DO' | 'es-EC' | 'es-SV' | 'es-GQ' | 'es-GT' | 'es-HN' | 'es-419' | 'es-MX' | 'es-NI' | 'es-PA' | 'es-PY' | 'es-PE' | 'es-PR' | 'es-ES' | 'es-US' | 'es-UY' | 'es-VE' | 'su-ID' | 'sw-KE' | 'sw-TZ' | 'sv' | 'sv-SE' | 'ta' | 'ta-IN' | 'ta-MY' | 'ta-SG' | 'ta-LK' | 'te-IN' | 'th-TH' | 'tr' | 'tr-TR' | 'uk' | 'uk-UA' | 'ur-IN' | 'ur-PK' | 'uz-UZ' | 'vi-VN' | 'cy-GB' | 'zu-ZA' | undefined
+  /** Volume level of the generated speech. */
+  volume?: number | undefined
+  /** Playback speed of the generated speech. */
+  speed?: number | undefined
+  /** Pitch adjustment for the voice. */
+  pitch?: number | undefined
+} | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Hex color code for solid background (e.g. #ff0000). */
+  backgroundColor?: string | undefined
+  /** Enable captions. When true, returns a sidecar SRT file and burns captions into the rendered video. */
+  caption?: boolean | undefined
+  /** How the avatar is scaled to the output canvas. When omitted, the server picks the best option based on source and canvas orientations. */
+  fit?: 'cover' | 'contain' | undefined
+  /** Amount of gesture and facial motion. `positivePrompt` overrides it where they overlap. */
+  motionExpressiveness?: 'default' | 'less' | undefined
+  /** Remove the avatar background. Video avatars must be trained with matting enabled. */
+  removeBackground?: boolean | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'videoInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Video output type. */
+  outputType?: 'URL' | undefined
+  /** File format for the generated video. */
+  outputFormat?: 'MP4' | 'WEBM' | 'MOV' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for video generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Safety checking mode for video generation. */
+  mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+}
+
+/**
+ * Params for `heygen:avatar@6-turbo`.
+ */
+export type HeygenAvatar6TurboParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'heygen:avatar@6-turbo'
+  /** Input assets for the task. */
+  inputs: {
+  /** List of reference images (UUID, URL, Data URI, or Base64). Photo of the person to animate. */
+  referenceImages?: readonly string[] | undefined
+  /** List of reference videos (UUID or URL). Footage of the character whose likeness and gestures the avatar takes. A video of a realistic person is rejected. For a realistic person, use `referenceImages` or `avatar`. */
+  referenceVideos?: readonly string[] | undefined
+  /** Audio input (UUID or URL). Speech the avatar performs. The video runs the length of the audio. */
+  audio?: string | undefined
+  /** HeyGen avatar ID for a photo or video avatar. */
+  avatar?: 'Abigail_sitting_sofa_front' | 'Abigail_sitting_sofa_side' | 'Abigail_standing_office_front' | 'Abigail_standing_office_side' | 'Amelia_lying_lounge_front' | 'Amelia_lying_lounge_side' | 'Amelia_sitting_business_training_front' | 'Amelia_sitting_business_training_side' | 'Amelia_sitting_yoga_front' | 'Amelia_sitting_yoga_side' | 'Amelia_standing_business_training_front' | 'Amelia_standing_business_training_side' | 'Amelia_standing_lounge_front' | 'Amelia_standing_lounge_side' | 'Amelia_standing_yoga_front' | 'Amelia_standing_yoga_side' | 'Anja_sitting_sofa_front' | 'Anja_sitting_sofa_side' | 'Anja_standing_office_front' | 'Anja_standing_office_side' | 'Ann_Doctor_Sitting_public' | 'Ann_Doctor_Standing2_public' | 'Ann_Therapist_public' | 'Annie_Bar_Sitting_Front_public' | 'Annie_Bar_Sitting_Side_public' | 'Annie_Bar_Standing_Front_2_public' | 'Annie_Bar_Standing_Front_3_public' | 'Annie_Bar_Standing_Front_public' | 'Annie_Bar_Standing_Side_2_public' | 'Annie_Bar_Standing_Side_3_public' | 'Annie_Bar_Standing_Side_public' | 'Annie_Business_Casual_Standing_Front_2_public' | 'Annie_Business_Casual_Standing_Front_public' | 'Annie_Business_Casual_Standing_Side_2_public' | 'Annie_Business_Casual_Standing_Side_public' | 'Annie_Casual_Sitting_Front_2_public' | 'Annie_Casual_Sitting_Front_public' | 'Annie_Casual_Sitting_Side_2_public' | 'Annie_Casual_Sitting_Side_public' | 'Annie_Casual_Standing_Front_2_public' | 'Annie_Casual_Standing_Front_public' | 'Annie_Casual_Standing_Side_2_public' | 'Annie_Casual_Standing_Side_public' | 'Annie_Desk_Sitting_Front_2_public' | 'Annie_Desk_Sitting_Front_public' | 'Annie_Desk_Sitting_Side_2_public' | 'Annie_Desk_Sitting_Side_public' | 'Annie_Lounge_Standing_Front_public' | 'Annie_Lounge_Standing_Side_public' | 'Annie_Office_Sitting_Front_2_public' | 'Annie_Office_Sitting_Front_public' | 'Annie_Office_Sitting_Side_2_public' | 'Annie_Office_Sitting_Side_public' | 'Annie_Office_Standing_Front_public' | 'Annie_Office_Standing_Side_public' | 'Annie_Sofa_Sitting_Front_3_public' | 'Annie_Sofa_Sitting_Front_public' | 'Annie_Sofa_Sitting_Side1_public' | 'Annie_Sofa_Sitting_Side_2_public' | 'Annie_Sofa_Sitting_Side_3_public' | 'Annie_Sofa_Sitting_Side_public' | 'Annie_Studio_Pink_Sitting_Front_public' | 'Annie_Studio_Pink_Sitting_Side_public' | 'Annie_Studio_Pink_Standing_Front_public' | 'Annie_Studio_Pink_Standing_Side_public' | 'Artur_sitting_office_front' | 'Artur_sitting_office_side' | 'Artur_sitting_sofacasual_front' | 'Artur_sitting_sofacasual_side' | 'Artur_standing_office_front' | 'Artur_standing_office_side' | 'Artur_standing_sofacasual_front' | 'Artur_standing_sofacasual_side' | 'Aubrey_sitting_sofa_front' | 'Aubrey_sitting_sofa_side' | 'Aubrey_standing_night_scene_front' | 'Aubrey_standing_outdoor_sport_front' | 'Aubrey_standing_outdoor_sport_side' | 'Blanka_lying_outfoorreading_front' | 'Blanka_lying_outfoorreading_side' | 'Blanka_sitting_lounge_front' | 'Blanka_sitting_lounge_side' | 'Blanka_sitting_picnic_front' | 'Blanka_sitting_picnic_side' | 'Blanka_standing_outfoorbusiness_front' | 'Blanka_standing_outfoorbusiness_side' | 'Bojan_lying_lounge_front' | 'Bojan_lying_lounge_side' | 'Bojan_sitting_businesstraining_front' | 'Bojan_sitting_businesstraining_side' | 'Bojan_sitting_sport_front' | 'Bojan_sitting_sport_side' | 'Bojan_standing_businesstraining_front' | 'Bojan_standing_businesstraining_side' | 'Bojan_standing_lounge_front' | 'Bojan_standing_lounge_side' | 'Bojan_standing_sport_front' | 'Bojan_standing_sport_side' | 'Brandon_Business_Sitting_Front_public' | 'Brandon_Business_Sitting_Side_public' | 'Brandon_Business_Standing_Front_public' | 'Brandon_Business_Standing_Side_public' | 'Brandon_Casual_Sitting_Front_public' | 'Brandon_Casual_Sitting_Side_public' | 'Brandon_Kitchen_Standing_Front_public' | 'Brandon_Kitchen_Standing_Side_public' | 'Brandon_Lobby_Sitting_Front_public' | 'Brandon_Lobby_Sitting_Side_public' | 'Brandon_Lobby_Standing_Front_public' | 'Brandon_Lobby_Standing_Side_public' | 'Brandon_Office_Sitting_Front_public' | 'Brandon_Office_Sitting_Side_public' | 'Brandon_Office_Standing_Front_public' | 'Brandon_Office_Standing_Side_public' | 'Brandon_Sofa_Sitting_Front_public' | 'Brandon_Sofa_Sitting_Side_public' | 'Brent_sitting_office_front' | 'Brent_sitting_office_side' | 'Brent_sitting_sofa_front' | 'Brent_sitting_sofa_side' | 'Brent_standing_office_front' | 'Brent_standing_office_side' | 'Brent_standing_sofa_front' | 'Brent_standing_sofa_side' | 'Bryan_FitnessCoach_public' | 'Bryan_IT_Sitting_public' | 'Caroline_Business_Sitting_Front_public' | 'Caroline_Business_Sitting_Side_public' | 'Caroline_Business_Standing_Front_public' | 'Caroline_Business_Standing_Side_public' | 'Caroline_Casual_Sitting_Front_public' | 'Caroline_Casual_Sitting_Side_public' | 'Caroline_Kitchen_Standing_Front_public' | 'Caroline_Kitchen_Standing_Side_public' | 'Caroline_Lobby_Sitting_Front_public' | 'Caroline_Lobby_Sitting_Side_public' | 'Caroline_Lobby_Standing_Front_public' | 'Caroline_Lobby_Standing_Side_public' | 'Caroline_Office_Sitting_Front_public' | 'Caroline_Office_Sitting_Side_public' | 'Caroline_Office_Standing_Front_public' | 'Caroline_Office_Standing_Side_public' | 'Caroline_Sofa_Sitting_Front_public' | 'Caroline_Sofa_Sitting_Side_public' | 'Chloe_standing_lounge_front' | 'Chloe_standing_lounge_side' | 'Chloe_standing_outdoor_side' | 'Conrad_sitting_house_side' | 'Conrad_sitting_sofa_front' | 'Conrad_standing_house_front' | 'Conrad_standing_sofa_side' | 'Derya_sitting_indoor_front' | 'Derya_sitting_indoor_side' | 'Derya_sitting_office_front' | 'Derya_sitting_office_side' | 'Derya_standing_indoor_front' | 'Derya_standing_indoor_side' | 'Derya_standing_office_front' | 'Derya_standing_office_side' | 'Dexter_Doctor_Sitting2_public' | 'Dexter_Doctor_Standing2_public' | 'Dexter_Lawyer_Sitting_public' | 'Elenora_FitnessCoach2_public' | 'Elenora_FitnessCoach_public' | 'Elenora_IT_Sitting_public' | 'Emanuel_sitting_Sofa_side' | 'Emanuel_sitting_sofa_front' | 'Emanuel_standing_office_front' | 'Emanuel_standing_office_side' | 'Emilia_sitting_outdooryoga2_front' | 'Emilia_sitting_outdooryoga_front' | 'Emilia_sitting_outdooryoga_side' | 'Emilia_sitting_picnic_front' | 'Emilia_sitting_picnic_side' | 'Emilia_standing_outdoorbusiness_front' | 'Emilia_standing_outdoorbusiness_side' | 'Eric_public_lite1_20230601' | 'Fernando_sitting_businessindoor_front' | 'Fernando_sitting_businessindoor_side' | 'Fernando_sitting_outdoorchair_front' | 'Fernando_sitting_outdoorchair_front_close' | 'Fernando_sitting_outdoorchair_side' | 'Fernando_sitting_outdoortable_front' | 'Fernando_sitting_outdoortable_side' | 'Fernando_standing_outdoor_front' | 'Fernando_standing_outdoor_side' | 'Gala_lying_bedroom_front' | 'Gala_lying_sofa_front' | 'Gala_lying_sofa_side' | 'Gala_sitting_businesssofa_front' | 'Gala_sitting_businesssofa_side' | 'Gala_sitting_casualsofawithipad_front' | 'Gala_sitting_casualsofawithipad_side' | 'Gala_sitting_casualsofawithipad_side_close' | 'Gala_sitting_office_front' | 'Gala_sitting_office_side' | 'Gala_sitting_sofa_front' | 'Gala_sitting_sofa_front_close' | 'Gala_sitting_sofa_side' | 'Gala_sitting_sofa_side_close' | 'Gala_standing_businesssofa_front' | 'Gala_standing_businesssofa_front_close' | 'Gala_standing_businesssofa_side' | 'Gala_standing_businesssofa_side_close' | 'Georgia_sitting_office_front' | 'Georgia_sitting_office_side' | 'Georgia_standing_casual_front' | 'Georgia_standing_casual_side' | 'Gerardo_sitting_indoor_front' | 'Gerardo_sitting_indoor_side' | 'Gerardo_sitting_sofa_front' | 'Gerardo_sitting_sofa_side' | 'Gerardo_standing_nightscene2_front' | 'Gerardo_standing_nightscene_front' | 'Gerardo_standing_outdoorsport_front' | 'Gerardo_standing_outdoorsport_side' | 'Giulia_sitting_office_front' | 'Giulia_sitting_office_side' | 'Giulia_sitting_sofa_front' | 'Giulia_sitting_sofa_side' | 'Giulia_standing_office_front' | 'Giulia_standing_office_side' | 'Giulia_standing_sofa_front' | 'Giulia_standing_sofa_side' | 'Ida_sitting_lounge_front' | 'Ida_sitting_lounge_side' | 'Ida_sitting_sofa_front' | 'Ida_sitting_sofa_side' | 'Ida_standing_lounge_front' | 'Ida_standing_lounge_side' | 'Ida_standing_sofa_front' | 'Ida_standing_sofa_side' | 'Jocelyn_sitting_office_front' | 'Jocelyn_sitting_office_side' | 'Jocelyn_sitting_sofa_front' | 'Jocelyn_sitting_sofa_side' | 'Jocelyn_standing_office_front' | 'Jocelyn_standing_office_side' | 'Jocelyn_standing_sofa_front' | 'Jocelyn_standing_sofa_side' | 'Joel_sitting_couch_front' | 'Joel_sitting_couch_side' | 'Joel_standing_gym_front' | 'Joel_standing_gym_side' | 'Joel_standing_mountain_front' | 'Joel_standing_mountain_side' | 'Jonas_sitting_gym_front' | 'Jonas_sitting_gym_side' | 'Jonas_standing_gym_front' | 'Jonas_standing_gym_side' | 'Juan_sitting_office_front' | 'Juan_sitting_office_side' | 'Juan_sitting_sofa_front' | 'Juan_sitting_sofa_side' | 'Juan_sitting_sofacasual_front' | 'Juan_standing_office_front' | 'Juan_standing_office_side' | 'Juan_standing_sofa_front' | 'Juan_standing_sofa_side' | 'Juan_standing_sofacasual_front' | 'Judita_sitting_yoga_front' | 'Judita_sitting_yoga_side' | 'Judita_standing_yoga_front' | 'Judita_standing_yoga_side' | 'Judy_Doctor_Sitting2_public' | 'Judy_Doctor_Standing2_public' | 'Judy_Lawyer_Sitting2_public' | 'Judy_Teacher_Sitting2_public' | 'Judy_Teacher_Sitting_public' | 'Judy_Teacher_Standing_public' | 'June_HR_public' | 'June_sitting_office_front' | 'June_sitting_office_side' | 'June_sitting_sofacasual_side' | 'June_standing_office_side' | 'June_standing_sofacasual_side' | 'Kavya_sitting_sofa_front' | 'Kavya_sitting_sofa_side' | 'Kavya_standing_indoor_front' | 'Kavya_standing_indoor_side' | 'Kavya_standing_outdoor_side' | 'Kavya_standing_outdoorsport_front' | 'Kavya_standing_outdoorsport_side' | 'Leos_sitting_office_front' | 'Leos_sitting_office_side' | 'Leos_sitting_sofa_front' | 'Leos_sitting_sofa_side' | 'Leos_standing_office_front' | 'Leos_standing_office_side' | 'Leos_standing_sofa_front' | 'Leos_standing_sofa_side' | 'Leszek_sitting_lounge_front' | 'Leszek_sitting_lounge_side' | 'Leszek_sitting_sofa_front' | 'Leszek_sitting_sofa_side' | 'Leszek_standing_outdoorbusiness_front' | 'Leszek_standing_outdoorbusiness_side' | 'Leszek_standing_outdoorcasual_front' | 'Leszek_standing_outdoorcasual_side' | 'Lily_public_lite1_20230601' | 'Martina_sitting_office_front' | 'Martina_sitting_office_side' | 'Martina_sitting_sofa_front' | 'Martina_sitting_sofa_side' | 'Martina_standing_office_front' | 'Martina_standing_office_side' | 'Martina_standing_sofa_front' | 'Martina_standing_sofa_side' | 'Masha_sitting_office_front' | 'Masha_sitting_office_side' | 'Masha_sitting_sofacasual_front' | 'Masha_sitting_sofacasual_side' | 'Masha_standing_office_front' | 'Masha_standing_office_side' | 'Masha_standing_sofacasual_front' | 'Masha_standing_sofacasual_side' | 'Matteo_sitting_office_front' | 'Matteo_sitting_office_side' | 'Matteo_sitting_sofa_front' | 'Matteo_sitting_sofa_side' | 'Matteo_standing_office_front' | 'Matteo_standing_office_side' | 'Matteo_standing_sofa_front' | 'Matteo_standing_sofa_side' | 'Max_sitting_indoor_front' | 'Max_sitting_indoor_side' | 'Max_standing_outdoorsport_front' | 'Max_standing_outdoorsport_side' | 'Mido-lite-20221128' | 'Milena_sitting_office_front' | 'Milena_sitting_office_side' | 'Milena_sitting_sofa_front' | 'Milena_sitting_sofa_side' | 'Milena_standing_office_front' | 'Milena_standing_office_side' | 'Milena_standing_sofa_front' | 'Milena_standing_sofa_side' | 'Miles_sitting_sofa_front' | 'Miles_sitting_sofa_side' | 'Miles_standing_outdoor_front' | 'Miles_standing_outdoor_side' | 'Miles_standing_sofa_front' | 'Miles_standing_sofa_side' | 'Mireia_sitting_businessindoor_front' | 'Mireia_sitting_businessindoor_side' | 'Mireia_sitting_outdoorchair_front' | 'Mireia_sitting_outdoortable_front' | 'Mireia_sitting_outdoortable_side' | 'Mireia_standing_outdoor_front' | 'Mireia_standing_outdoor_side' | 'Miyu_sitting_office_front' | 'Miyu_sitting_office_side' | 'Miyu_sitting_sofabusiness_front' | 'Miyu_sitting_sofabusiness_side' | 'Miyu_sitting_sofacasual_front' | 'Miyu_sitting_sofacasual_side' | 'Miyu_standing_office_front' | 'Miyu_standing_office_side' | 'Miyu_standing_sofacasual_front' | 'Miyu_standing_sofacasual_side' | 'Noah_sitting_lobby_front' | 'Noah_sitting_lobby_side' | 'Noah_sitting_office_front' | 'Noah_sitting_office_side' | 'Noah_sitting_sofa_front' | 'Noah_sitting_sofa_side' | 'Noah_standing_lobby_front' | 'Noah_standing_lobby_side' | 'Noah_standing_office_front' | 'Noah_standing_office_side' | 'Noah_standing_sofa_front' | 'Noah_standing_sofa_side' | 'Oxana_sitting_gym_front' | 'Oxana_sitting_gym_side' | 'Oxana_sitting_office_front' | 'Oxana_sitting_office_side' | 'Oxana_sitting_sofa_front' | 'Oxana_sitting_sofa_side' | 'Oxana_sitting_yoga_front' | 'Oxana_sitting_yoga_side' | 'Oxana_standing_gym_front' | 'Oxana_standing_gym_side' | 'Oxana_standing_office_front' | 'Oxana_standing_office_side' | 'Oxana_standing_sofa_front' | 'Oxana_standing_sofa_side' | 'Oxana_standing_yoga_front' | 'Oxana_standing_yoga_side' | 'Patrizio_sitting_office_front' | 'Patrizio_sitting_office_side' | 'Patrizio_sitting_sofa_front' | 'Patrizio_sitting_sofa_side' | 'Patrizio_standing_businesstraining_front' | 'Patrizio_standing_businesstraining_side' | 'Patrizio_standing_office_side' | 'Piper_sitting_businesssofa_front' | 'Piper_sitting_businesssofa_side' | 'Piper_standing_education_front' | 'Piper_standing_education_side' | 'Rasmus_sitting_lounge_front' | 'Rasmus_sitting_lounge_side' | 'Rasmus_sitting_sofa_front' | 'Rasmus_sitting_sofa_side' | 'Rasmus_standing_lounge_front' | 'Rasmus_standing_lounge_side' | 'Rasmus_standing_sofa_front' | 'Rasmus_standing_sofa_side' | 'Raul_Sitting_businesssofa_front' | 'Raul_Sitting_businesssofa_front_close' | 'Raul_sitting_businesssofa_side' | 'Raul_sitting_casualsofanoipad_front' | 'Raul_sitting_casualsofanoipad_side' | 'Raul_sitting_casualsofawithipad_front' | 'Raul_sitting_casualsofawithipad_side' | 'Raul_sitting_office_front' | 'Raul_sitting_office_side' | 'Raul_sitting_sofa_front' | 'Raul_sitting_sofa_front_close' | 'Raul_sitting_sofa_side' | 'Raul_sitting_sofa_side_close' | 'Raul_standing_businesssofa_side' | 'Raul_standing_casualsofa_front' | 'Raul_standing_casualsofa_front_close' | 'Raul_standing_casualsofa_side' | 'Raul_standing_casualsofa_side_close' | 'Raul_standing_office_front' | 'Ren_sitting_office_front' | 'Ren_sitting_office_side' | 'Ren_sitting_sofabusiness_front' | 'Ren_sitting_sofabusiness_side' | 'Ren_sitting_sofacasual_front' | 'Ren_sitting_sofacasual_side' | 'Ren_standing_office_front' | 'Ren_standing_office_side' | 'Ren_standing_sofacasual_front' | 'Ren_standing_sofacasual_side' | 'Riley_siting_casual_front' | 'Riley_sitting_casual_side' | 'Riley_sitting_office_front' | 'Riley_sitting_office_side' | 'Roman_standing_outdoorsport_front' | 'Roman_standing_outdoorsport_side' | 'Sabine_sitting_office_front' | 'Sabine_sitting_sofa_side' | 'Sabine_standing_office_front' | 'Sabine_standing_office_side' | 'Santa_Fireplace_Front_public' | 'Santa_Fireplace_Side_public' | 'Scarlett_siiting_fireplace_front' | 'Scarlett_sitting_couch2_front' | 'Scarlett_sitting_couch2_side' | 'Scarlett_sitting_couch_front' | 'Scarlett_sitting_couch_side' | 'Scarlett_sitting_fireplace_side' | 'Scarlett_sitting_yoga_front' | 'Scarlett_sitting_yoga_side' | 'Scarlett_standing_hall_front' | 'Scarlett_standing_hall_side' | 'Shawn_Therapist_public' | 'SilasHR_public' | 'Silas_CustomerSupport_public' | 'Silas_sitting_lounge_front' | 'Silas_sitting_lounge_side' | 'Silas_sitting_sofa_side' | 'Silas_sitting_sofa_side_close' | 'Teodor_sitting_office_front' | 'Teodor_sitting_office_side' | 'Teodor_sitting_sofa_front' | 'Teodor_sitting_sofa_side' | 'Teodor_standing_office_front' | 'Teodor_standing_office_side' | 'Teodor_standing_sofa_front' | 'Teodor_standing_sofa_side' | 'Timothy_sitting_casual_front' | 'Timothy_sitting_casual_side' | 'Timothy_sitting_office_front' | 'Timothy_sitting_office_side' | 'Veit_sitting_sofa_front' | 'Veit_sitting_sofa_side' | 'Veit_standing_office_front' | 'Veit_standing_office_side' | 'Vemon_sitting_office_front' | 'Vemon_sitting_office_side' | 'Vemon_standing_office_front' | 'Vemon_standing_office_side' | 'Verena_sitting_sofa_front' | 'Verena_sitting_sofa_side' | 'Verena_standing_office_front' | 'Verena_standing_office_side' | 'Vernon_sitting_lounge_side' | 'Vernon_standing_lounge_front' | 'Vernon_standing_lounge_side' | 'Vince_sitting_businesssofa_front' | 'Vince_sitting_businesssofa_side' | 'Vince_sitting_sofacasual_front' | 'Vince_sitting_sofacasual_side' | 'Vince_standing_businesstraining_front' | 'Vince_standing_businesstraining_side' | 'Vince_standing_sofacasual_front' | 'Vince_standing_sofacasual_side' | undefined
+  /** Background image for the generated video (UUID, URL, Data URI, or Base64). */
+  background?: string | undefined
+}
+  /** Text prompt describing elements to include in the generated output. Directs gestures, facial expression, posture and camera. */
+  positivePrompt?: string | undefined
+  /** Width of the generated media in pixels. */
+  width?: number | undefined
+  /** Height of the generated media in pixels. */
+  height?: number | undefined
+  /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. With reference media, `1080p` gives a short edge of about 1080 px with the long edge capped at 1920 px, and `2k` about 1620 px with the long edge capped at 2880 px. */
+  resolution?: '1080p' | '2k' | undefined
+  /** Settings for speech generation. */
+  speech?: {
+  /** Text to convert to speech. */
+  text?: string | undefined
+  /** Voice identifier to use for speech generation. */
+  voice?: 'chill_brian_male_english' | 'allison_female_english' | 'ivy_female_english' | 'john_doe_male_english' | 'mark_male_english_5d8c37' | 'monika_sogam_female_english' | 'hope_female_english_42d00d' | 'archer_male_english_453c20' | 'brittney_female_english' | 'patrick_male_english' | 'david_castlemore_male_english' | 'michael_c_male_english' | 'adam_stone_male_english' | 'alex_male_english' | 'james_male_english' | 'juniper_female_english' | 'cassidy_female_english' | 'jessica_anne_bogart_female_english' | 'arabella_female_english' | 'andrew_male_english_6be738' | 'spuds_oxley_male_english' | 'terry_male_english' | 'jenny_female_english' | 'radio_rick_male_english' | 'denise_female_english' | 'tim_in_car_excited_male_english' | 'iskander_male_english' | 'thompson_male_english' | 'delicate_daisy_excited_female_english' | 'kingston_male_english' | 'george_ugc_1_male_english' | 'bold_blake_male_english' | 'jane_female_english_662f98' | 'expressive_evan_male_english_6638ff' | 'marianne_ia_female_english' | 'aaron_male_english' | 'modern_recipe_host_voice_1_male_english' | 'willow_female_english' | 'cute_chloe_friendly_female_english' | 'rafael_male_english' | 'june_lifelike_female_english_68deda' | 'crisp_chloe_female_english' | 'slick_simon_male_english' | 'nassim_informative_male_english' | 'baritone_ben_male_english' | 'maxwell_male_english' | 'ellie_faye_excited_female_english' | 'milani_female_english_6a5abd' | 'feisty_fiona_excited_female_english' | 'professor_dean_male_english' | 'rose_ugc_1_mp4_female_english' | 'shona_female_english' | 'hudson_wilder_male_english' | 'ann_ia_female_english_6bc024' | 'alastair_kensington_male_english' | 'oxley_male_english' | 'christina_female_english' | 'andrew_rizz_male_english' | 'peyton_female_english' | 'gerardo_outdoor_male_english' | 'chloe_lifelike_female_english' | 'ann_ia_female_english_6eafa4' | 'stephanie_female_english_6edde9' | 'anthony_ia_male_english' | 'signal_voice_1_male_english' | 'luca_male_english_6HiVde' | 'lisa_voice_1_unknown_english' | 't_w_tucker_male_english' | 'jack_sullivan_serious_male_english' | 'winter_female_english' | 'mireia_lifelike_female_english' | 'georgia_female_english' | 'stella_female_english' | 'masha_lifelike_female_english' | 'charming_charles_friendly_male_english' | 'sophie_vale_excited_female_english' | 'serenity_female_english' | 'june_lifelike_female_english_748d08' | 'ralph_male_english' | 'bethany_female_english_758fe6' | 'dominic_male_english' | 'mason_finn_male_english_75af67' | 'leena_female_english' | 'veteran_victor_male_english' | 'tamara_female_english' | 'nik_public_male_english' | 'storyteller_ollie_serious_male_english' | 'calm_chloe_female_english' | 'brenda_ugc_3_mp4_female_english' | 'sevik_male_english' | 'reilly_female_english' | 'raul_male_english' | 'imposing_ian_male_english' | 'georgia_lifelike_friendly_female_english' | 'relaxed_ray_male_english' | 'dexter_professional_male_english' | 'peppy_priya_excited_female_english' | 'relaxed_rick_male_english' | 'autumn_ugc_2_female_english' | 'instructive_isabelle_excited_female_english' | 'edwin_male_english' | 'rupert_blackwood_male_english' | 'ginny_female_english' | 'milo_baxter_male_english' | 'baltazar_voice_1_unknown_english' | 'reliable_nora_female_english' | 'news_reporter_voice_1_unknown_english' | 'gentle_gemma_female_english_7c66cd' | 'julie_female_english' | 'aya_voice_1_unknown_english' | 'melody_mae_female_english' | 'clarity_catherine_female_english' | 'lovely_lucy_female_english' | 'tee_female_english' | 'nicholas_male_english_96d72b' | 'lillian_female_english' | 'chike_obi_male_english' | 'william_prescott_soothing_male_english' | 'hargrove_male_english' | 'william_prescott_friendly_male_english' | 'william_prescott_serious_male_english' | 'harrison_cole_male_english' | 'harlan_male_english' | 'quentin_informative_male_english' | 'uncle_amos_male_english' | 'assertive_adam_male_english' | 'coach_cooper_male_english' | 'rina_female_english' | 'nathan_reed_male_english' | 'jansen_female_english' | 'carl_hudson_male_english' | 'lehka_female_english' | 'keisha_female_english' | 'teen_tara_female_english' | 'husky_harold_serious_male_english' | 'thanos_broadcaster_male_english_9ceb5d' | 'avery_lane_female_english' | 'barnaby_thorne_serious_male_english' | 'catherine_excited_female_english' | 'malcolm_jr_excited_male_english' | 'taylor_female_english' | 'madison_female_english' | 'tiffany_excited_female_english' | 'noble_nigel_male_english_9ec46d' | 'jay_voice_1_male_english' | 'kelly_female_english' | 'hazel_everly_female_english' | 'dylan_male_english' | 'elder_brooks_broadcaster_male_english' | 'cordial_christopher_male_english' | 'great_voice_1_male_english' | 'henry_worthington_male_english' | 'hada_female_english' | 'dale_male_english' | 'hannah_female_english' | 'haley_female_english' | 'elisa_voice_1_unknown_english' | 'rhosyn_female_english' | 'saskia_female_english' | 'max_outdoor_male_english' | 'georgia_lifelike_excited_female_english' | 'jayden_male_english' | 'miles_lifelike_male_english' | 'dynamic_devin_male_english' | 'calvin_male_english' | 'barbara_female_english' | 'choi_female_english' | 'marcel_ugc_1_mp4_male_english' | 'katya_ia_female_english' | 'melvin_male_english' | 'victor_hayes_serious_male_english' | 'uno_voice_1_male_english' | 'daran_outside_walking_excited_male_english' | 'connor_male_english' | 'leslie_female_english' | 'morgan_female_english_a96402' | 'amaris_female_english' | 'custom_voice_voice_1_unknown_english_A98UML' | 'rupert_blackwood_broadcaster_male_english' | 'jibran_male_english_aac0f7' | 'bill_male_english' | 'raviy_male_english' | 'myriam_female_english' | 'kenzo_male_english' | 'oliver_bennett_male_english' | 'serene_samuel_male_english' | 'youssef_male_english' | 'warm_young_adult_female_english' | 'rika_ia_female_english' | 'nancy_female_english' | 'jessica_female_english' | 'spunky_sam_male_english' | 'stella_2_female_english_ace0c7' | 'max_lifelike_male_english' | 'radiant_raven_female_english' | 'leonardo_male_english' | 'zara_okeke_female_english' | 'kind_kathleen_female_english' | 'sophia_voice_3_female_english' | 'dom_male_english' | 'thomas_blake_male_english' | 'kavya_female_english' | 'aly_female_english' | 'piper_lifelike_female_english' | 'byron_professional_male_english' | 'lovely_luna_female_english' | 'shawn_lifelike_male_english' | 'william_prescott_male_english' | 'evelyn_harper_friendly_female_english' | 'mature_morgan_male_english' | 'claire_lawson_excited_female_english' | 'roisin_female_english' | 'shirley_professional_female_english' | 'leonie_female_english' | 'neo_male_english' | 'lush_leonard_male_english' | 'wayne_liang_2_male_english' | 'emery_female_english' | 'kavya_outdoor_female_english' | 'artur_lifelike_male_english' | 'steve_male_english' | 'rey_male_english' | 'claire_female_english_e66d40' | 'george_ugc_3_male_english' | 'jada_female_english' | 'wesley_male_english' | 'karolina_female_english' | 'iris_female_english' | 'hada_excited_female_english' | 'ricardo_male_english' | 'hunter_male_english' | 'mabel_forsythe_female_english' | 'kristoff_male_english' | 'kwame_the_great_male_english' | 'tahlia_brooks_friendly_female_english' | 'tyler_kurk_informative_male_english' | 'biblico_voice_1_male_english' | 'jace_male_english' | 'kwame_the_great_serious_male_english' | 'julia_female_english' | 'gerardo_male_english' | 'shirley_female_english' | 'denyse_female_english' | 'barnaby_thorne_male_english' | 'asher_male_english' | 'catherine_female_english' | 'scarlett_lifelike_female_english' | 'mendoza_female_english' | 'sensual_sapphira_excited_female_english' | 'greg_male_english' | 'aswas_voice_1_unknown_english' | 'nina_voice_1_unknown_english' | 'melchor_voice_1_unknown_english_eHTH85' | 'tck_voice_1_female_english' | 'lucas_voice_1_male_english' | 'shah_voice_3_male_english' | 'dilai_voice_1_female_english_EqyAD9' | 'shah_voice_1_male_english' | 'voice_1_unknown_english_exlth8' | 'margaret_female_english' | 'peppy_priya_friendly_female_english' | 'kwaku_male_english' | 'june_female_english' | 'confident_connor_male_english' | 'olsson_female_english' | 'izzy_female_english' | 'chase_male_english' | 'yumi_female_english' | 'ten_voice_1_male_english' | 'rhonda_female_english' | 'lovely_luna_excited_female_english' | 'spunky_sandra_excited_female_english' | 'justo_male_english' | 'chill_chase_male_english' | 'lucien_male_english' | 'yogi_scott_male_english' | 'erin_female_english' | 'jin_professional_female_english' | 'myra_female_english' | 'timothy_lifelike_male_english' | 'archer_male_english_f6e122' | 'evelyn_harper_excited_female_english' | 'graham_male_english' | 'sebastian_male_english_f79b2a' | 'vibrant_vince_male_english' | 'mysterious_michael_broadcaster_male_english' | 'meilin_female_english' | 'lori_female_english' | 'alvarez_female_english' | 'victor_hayes_male_english' | 'narrative_nora_broadcaster_female_english' | 'alba_female_english' | 'vibrant_violet_friendly_female_english' | 'baritone_bryce_male_english' | 'margaret_thatcher_serious_female_english' | 'warrior_rohan_male_english' | 'journey_female_english' | 'dr_sterling_male_english' | 'pedro_ia_male_english' | 'professor_dean_angry_male_english' | 'arianna_female_english' | 'nadim_male_english' | 'malcolm_jr_male_english' | 'cute_chloe_female_english_fc3a1b' | 'levi_male_english' | 'sina_female_english' | 'mysterious_michael_male_english' | 'lulu_lollipop_female_english' | 'jon_male_english' | 'judy_professional_female_english_fd9c68' | 'ryan_male_english' | 'robin_female_english' | 'milani_female_english_fe1eb4' | 'arthur_blackwood_male_english' | 'dynamic_daisy_female_english_1b4dd4' | 'bd_male_english' | 'marcel_ugc_3_mp4_male_english' | 'gregory_male_english' | 'kaison_male_english' | 'hi_voice_1_male_english' | 'thanos_excited_male_english' | 'cute_chloe_excited_female_english' | 'calm_eva_soothing_female_english' | 'kurt_male_english' | 'michael_male_english' | 'lush_leonard_serious_male_english' | 'jayla_female_english_1f2f09' | 'sunny_male_english' | 'bastien_male_english' | 'mark_voice_1_unknown_english' | 'bruce_male_english' | 'quinn_female_english_207e0f' | 'douglas_male_english' | 'zesty_zeke_male_english' | 'adeline_female_english' | 'vince_lifelike_male_english' | 'alec_best_voice_male_english' | 'vivacious_vince_male_english' | 'abigail_female_english' | 'chill_chase_friendly_male_english' | 'nevaeh_female_english' | 'leif_male_english' | 'arnav_male_english' | 'finn_male_english' | 'epic_eli_male_english' | 'epic_eli_excited_male_english' | 'engaging_evan_male_english' | 'gentle_gabe_male_english' | 'tristan_male_english' | 'mikkel_male_english' | 'an_ugc_3_female_english' | 'frances_female_english' | 'regal_roger_male_english' | 'bo_male_english' | 'william_prescott_angry_male_english' | 'baraka_mwangi_male_english' | 'bethany_female_english_250a27' | 'elise_female_english' | 'larry_male_english' | 'energetic_mikey_male_english' | 'isabelle_female_english' | 'karen_female_english' | 'leyla_female_english' | 'jeyla_female_english' | 'pragmatic_peter_male_english' | 'ellie_faye_serious_female_english' | 'deepened_dave_male_english' | 'intense_isaac_male_english' | 'vivian_hartley_female_english' | 'feisty_fiona_broadcaster_female_english' | 'melina_voice_1_female_english' | 'dynamic_derek_broadcaster_male_english' | 'warm_william_serious_male_english' | 'margaret_thatcher_female_english' | 'luna_bright_female_english' | 'ross_male_english' | 'composed_carla_female_english' | 'refined_rupert_male_english' | 'sebastian_male_english_2bed55' | 'zoya_female_english' | 'maya_female_english_2cca78' | 'kyle_male_english' | 'lively_liam_serious_male_english' | 'supply_voice_1_unknown_english' | 'adriana_female_english' | 'declan_male_english' | 'lea_female_english' | 'radiant_riley_female_english_2e28aa' | 'sporty_shane_male_english' | 'ann_professional_female_english' | 'cliff_male_english' | 'charlie_female_english' | 'husky_harold_male_english_2eb11e' | 'tao_avatar_by_heygen_voice_1_female_english' | 'rugged_ron_male_english' | 'derya_lifelike_serious_female_english' | 'gruff_greg_male_english' | 'lucas_male_english' | 'playful_priti_female_english' | 'griffin_steele_male_english' | 'lp_voice_1_unknown_english' | 'oso_peloso_voice_1_unknown_english' | 'kaitlyn_female_english' | 'ross_ugc_1_mp4_male_english' | 'bentley_male_english' | 'harriet_female_english' | 'george_ugc_4_male_english' | 'surfer_girl_female_english' | 'tck_voice_1_male_english' | 'jessica_voice_1_unknown_english' | 'archimedes_voice_1_male_english' | 'centa_new_voice_1_male_english' | 'lucas_voice_1_unknown_english' | 'tuta_voice_1_male_english' | 'abhishek_voice_1_male_english' | 'toto_voice_1_female_english' | 'biobloom_male_pro_voice_1_unknown_english' | 'ally_voice_1_unknown_english' | 'voice_1_female_english_aWRKid' | 'emma_voice_1_female_english' | 'lincoln_male_english' | 'olivia_female_english_b07347' | 'jennifer_ugc_2_mp4_female_english' | 'ryan_carter_male_english' | 'magical_riya_female_english' | 'professor_percy_male_english' | 'cute_chloe_female_english_b24662' | 'kendra_female_english' | 'vesperi_female_english' | 'derya_lifelike_female_english' | 'jayla_female_english_b37f74' | 'thanos_male_english' | 'ethan_grant_male_english' | 'anisa_female_english' | 'judy_female_english' | 'gritty_george_male_english' | 'daphne_female_english_b4efe5' | 'juniper_male_english' | 'fena_female_english' | 'cody_male_english_b54cd1' | 'robert_informative_male_english' | 'ella_hastings_excited_female_english' | 'benedict_shaw_male_english' | 'tony_male_english' | 'diana_female_english_b5f67a' | 'maya_female_english_b6313b' | 'fabian_male_english' | 'graham_ia_male_english' | 'gane_female_english' | 'annie_neutral_female_english' | 'derya_lifelike_soothing_female_english' | 'malcolm_jr_friendly_male_english' | 'nyah_female_english' | 'stirring_samuel_male_english' | 'bryan_informative_male_english' | 'kyra_female_english' | 'faria_female_english' | 'sloane_female_english' | 'david_carder_voice_1_male_english' | 'sensual_sapphira_friendly_female_english' | 'ji_soo_voice_1_female_english' | 'bojan_male_english' | 'oskar_male_english' | 'katherine_female_english' | 'lila_quinn_female_english' | 'mike_male_english' | 'fernando_male_english' | 'daniela_voice_1_unknown_english' | 'sonja_female_english' | 'hank_male_english' | 'anders_male_english' | 'zihan_male_english' | 'grim_gregory_male_english' | 'linda_female_english' | 'annie_soothing_female_english' | 'theo_male_english' | 'kwame_the_great_angry_male_english' | 'lovely_luna_friendly_female_english' | 'bryan_professional_male_english_bd9106' | 'noble_nathan_male_english' | 'yuna_female_english' | 'callum_male_english' | 'logan_hayes_soothing_male_english' | 'lehka_excited_female_english' | 'bryan_professional_male_english_beda79' | 'betania_female_english_bf3ceb' | 'olivia_female_english_bfa319' | 'dynamic_derek_excited_male_english' | 'loly_voice_1_female_english' | 'ellie_female_english' | 'neo_voice_1_female_english' | 'hpt_nam_2_voice_1_male_english' | 'atlas_voice_1_male_english' | 'mark_male_english_c022ff' | 'tranquil_tim_male_english' | 'mathis_male_english' | 'albert_male_english' | 'hudson_male_english' | 'frdo_le_jurassien_male_english' | 'morgan_female_english_c0c5cc' | 'silvia_female_english_c1d64d' | 'affable_alex_male_english' | 'samuel_male_english' | 'yogi_scott_friendly_male_english' | 'sir_henry_male_english' | 'bradley_informative_male_english' | 'jonas_male_english' | 'onat_male_english' | 'abigail_lifelike_female_english' | 'kathy_female_english' | 'silvia_female_english_c45c98' | 'owen_male_english_c46978' | 'brit_narrator_male_english' | 'barry_male_english' | 'teresa_female_english' | 'tariq_male_english' | 'george_male_english' | 'fresh_faith_female_english' | 'ricky_male_english_c701a9' | 'rex_male_english' | 'matt_male_english' | 'chaim_male_english' | 'marcel_ugc_4_mp4_male_english' | 'hada_lifelike_female_english' | 'tijs_male_english' | 'arthur_male_english' | 'peppy_priya_female_english' | 'reliable_nora_excited_female_english' | 'breezy_bob_male_english' | 'annie_calm_female_english' | 'dynamic_daisy_female_english_4d2044' | 'patel_male_english' | 'eleanor_grey_female_english' | 'vibrant_violet_female_english' | 'aiden_male_english' | 'tessa_female_english' | 'sajan_male_english' | 'mason_finn_male_english_4f0de4' | 'baron_deep_male_english' | 'arman_male_english' | 'ashley_female_english' | 'ramisa_female_english' | 'georgia_lifelike_female_english' | 'annelore_female_english' | 'brandon_male_english' | 'kevin_male_english' | 'gabriela_female_english_517a8d' | 'ann_professional_public_female_english' | 'grace_female_english' | 'quinn_female_english_52231d' | 'brenda_ugc_2_mp4_female_english' | 'bouncy_bailey_excited_female_english' | 'ross_ugc_4_mp4_male_english' | 'sturdy_simon_male_english' | 'bryce_male_english' | 'owen_male_english_53c5db' | 'nour_female_english' | 'autumn_ugc_1_female_english' | 'gravelly_grant_male_english' | 'armando_lifelike_male_english' | 'alden_male_english' | 'monica_harris_female_english' | 'joel_outdoor_male_english' | 'assertive_adam_excited_male_english' | 'college_girl_lexi_female_english' | 'genesis_female_english' | 'joy_female_english_550dbf' | 'diana_female_english_55a250' | 'xavier_male_english' | 'quinn_male_english' | 'mellow_mandy_female_english' | 'ethan_west_male_english' | 'noble_nigel_friendly_male_english' | 'anastasia_ia_female_english' | 'sandoval_female_english' | 'holden_male_english' | 'joel_lifelike_male_english' | 'ryanhoover_male_english' | 'marcus_male_english' | 'aubrey_outdoor_female_english' | 'fortress_finn_male_english' | 'sadie_female_english' | 'georgia_lifelike_broadcaster_female_english' | 'pam_female_english' | 'intense_isaac_serious_male_english' | 'ellie_faye_soothing_female_english' | 'aria_james_female_english' | 'emory_female_english' | 'blunt_ben_male_english' | 'gritty_george_broadcaster_male_english' | 'silas_lifelike_male_english_5c8379' | 'pamela_female_english' | 'raya_female_english' | 'travis_male_english' | 'elegant_evan_male_english' | 'holly_female_english' | 'barnaby_thorne_excited_male_english' | 'oliver_hart_excited_male_english' | 'lila_whisper_female_english' | 'mr_thunder_male_english' | 'rita_female_english' | 'brooklyn_female_english_5eb15f' | 'emma_female_english' | 'gravelly_gwen_female_english' | 'imani_female_english' | 'claire_lawson_broadcaster_female_english' | 'morgan_female_english_5f8bdd' | 'ellie_faye_female_english' | 'obamcharm_voice_2_unknown_english' | 'mistica_misteriosa_3_voice_1_female_english' | 'shawn_ia_male_english' | 'elenora_professional_female_english' | 'bouncy_bailey_female_english' | 'david_boles_informative_male_english' | 'armando_male_english' | 'allen_male_english' | 'crisanto_male_english' | 'grace_elder_female_english' | 'helen_female_english' | 'canyon_rivers_male_english' | 'derya_lifelike_excited_female_english' | 'mellow_marcus_male_english' | 'jack_sterling_broadcaster_male_english' | 'brenda_ugc_1_mp4_female_english' | 'reid_male_english' | 'reagan_female_english' | 'anchorman_tony_male_english' | 'jane_female_english_c83c9f' | 'damian_male_english' | 'tahlia_brooks_female_english' | 'hazel_female_english' | 'bennett_male_english' | 'gabrielle_female_english' | 'catherine_soothing_female_english' | 'sergio_male_english' | 'zain_female_english_cac50a' | 'wayne_ia_male_english' | 'instructive_isabelle_female_english' | 'ruben_male_english' | 'jett_male_english' | 'leszek_male_english' | 'julian_male_english' | '9_voice_1_unknown_english' | 'joanne_female_english' | 'freya_female_english' | 'hope_informative_female_english' | 'elora_female_english' | 'jinwoo_male_english' | 'emre_male_english' | 'zuri_female_english' | 'yogi_scott_soothing_male_english' | 'harmony_harper_female_english' | 'aparna_voice_1_female_english' | 'albert_keinstein_voice_3_male_english' | 'boda_voice_1_male_english' | 'akhil_voice_1_male_english' | 'annie_pvc_versatile_female_english' | 'silas_lifelike_male_english_d03bf9' | 'alexis_female_english' | 'giulia_female_english' | 'polished_piper_female_english' | 'fola_female_english' | 'epic_eli_friendly_male_english' | 'casual_chris_male_english' | 'obi_male_english' | 'evan_male_english' | 'darrell_male_english' | 'susannah_female_english' | 'ellie_faye_friendly_female_english' | 'nelly_female_english' | 'serene_simon_excited_male_english' | 'plain_joe_male_english' | 'jasmine_female_english' | 'hugo_male_english' | 'silvia_voice_1_female_english' | 'andrew_male_english_d642ce' | 'jovial_jack_male_english' | 'captivating_clark_male_english' | 'darlene_female_english' | 'esposito_female_english' | 'connie_professional_female_english' | 'percy_b_shelley_voice_1_male_english' | 'dynamic_derek_male_english_d84493' | 'calistina_female_english' | 'ernest_male_english' | 'thanos_friendly_male_english' | 'kaleb_male_english' | 'thaddeus_ia_male_english' | 'betty_female_english_da3cad' | 'elder_brooks_male_english' | 'orson_male_english' | 'ed_engineer_voice_1_male_english' | 'lively_liam_male_english' | 'lucy_female_english' | 'jason_male_english_db7868' | 'derya_lifelike_friendly_female_english' | 'victor_male_english' | 'varrick_male_english' | 'ella_hastings_female_english' | 'instructor_ishaan_male_english' | 'lush_leonard_friendly_male_english' | 'colton_male_english' | 'kennedy_female_english' | 'ameila_female_english' | 'minho_male_english' | 'wyatt_male_english' | 'sven_male_english' | 'lian_male_english' | 'corsaro_female_english' | 'clint_male_english' | 'eva_voice_1_unknown_english' | 'sally_sourcing_voice_1_female_english' | 'custom_voice_voice_1_female_english' | 'ai_voice_1_male_english' | 'annelise_female_english' | 'yola_professional_female_english' | 'leos_lifelike_male_english' | 'ruth_female_english' | 'emanuel_male_english' | 'mr_evil_male_english' | 'charming_charlie_excited_male_english' | 'brayden_male_english' | 'wizie_girl_voice_1_female_english' | 'mentis_voice_1_male_english' | 'sal_supplier_voice_1_male_english' | 'fausetonic_voice_1_female_english' | 'santa_voice_1_unknown_english' | 'yash_voice_1_unknown_english' | 'voice_1_female_english_gllmNj' | 'tennyson_voice_1_male_english' | 'anand_voice_1_male_english' | 'argos_voz_male_english' | 'haemin_voice_1_unknown_english' | 'tech_podcast_aesthetic_voice_1_male_english' | 'test_1_voice_1_female_english' | 'michelle_voice_1_female_english_h2DYdw' | 'tim_voice_1_unknown_english' | 'jolie_voice_2_female_english' | 'pete_voice_2_male_english' | 'urea_voice_1_female_english' | 'kalamah_voice_1_female_english' | 'zanele_voice_1_male_english' | 'technical_townhall_host_voice_1_female_english' | 'david_carter_voice_1_male_english' | 'grumpy_gravel_68_male_english' | 'sarah_voice_1_unknown_english' | 'voice_1_unknown_english_isOAZh' | 'john_voice_1_male_english' | 'sofia_voice_1_female_english' | 'imaan_voice_1_female_english' | 'monemacer_voice_1_unknown_english' | 'doctor_voice_1_unknown_english' | 'line_voice_1_female_english' | 'gato_voice_1_male_english' | 'voice_1_female_english_JSoUd4' | 'jonn_voice_1_male_english' | 'my_avatar_voice_1_male_english' | 'sunmi_voice_1_female_english' | 'fiona_voice_1_female_english' | 'aiko_female_english' | 'marc_voice_1_unknown_english' | 'zain_voice_1_male_english_KTFmHV' | 'araj_voice_1_male_english' | 'enge_voice_1_unknown_english' | 'young_lady_voice_1_female_english' | 'voice_1_unknown_english_Lh04Cq' | 'annie_voice_3_female_english' | 'jeyla_voice_1_female_english' | 'shivani_voice_3_female_english' | 'raman_voice_1_male_english' | 'ellie_operation_voice_1_female_english' | 'daniel_voice_3_unknown_english' | 'aakash_voice_1_female_english' | 'danny_voice_1_male_english' | 'shirley_voice_1_female_english' | 'mona_voice_1_unknown_english' | 'rae_voice_1_unknown_english' | 'elena_rossi_voice_1_female_english' | 'the_wilderness_trapper_voice_1_male_english' | 'sal_supplier_male_english' | 'lyra2_voice_1_female_english_nt01na' | 'linda_voice_1_female_english' | 'argos_voice_1_male_english' | 'sue_voice_1_female_english' | 'maryann_voice_1_female_english' | 'sara_voice_2_female_english' | 'juliet_bilikov_voice_1_female_english' | 'terra_voice_1_female_english' | 'custom_voice_voice_1_unknown_english_PiqKSP' | 'voice_3_female_english' | 'ripple_ron_voice_1_male_english' | 'bruce_voice_1_unknown_english' | 'karren_voice_1_female_english' | 'flava_voice_1_unknown_english' | 'anna_voice_1_female_english' | 'synergen_voice_1_female_english' | 'sehrina_voice_1_female_english' | 'bozhena_voice_1_unknown_english' | 'babbo_natale_voice_1_male_english' | 'alex_wild_voice_3_male_english' | 'mirror_selfie_voice_1_unknown_english' | 'podcaster_voice_1_male_english' | 'lexy_voice_1_unknown_english' | 'zanele_voice_1_female_english' | 'ed_engineer_male_english' | 'charles_voice_1_unknown_english' | 'kalamah_voice_2_female_english' | 'mark_voice_1_male_english' | 'nidhi_1_female_english' | 'urea_voice_1_unknown_english' | 'blake_voice_1_male_english' | 'e_voice_1_female_english' | 'boda_voice_2_male_english' | 'melchor_voice_1_unknown_english_SzFSpl' | 'flava_voice_3_male_english' | 'thommy_voice_1_male_english' | 'nayyara_voice_1_unknown_english' | 'clu_voice_1_male_english_theSuq' | 'news_voice_1_male_english' | 'voice_1_female_english_U9FnQt' | 'denis_voice_3_male_english' | 'nima_juli_female_english' | 'matias_voice_1_male_english' | 'sophie_female_english' | 'gonalo_voice_1_unknown_english' | 'clu_voice_1_male_english_vElehP' | 'recidivista_unknown_english' | 'imelda_voice_1_unknown_english' | 'la_cubana_voice_1_female_english' | 'bruno_voice_1_male_english' | 'elias_voice_1_male_english' | 'remona_voice_1_unknown_english' | 'carlos_voice_1_male_english' | '3_voice_1_female_english' | 'sara_voice_1_female_english' | 'mc_lp_phc_voice_1_unknown_english' | 'bill_voice_1_unknown_english' | 'storyteller_voice_1_female_english' | 'danil_voice_1_male_english' | 'shivani_voice_1_unknown_english' | 'demo_voice_1_female_english' | 'ossus_avatar_voice_1_unknown_english' | 'manuela_2_voice_1_female_english' | 'teacher_voice_1_unknown_english' | 'lyra2_voice_1_female_english_y0iMe4' | 'lisa_female_english' | 'dialagent_voice_1_unknown_english' | 'diego_voice_1_female_english' | 'sdsad_voice_1_female_english' | 'coleridge_voice_1_male_english' | 'xdynomoney_voice_1_male_english' | 'soft_glam_look_voice_1_unknown_english' | 'mimi_voice_1_female_english' | 'lisa_voice_1_female_english' | 'mirror_voice_1_male_english' | 'zain_female_english_004773' | 'aria_female_english' | 'caryns_female_english' | 'klara_female_english' | 'shaun_male_english' | 'senthil_male_english' | 'cody_male_english_01f98e' | 'saffron_female_english' | 'blanka_lifelike_female_english' | 'rami_male_english' | 'rhodes_female_english' | 'michelle_voice_1_female_english_02X8sH' | 'autumn_ugc_3_female_english' | 'reassuring_rupert_male_english' | 'rose_ugc_2_mp4_female_english' | 'derya_lifelike_broadcaster_female_english' | 'dynamic_derek_male_english_0516c2' | 'augustus_male_english' | 'thanos_broadcaster_male_english_054af4' | 'marcia_female_english' | 'camden_male_english' | 'rumi_female_english' | 'william_prescott_broadcaster_male_english' | 'sammy_female_english' | 'ben_male_english' | 'smooth_dev_male_english' | 'peppy_stella_female_english' | 'silas_male_english' | 'aditya_male_english' | 'christy_female_english' | 'elio_male_english' | 'ida_lifelike_female_english' | 'jeff_male_english' | 'tahlia_brooks_excited_female_english' | 'ben_hart_male_english' | 'skylar_female_english' | 'relaxed_reece_male_english' | 'daniel_male_english' | 'melani_female_english' | 'clover_female_english' | 'alex_wright_informative_male_english' | 'confident_connor_excited_male_english' | 'paisley_female_english' | 'palma_female_english' | 'leigh_female_english' | 'radiant_riley_friendly_female_english' | 'marcus_professional_male_english' | 'charming_charles_male_english' | 'nichalia_schwartz_informative_female_english' | 'georgia_lifelike_soothing_female_english' | 'axel_voice_1_unknown_english' | 'lucy_voice_1_unknown_english' | 'zain_voice_1_male_english_0mQ33G' | 'toto_voice_3_female_english' | 'kristy_female_english' | 'gerardo_lifelike_male_english' | 'delicate_daisy_female_english' | 'ross_ugc_3_mp4_male_english' | 'iker_male_english' | 'atlas_male_english' | 'canyon_rivers_broadcaster_male_english' | 'reginald_hawke_male_english' | 'fresh_finn_male_english' | 'grandpa_joe_male_english' | 'leonard_male_english' | 'mellow_michael_male_english' | 'william_prescott_excited_male_english' | 'jane_female_english_142e37' | 'menon_male_english' | 'lily_female_english_149796' | 'travis_friendly_male_english' | 'april_female_english' | 'serene_simon_male_english' | 'tiffany_friendly_female_english' | 'brianna_female_english' | 'knox_male_english' | 'an_ugc_1_female_english' | 'dustin_male_english' | 'evelyn_harper_female_english' | 'laurel_female_english' | 'seema_professional_female_english' | 'morris_male_english' | 'jibran_male_english_16b83d' | 'clive_male_english' | 'soothing_sage_male_english' | 'noah_lewis_male_english' | 'autumn_ugc_4_female_english' | 'affable_aaron_male_english' | 'griffin_male_english' | 'calm_eva_female_english' | 'solveig_female_english' | 'sawyer_male_english' | 'dynamic_dylan_male_english' | 'norman_male_english' | 'alexander_male_english' | 'warrior_rohan_broadcaster_male_english' | 'norman_serious_male_english' | 'samantha_female_english' | 'mature_morgan_excited_male_english' | 'voice_1_female_english_1az9h5' | 'rose_ugc_3_mp4_female_english' | 'relaxed_reece_broadcaster_male_english' | 'veronica_female_english' | 'warm_william_male_english' | 'ariana_female_english' | 'adventure_alex_excited_female_english' | 'lush_leonard_excited_male_english' | 'ethan_male_english' | 'jude_male_english' | 'claire_lawson_friendly_female_english' | 'annie_lifelike_female_english' | 'joy_female_english_3314e5' | 'madelyn_female_english' | 'krista_female_english' | 'rowain_male_english' | 'idris_male_english' | 'kristen_female_english' | 'obamcharm_voice_1_male_english' | 'alyssa_female_english' | 'catherine_friendly_female_english' | 'gentleman_george_male_english' | 'theatrical_thomas_male_english' | 'norman_friendly_male_english' | 'gentle_gemma_excited_female_english' | 'zosia_female_english' | 'sophie_blake_friendly_female_english' | 'brandon_public_male_english' | 'energetic_edmund_male_english' | 'aurora_female_english' | 'aubrey_lifelike_female_english' | 'wendy_female_english' | 'solemn_scott_male_english' | 'legendary_lawrence_male_english' | 'eric_male_english' | 'lily_female_english_39f19a' | 'ricky_male_english_3a270e' | 'adventure_alex_friendly_female_english' | 'fresh_faith_excited_female_english' | 'chukwu_female_english' | 'sullivan_male_english' | 'esmond_male_english' | 'narrative_nora_serious_female_english' | 'geoff_male_english' | 'harmonious_hannah_female_english' | 'expressive_evan_male_english_3c2a9d' | 'raspy_rupert_male_english' | 'melina_female_english' | 'devlin_male_english' | 'sophie_vale_serious_female_english' | 'jennifer_ugc_3_mp4_female_english' | 'luciana_female_english' | 'monica_female_english' | 'echoing_eric_male_english' | 'adventure_alex_female_english' | 'annie_excited_female_english' | 'lush_leonard_broadcaster_male_english' | 'james_hawthorne_male_english' | 'kumar_male_english' | 'callahan_male_english' | 'quiet_quinn_male_english' | 'roland_male_english' | 'betty_female_english_3f7ca7' | 'nico_male_english' | 'prueba_voice_1_unknown_english' | 'voice_3_male_english' | 'zoe_female_english' | 'malik_male_english' | 'caroline_public_female_english' | 'george_ugc_male_english' | 'obi_broadcaster_male_english' | 'norman_broadcaster_male_english' | 'logan_hayes_male_english' | 'sarita_female_english' | 'husky_harold_male_english_42edca' | 'antea_female_english' | 'emmett_male_english' | 'oxana_female_english' | 'leah_female_english' | 'david_male_english' | 'mabel_forsythe_serious_female_english' | 'amit_male_english' | 'amina_ia_female_english' | 'okafor_male_english' | 'luca_male_english_48a24f' | 'rachel_female_english' | 'elder_ambrose_male_english' | 'harper_female_english' | 'nick_male_english' | 'justo_professional_male_english' | 'jolie_voice_1_unknown_english' | 'vinan_female_english' | 'empathetic_eli_male_english' | 'plain_joe_broadcaster_male_english' | 'lauren_female_english' | 'silvia_female_english_7df8d9' | 'dj_troy_male_english' | 'daniel_hayes_male_english' | 'stella_zhu_female_english' | 'judy_professional_female_english_7ffb69' | 'mr_cristmas_voice_1_unknown_english' | 'dilai_voice_1_female_english_7UIMGg' | 'mimimi_voice_1_female_english' | 'maximilian_male_english' | 'stephanie_female_english_80b0df' | 'deep_douglas_male_english' | 'ann_female_english' | 'ezran_male_english' | 'shawn_male_english' | 'daphne_female_english_812d4e' | 'claire_lawson_female_english' | 'affable_alice_female_english' | 'tahlia_female_english' | 'jennifer_ugc_1_mp4_female_english' | 'anxious_allen_male_english' | 'jack_sterling_friendly_male_english' | 'zayne_male_english' | 'nina_female_english' | 'oliver_hart_male_english' | 'lea_in_car_friendly_female_english' | 'santa_public_male_english' | 'reliable_tom_male_english' | 'georgia_lifelike_serious_female_english' | 'august_professional_male_english' | 'diora_female_english' | 'lesly_female_english' | 'gala_excited_female_english' | 'elisabetta_female_english' | 'barb_female_english' | 'finlay_male_english' | 'fleur_female_english' | 'chester_male_english' | 'alexa_female_english' | 'freja_female_english' | 'nicholas_male_english_89732a' | 'pierce_male_english' | 'cecil_male_english' | 'soothed_samuel_male_english' | 'gritty_griffin_male_english' | 'gabriela_female_english_8b1fe3' | 'riley_lifelike_male_english' | 'carolyn_female_english' | 'sage_spencer_male_english' | 'betania_female_english_8bfb4e' | 'henry_male_english' | 'gary_male_english' | 'jack_sterling_serious_male_english' | 'bright_beatrice_female_english' | 'an_ugc_4_female_english' | 'shane_male_english' | 'naya_female_english' | 'daran_outside_sitting_2_excited_male_english' | 'storyteller_ollie_male_english' | 'madeline_female_english' | 'javier_male_english' | 'professor_dean_serious_male_english' | 'radiant_riley_female_english_8f0350' | 'jocelyn_female_english' | 'grand_richard_male_english' | 'brooks_male_english' | 'tough_timothy_male_english' | 'sally_sourcing_female_english' | 'v_voice_1_female_english' | 'little_annie_female_english' | 'swift_sam_male_english' | 'lively_liam_friendly_male_english' | 'deep_douglas_serious_male_english' | 'william_axel_male_english' | 'lia_female_english' | 'sophie_blake_female_english' | 'adele_female_english' | 'feisty_fiona_female_english' | 'kenny_male_english' | 'playful_paige_female_english' | 'jack_sullivan_male_english' | 'chill_chase_excited_male_english' | 'ross_ugc_2_mp4_male_english' | 'marek_male_english' | 'araj_male_english' | 'elder_brooks_friendly_male_english' | 'noble_nicholas_male_english' | 'hope_female_english_94e5f7' | 'savannah_female_english' | 'optimist_ollie_male_english' | 'celestine_female_english' | 'zaire_male_english' | 'narrative_nolan_male_english' | 'eliza_1_female_english' | 'becca_5_female_english' | 'daran_inside_sitting_male_english' | 'juliet_4_female_english' | 'tonya_4_female_english' | 'janelle_5_female_english' | 'kira_3_female_english' | 'amber_4_female_english' | 'clara_5_female_english' | 'lea_in_car_2_female_english' | 'stella_5_female_english' | 'lucas_inside_standing_male_english' | 'dora_3_female_english' | 'janelle_1_female_english' | 'lucas_inside_black_hoodie_male_english' | 'lila_4_female_english' | 'eliza_5_female_english' | 'daran_outside_sitting_2_male_english' | 'dora_5_female_english' | 'lea_on_balcony_female_english' | 'kira_2_female_english' | 'kelsey_5_female_english' | 'kim_inside_sitting_female_english' | 'kelsey_2_female_english' | 'juliet_3_female_english' | 'amber_1_female_english' | 'stella_2_female_english_f541fb' | 'avery_4_female_english' | 'juliet_5_female_english' | 'ariella_5_female_english' | 'kelsey_4_female_english' | 'amber_5_female_english' | 'ariella_3_female_english' | 'jacob_2_male_english' | 'kira_4_female_english' | 'juliet_2_female_english' | 'tim_outside_sitting_male_english' | 'juliet_1_female_english' | 'tim_at_cafe_male_english' | 'kelsey_3_female_english' | 'gail_outside_walking_female_english' | 'kelsey_1_female_english' | 'jacob_4_male_english' | 'dora_2_female_english' | 'jacob_5_male_english' | 'nash_4_male_english' | 'dora_1_female_english' | 'daran_outside_walking_male_english' | 'belinda_3_female_english' | 'lukas_in_car_male_english' | 'lea_inside_sitting_female_english' | 'lea_outside_walking_female_english' | 'daran_outside_sitting_male_english' | 'gail_inside_standing_female_english' | 'avery_5_female_english' | 'belinda_2_female_english' | 'jacob_1_male_english' | 'lea_inside_beige_top_female_english' | 'kim_gym_walking_female_english' | 'eliza_3_female_english' | 'ariella_2_female_english' | 'becca_2_female_english' | 'janelle_2_female_english' | 'tim_in_car_male_english' | 'stella_4_female_english' | 'becca_4_female_english' | 'eliza_2_female_english' | 'jacob_3_male_english' | 'lea_inside_female_english' | 'tim_laying_inside_male_english' | 'tonya_5_female_english' | 'tonya_2_female_english' | 'belinda_4_female_english' | 'becca_3_female_english' | 'janelle_4_female_english' | 'avery_1_female_english' | 'tim_outside_at_cafe_male_english' | 'lila_3_female_english' | 'eliza_4_female_english' | 'becca_1_female_english' | 'nash_2_male_english' | 'janelle_3_female_english' | 'clara_1_female_english' | 'lucas_outside_at_cafe_male_english' | 'daran_inside_booth_male_english' | 'lila_1_female_english' | 'avery_2_female_english' | 'belinda_1_female_english' | 'jackson_narration_angry_male_english' | 'scarlett_professional_female_english' | 'jackson_narration_male_english' | 'alexander_narration_male_english' | 'glenn_natural_male_english' | 'lester_natural_male_english' | 'levi_friendly_male_english' | 'claire_cheerful_female_english' | 'charlotte_narration_female_english' | 'dylan_cheerful_male_english' | 'caleb_cheerful_male_english' | 'warren_narration_male_english' | 'samuel_narration_male_english' | 'douglas_professional_male_english' | 'mason_natural_male_english' | 'hailey_calm_female_english' | 'kenneth_natural_male_english' | 'jeffery_natural_male_english' | 'audrey_cheerful_female_english' | 'troy_natural_male_english' | 'harry_narration_male_english' | 'arnold_cheerful_male_english' | 'ethan_professional_male_english' | 'julian_narration_male_english' | 'sophia_narration_friendly_female_english' | 'adam_natural_male_english' | 'grace_natural_female_english' | 'paul_natural_male_english' | 'benjamin_professional_male_english' | 'alison_cheerful_female_english' | 'bruce_natural_male_english' | 'dean_natural_male_english' | 'roy_natural_male_english' | 'dennis_cheerful_male_english' | 'keith_cheerful_male_english' | 'noah_bennett_male_english' | 'noble_nigel_male_english_337466' | 'chloe_rivers_female_english' | 'carter_lee_male_english' | 'grace_parker_female_english' | 'assertive_adam_friendly_male_english' | 'ethan_cole_male_english' | 'assertive_adam_serious_male_english' | 'timid_tommy_male_english' | 'bubbly_bella_female_english' | 'bold_ben_male_english' | 'millennial_molly_female_english' | 'zane_the_zany_friendly_male_english' | 'whispering_will_soothing_male_english' | 'sage_sawyer_friendly_male_english' | 'vivacious_veronica_excited_female_english' | 'daisy_female_english' | 'evangeline_wilder_female_english' | 'relaxed_rachel_female_english' | 'hushed_heather_female_english' | 'zippy_zoe_female_english' | 'bright_bella_female_english' | 'brooklyn_excited_female_english' | 'maverick_stone_male_english' | 'sarah_stone_female_english' | 'calm_caleb_male_english' | 'pixie_piper_excited_female_english' | 'catalina_professional_female_english' | 'assertive_anna_female_english' | 'claire_female_english_768069' | 'pleasant_pete_friendly_male_english' | 'breezy_beatrice_excited_female_english' | 'miss_loreta_female_english' | 'zippy_zoe_excited_female_english' | 'valley_girl_vicky_female_english' | 'formal_fiona_excited_female_english' | 'whispering_will_male_english' | 'vivacious_veronica_female_english' | 'nervous_nick_male_english' | 'classic_christopher_male_english' | 'spirited_sophie_serious_female_english' | 'kiara_female_english' | 'breezy_beatrice_serious_female_english' | 'evangeline_wilder_excited_female_english' | 'kai_chen_male_english' | 'lively_lily_female_english' | 'pixie_piper_female_english' | 'spirited_suraj_male_english' | 'jason_broadcaster_male_english' | 'millennial_molly_excited_female_english' | 'lively_liam_excited_male_english' | 'formal_fiona_female_english' | 'gentle_george_male_english' | 'trendy_tyrone_male_english' | 'earnest_edward_male_english' | 'pixie_piper_friendly_female_english' | 'energetic_ella_broadcaster_female_english' | 'robo_rex_male_english' | 'alistair_blackwood_male_english' | 'barrister_bennett_male_english' | 'meadow_lark_female_english' | 'zane_brooks_male_english' | 'luminous_lara_female_english' | 'relaxed_rachel_excited_female_english' | 'bright_bella_excited_female_english' | 'breezy_beatrice_female_english' | 'claire_excited_female_english' | 'energetic_elijah_male_english' | 'gentle_gemma_female_english_7f0f09' | 'smiley_stacy_female_english' | 'rugged_rob_male_english' | 'energetic_ella_female_english' | 'gerald_male_english' | 'zane_the_zany_broadcaster_male_english' | 'spirited_sophie_excited_female_english' | 'pleasant_pete_male_english' | 'spirited_sophie_friendly_female_english' | 'stately_simon_male_english' | 'spirited_sophie_female_english' | 'zane_the_zany_male_english' | 'sage_silas_male_english' | 'jason_male_english_cc24de' | 'alfie_male_english' | 'evangeline_wilder_friendly_female_english' | 'zane_the_zany_excited_male_english' | 'jason_friendly_male_english' | 'sage_sawyer_male_english' | 'brooklyn_female_english_d9546f' | 'ethan_brooks_male_english' | 'millennial_molly_friendly_female_english' | 'kira_1_female_english' | 'algieba_male_english' | 'laomedeia_female_english' | 'cerise_cheerful_female_english' | 'rudi_friendly_male_english' | 'keanan_natural_male_english' | 'jahmai_friendly_male_english' | 'wilder_natural_male_english' | 'tony_professional_male_english' | 'jenny_professional_female_english' | 'ryan_professional_male_english' | 'sara_cheerful_female_english' | 'christopher_calm_male_english' | 'bella_friendly_female_english' | 'eric_newscaster_male_english' | 'liam_professional_male_english' | 'sherry_friendly_female_english' | 'michelle_natural_female_english' | 'johan_friendly_male_english' | 'tracy_cheerful_male_english' | 'josie_cheerful_female_english' | 'delbert_cheerful_male_english' | 'ana_cheerful_female_english' | 'davis_professional_male_english' | 'isabella_cheerful_female_english' | 'sonia_warm_female_english' | 'luke_professional_male_english' | 'clara_professional_female_english' | 'wayne_natural_male_english' | 'natasha_professional_female_english' | 'leah_natural_female_english' | 'amber_friendly_female_english' | 'luna_natural_female_english' | 'neerja_newscaster_female_english' | 'emily_natural_female_english' | 'kuya_jerry_male_filipino' | 'violet_female_' | 'august_male_' | 'sbastien_male_french' | 'satoshi_male_japanese' | 'dynamic_derya_female_turkish' | 'y_voice_3_female_unknown' | 'galle_female_french' | 'pedro_lima_male_portuguese' | 'sara_martin_female_spanish' | 'etienne_lefebvre_male_french' | 'mc_anh_c_male_vietnamese' | 'savvy_stefano_male_italian' | 'string_voice_3_male_unknown' | 'tech_podcast_aesthetic_voice_3_unknown_unknown' | 'darnell_male_' | 'seb_male_indonesian' | 'ana_carvalho_friendly_female_portuguese' | 'camila_vega_female_spanish' | 'screaming_george_male_german' | 'sofia_brazil_excited_female_portuguese' | 'tran_kim_hung_male_vietnamese' | 'brent_male_' | 'barb_female_' | 'harper_female_' | 'muskaan_female_hindi_6dffed' | 'jean_petit_male_french' | 'ashley_female_' | 'sana_female_arabic' | 'lively_laura_female_spanish' | 'antonio_male_spanish' | 'larisa_actrisa_female_russian' | 'conrad_male_' | 'jokesh_male_' | 'yaroslava_female_ukrainian' | 'marcel_male_french_722e1d' | 'lise_laurent_female_french' | 'curious_diego_friendly_male_spanish' | 'serene_marco_male_italian' | 'martin_li_male_chinese' | 'marie_female_french' | 'enrique_m_nieto_male_spanish' | 'lex_male_' | 'audrey_female_french_7459d7' | 'diego_martinez_male_spanish' | 'david_voice_3_unknown_unknown' | 'amit_gupta_male_italian' | 'murmuring_matteo_male_italian' | 'amina_voice_2_unknown_unknown' | 'thomas_male_unknown' | 'vibrant_victor_friendly_male_spanish' | 'steady_surya_male_indonesian' | 'thomas_hansen_male_danish' | 'shelley_female_japanese' | 'giovanni_rossi_male_italian_7b6722' | 'poised_pilar_female_spanish' | 'ranga_male_hindi_7cc104' | 'khanhlq_male_vietnamese' | 'lucrezia_voice_2_female_unknown' | 'jase_male_' | 'voice_2_male_unknown' | 'mo_male_arabic' | 'steadfast_stefan_excited_male_german' | 'dudu_female_' | 'karl_weber_male_german' | 'tho_lan_male_french' | 'luca_brasi_male_japanese' | 'uploaded_avatar_voice_2_male_unknown' | 'vit_dng_male_vietnamese' | 'borges_male_portuguese' | 'david_voice_2_unknown_unknown' | 'alexander_kensington_male_portuguese' | 'quiet_dieter_serious_male_german' | 'daran_male_' | 'jaxon_male_unknown' | 'mellow_manuel_male_spanish' | 'dexter_male_' | 'aubrey_female_' | 'demi_female_unknown' | 'arjun_male_hindi' | 'radiant_rio_male_indonesian' | 'tiago_male_portuguese' | 'nolan_male_unknown' | 'arabella_female_portuguese' | 'amina_voice_1_unknown_unknown' | 'rami_idris_male_arabic' | 'rick_male_hindi' | 'amelia_female_' | 'marcus_male__a17f4c' | 'martin_dupont_aimable_male_french' | 'nichalia_schwartz_female_japanese' | 'luca_sabia_friendly_female_spanish' | 'marco_male_en' | 'rafael_cruz_excited_male_spanish' | 'gentle_gita_female_hindi' | 'jeevan_male_portuguese' | 'scarlett_female_' | 'haseeb_male_french' | 'ate_lyn_female_filipino' | 'carmelo_la_rosa_male_hindi' | 'shakuntala_female_hindi' | 'nadia_female_russian' | 'izzy_female_' | 'gentle_greta_soothing_female_german' | 'gravitas_giovanni_excited_male_italian' | 'david_voice_1_unknown_unknown' | 'manav_male_hindi' | 'serene_sofia_female_portuguese' | 'abrar_sabbah_female_arabic' | 'tahlia_female_' | 'wolf_spencer_male_german' | 'saanu_female_hindi_ae132a' | 'milena_female_bulgarian' | 'hushed_hiba_female_arabic' | 'camilla_female_unknown' | 'mario_male_spanish' | 'pleasant_petra_excited_female_german' | 'fajar_hadi_male_indonesian' | 'dash_voice_1_male_unknown' | 'dng_hong_male_vietnamese' | 'camila_vega_excited_female_spanish' | 'bintang_male_indonesian' | 'diran_male_' | 'ishibashi_male_japanese_ea9245' | 'devi_female_hindi' | 'hinata_male_japanese' | 'kanika_female_hindi_ebb41c' | 'lea_brandt_female_german' | 'jhenny_female_spanish' | 'mauricio_male_spanish' | 'gentle_greta_friendly_female_german' | 'serena_narrador_female_spanish' | 'david_studio_male_hungarian' | 'jodie_female_' | 'violetta_female_italian_f004a8' | 'riya_rao_female_hindi_f09ffc' | 'jacob_male_unknown' | 'lucrezia_voice_1_female_unknown' | 'sanna_hartfield_female_swedish_f28d58' | 'antoine_male_french' | 'tijs_male_dutch' | 'azzla_male_vietnamese' | 'milena_female_' | 'nguyn_luci_male_vietnamese' | 'monika_sogam_female_hindi' | 'gentle_greta_female_german' | 'nicolas_p_male_french' | 'eric_sijbesma_male_dutch_f72854' | 'jann_male_dutch_f89d03' | 'will_male_portuguese' | 'maarten_de_vries_male_dutch' | 'lizy_female_spanish' | 'zephlyn_male_japanese' | 'guillaume_male_french' | 'kenzo_male_japanese' | 'lucas_male_dutch' | 'lena_von_berlin_female_german' | 'aaditya_k_male_hindi' | 'fernando_martinez_male_portuguese' | 'huyen_female_vietnamese' | 'calm_cinta_female_indonesian' | 'humanis_voice_2_female_unknown' | 'ranga_male_hindi_1b4b76' | 'amy_female_chinese' | 'aahana_verma_female_hindi' | 'aneta_female_polish' | 'young_olivier_male_french' | 'news_host_voice_2_female_unknown' | 'cavit_pancar_male_turkish' | 'manu_male_hindi_1dd92b' | 'aravinda_c_male_italian' | 'ranbir_m_male_hindi_1e028a' | 'vivian_voice_2_female_unknown' | 'camila_vega_friendly_female_spanish' | 'mellow_mara_female_spanish' | 'quiet_dewa_male_indonesian' | 'leon_stern_male_german_1fead5' | 'voice_3_male_unknown' | 'joanne_van_zwolgen_male_dutch' | 'nicolas_male_french_20ddf9' | 'lena_suzuki_female_polish' | 'greta_stein_female_german' | 'voce_minatore_audiolibro_male_italian' | 'amelia_female_spanish' | 'liberty_x_female_german' | 'mile_noir_male_french' | 'maria_female_polish' | 'doga_male_german' | 'theos_male_greek' | 'eric_sijbesma_male_dutch_263c00' | 'string_voice_1_male_unknown' | 'cornelius_male_spanish' | 'minh_quang_male_vietnamese' | 'aida_female_portuguese' | 'mateo_plcido_male_spanish' | 'artur_male_' | 'saanu_female_hindi_28f6d8' | 'marcel_male_french_297206' | 'solemn_sachin_male_hindi' | 'thomas_male_french' | 'rafael_cruz_male_spanish' | 'dr_clark_male_' | 'mila_female_german' | 'curious_diego_excited_male_spanish' | 'jann_male_dutch_2c708d' | 'lena_von_berlin_excited_female_german' | 'vietnam_dangtungduy_male_vietnamese' | 'vivian_voice_3_female_unknown' | 'enrique_mondragn_male_spanish' | 'tienne_moreau_friendly_male_french' | 'casual_fernando_male_spanish' | 'olivia_female_' | 'ray_male_en' | 'melanie_female_dutch' | 'ana_carvalho_excited_female_portuguese' | 'carlos_claro_male_spanish' | 'pedro_lima_friendly_male_portuguese' | 'guillaume_male_italian' | 'lively_laura_excited_female_spanish' | 'danny_male_spanish' | 'narrator_mateo_friendly_male_spanish' | 'seor_fernando_excited_male_spanish' | 'johnny_kid_male_italian' | 'ben_male_german' | 'dmitry_male_german' | 'eager_eko_male_indonesian' | 'ishibashi_male_japanese_b3367f' | 'mc_ni_ting_male_vietnamese' | 'haytham_male_arabic' | 'jessica_anne_bogart_female_german' | 'tienne_moreau_excited_male_french' | 'saira_female_hindi' | 'kanika_female_hindi_b80cfd' | 'lina_female_' | 'attila_male_hungarian' | 'matteo_male_' | 'putra_male_indonesian' | 'oleg_male_russian' | 'anas_male_arabic' | 'marianne_v3_voice_2_female_unknown' | 'grim_gkhan_male_turkey' | 'tienne_moreau_male_french' | 'christian_avils_male_spanish' | 'antonio_farina_male_german' | 'tranquil_tessa_female_spanish' | 'decisive_dylan_male_german' | 'marco_santini_male_italian' | 'bahar_female_' | 'chris_basetta_male_italian_bcba53' | 'lea_female_german' | 'violetta_female_italian_bf0470' | 'bradley_male_italian' | 'juliana_voice_1_female_es' | 'diego_martinez_excited_male_spanish' | 'martin_dupont_male_french' | 'vijay_male_portuguese' | 'gentle_gabriel_male_spanish' | 'christoffer_weiss_male_finnish' | 'crisp_kumar_male_hindi' | 'adam_male_german' | 'curious_diego_male_spanish' | 'linda_fiore_female_italian_c3b0f4' | 'andrei_male_russian' | 'humanis_voice_3_female_unknown' | 'sully_male_japanese' | 'marcotrox_male_german' | 'luca_brasi_gentile_male_italian' | 'daniela_female_spanish' | 'lana_female_' | 'aida_female_italian' | 'young_yumna_female_hindi' | 'martin_osborne_male_japanese' | 'chloe_female_french' | 'luki_zajo_male_slovak' | 'voice_1_male_unknown' | 'patrick_male_portuguese' | 'archer_male_italian' | 'maisha_female_' | 'petra_vlaams_female_dutch' | 'muskaan_female_hindi_4df129' | 'masha_female_' | 'nguyn_ngn_female_vietnamese' | 'henry_male_' | 'dash_voice_2_male_unknown' | 'byron_male_' | 'hansc_male_dutch_50f5d0' | 'huyentrang_female_vietnamese' | 'david_male_hungarian' | 'andrea_loco_male_portuguese' | 'ruhaan_male_hindi' | 'carlos_male_' | 'mathias_male_portuguese' | 'navya_voice_3_female_unknown' | 'james_gao_male_chinese' | 'mia_female_' | 'vira_female_ukrainian' | 'araj_male_' | 'archie_male_japanese' | 'violante_female_' | 'tech_podcast_aesthetic_voice_1_unknown_unknown' | 'sinnbad_male_hindi' | 'ly_hai_male_vietnamese' | 'vihan_a_male_hindi' | 'camille_martin_female_french' | 'dynamic_dev_male_hindi' | 'manoel_dias_cotafcil_male_portuguese' | 'phil_male_german' | 'leila_voice_3_female_unknown' | 'vibrant_viktor_male_german' | 'norman_male_' | 'serge_de_beer_male_dutch_5c2254' | 'seor_fernando_male_spanish' | 'tom_male_' | 'audrey_female_french_5d078a' | 'leonie_female_german_5d2520' | 'david_martin_male_spanish_5d2964' | 'riya_rao_female_hindi_5d2fe6' | 'beth_female_unknown' | 'efrayn_male_spanish_5eb6da' | 'hale_male_italian' | 'dmitry_male_russian' | 'lively_laura_friendly_female_spanish' | 'tomasz_friendly_male_polish' | 'matt_male_' | 'rumi_female_' | 'tranquil_tulin_female_turkish' | 'hakeem_hassan_male_arabic' | 'anika_mehra_female_hindi' | 'raju_male_hindi' | 'narrator_mateo_male_spanish' | 'tim_male_unknown' | 'adriano_male_portuguese' | 'gravitas_giovanni_male_italian' | 'carmelo_la_rosa_male_italian' | 'bold_kasia_female_polish' | 'danish_khan_male_japanese' | 'mathias_male_danish' | 'agustin_male_spanish' | 'trung_caha_male_vietnamese' | 'marcotrox_male_italian' | 'hushed_hiba_friendly_female_arabic' | 'morgan_female_' | 'thunderblade_male_french' | 'vivian_voice_1_female_unknown' | 'anika_female_hindi' | 'vivaan_mehta_female_hindi' | 'david_male_' | 'zane_hype_male_spanish' | 'felix_male_german' | 'adele_female_' | 'francis_male_' | 'viraj_male_hindi' | 'arjuna_male_indonesian' | 'jase_male_unknown' | 'niraj_male_hindi_d86b65' | 'bruce_male_' | 'bastiaan_male_dutch' | 'scholarly_sergio_male_spanish' | 'otto_male_german_da4db4' | 'string_voice_2_male_unknown' | 'efrayn_male_spanish_db19b5' | 'jin_female_' | 'lucrezia_voice_3_female_unknown' | 'mc_the_hao_male_vietnamese' | 'ranbir_m_male_hindi_de3de3' | 'gentle_greta_excited_female_german' | 'humanis_voice_1_female_unknown' | 'karo_yang_male_chinese' | 'lehka_modulated_female_hindi' | 'morioki_female_japanese' | 'christian_brison_male_dutch' | 'doga_male_turkish' | 'hushed_horatiu_male_romanian' | 'bob_voice_1_unknown_chinese' | 'bram_meijer_male_dutch' | 'mc_khnh_ly_female_vietnamese' | 'luk_balcer_male_dutch' | 'mathieu_male_french' | 'david_martin_male_spanish_e14c56' | 'linda_fiore_female_italian_ff6084' | 'gala_female_' | 'amy_voice_1_female_en' | 'tai_voice_1_male_thai' | 'toolseeker_voice_1_unknown_unknown' | 'lobna_voice_1_unknown_arabic' | 'mia_starset_female_norwegian' | 'william_shanks_male_spanish' | 'jora_slobod_male_romanian' | 'narrator_mateo_excited_male_spanish' | 'son_tran_male_vietnamese' | 'bold_kasia_excited_female_polish' | 'marc_aurle_male_french' | 'tuba_female_' | 'ghizlane_female_arabic' | 'bradford_male_portuguese' | 'charles_pestel_male_french' | 'moncellence_male_arabic' | 'w_clint_oxley_male_german' | 'peter_male_dutch' | 'ava_female_german' | 'lax_male_portuguese' | 'breezy_bagus_male_indonesian' | 'eric_sijbesma_male_dutch_0842b1' | 'kuya_chris_cruz_male_filipino' | 'leon_stern_male_german_0932ba' | 'otto_male_german_0971fe' | 'leonardo_male_' | 'luminous_laksh_male_hindi' | 'riya_mehta_female_hindi' | 'tiya_maria_makuwento_female_filipino' | 'aaron_male_italian' | 'pedro_lima_serious_male_portuguese' | 'ana_carvalho_female_portuguese' | 'hushed_hiba_excited_female_arabic' | 'steadfast_stefan_male_german' | 'sofia_brazil_friendly_female_portuguese' | 'jhenny_antiques_female_spanish' | 'chris_basetta_male_italian_101a52' | 'navya_voice_2_female_unknown' | 'nichalia_schwartz_female_german' | 'vibrant_victor_male_spanish' | 'deep_dieter_male_german' | 'nicolas_petit_male_french' | 'louis_boutin_male_french' | 'dash_voice_3_male_unknown' | 'pawel_male_polish' | 'news_host_voice_3_female_unknown' | 'mark_male_spanish' | 'leonie_female_german_148b50' | 'yuri_male_portuguese' | 'gnther_goodnight_male_german' | 'madeline_female_' | 'andi_male_indonesian' | 'reserved_rainer_male_german' | 'dodong_macoy_male_filipino' | 'leila_voice_2_female_unknown' | 'juan_carlos_male_spanish_17852e' | 'nicolas_male_french_179359' | 'mamicha_female_french' | 'judith_female_' | 'sanna_hartfield_female_swedish_1a4256' | 'liam_voice_1_unknown_unknown' | 'diana_female_' | 'hansc_male_dutch_3060fb' | 'roy_male_dutch' | 'anika_female_italian' | 'storyteller_satya_male_hindi' | 'bollywood_priyanka_female_hindi' | 'caroline_female_' | 'adam_male_czech' | 'bold_kasia_friendly_female_polish' | 'floyd_male_' | 'hanka_female_czech' | 'mahaputra_male_indonesian' | 'niraj_male_hindi_361c2d' | 'tomasz_male_polish' | 'loulou_female_french' | 'piper_female_' | 'cabalen_jeffrey_male_filipino' | 'anya_female_russian' | 'sofa_female_' | 'shaun_male_' | 'uno_voice_2_male_unknown' | 'heinrich_bass_serious_male_german' | 'hope_female_spanish' | 'carlos_claro_broadcaster_male_spanish' | 'luca_sabia_female_spanish' | 'mike_male_en' | 'calm_carlos_male_portuguese' | 'phillip_male_' | 'minhtrung_male_vietnamese' | 'susi_female_german' | 'beata_female_japanese' | 'social_santiago_male_spanish' | 'sam_female_' | 'serena_narrador_excited_female_spanish' | 'fernando_sanz_male_spanish' | 'laya_female_unknown' | 'carla_female_portuguese' | 'carmen_velzquez_female_spanish' | 'calm_siddharth_male_hindi' | 'naveen_male_hindi' | 'kristy_female_' | 'giovanni_rossi_male_italian_436da9' | 'oliver_male_czech' | 'seor_fernando_friendly_male_spanish' | 'quiet_dieter_male_german' | 'sunny_sofia_female_spanish' | 'steadfast_stefan_friendly_male_german' | 'hamid_male_arabic' | 'kamal_male_german' | 'magyar_frfi_male_hungarian' | 'harper_female_french' | 'mark_male_portuguese' | 'peter_male_slovak' | 'alex_nekrasov_male_ukrainian' | 'husky_hctor_male_spanish' | 'ivanna_female_italian' | 'bedtime_bjorn_male_german' | 'otto_mller_male_german' | 'navya_voice_1_female_unknown' | 'derya_female_' | 'kuya_pedro_meditasyon_male_filipino' | 'uploaded_avatar_voice_3_male_unknown' | 'martin_osborne_male_spanish_7d51b5' | 'beata_female_polish' | 'arcadias_male_russian' | 'luca_ortega_female_spanish' | 'christian_plasa_male_german' | 'nisha_kapoor_female_hindi' | 'leo_male_portuguese' | 'commanding_clemens_male_german' | 'ravi_female_hindi' | 'liam_voice_2_unknown_unknown' | 'emre_kadir_male_turkish' | 'eleni_female_greek' | 'manu_male_french' | 'ido_male_dutch' | 'tatiana_martin_female_spanish' | 'leila_voice_1_female_unknown' | 'danny_broadcaster_male_spanish' | 'martin_osborne_male_spanish_835561' | 'deniz_ylmaz_male_turkish' | 'sunny_sahil_male_hindi' | 'calm_cinta_excited_female_indonesian' | 'dominic_male_unknown' | 'russell_male_italian' | 'nirmala_female_hindi' | 'sara_martin_female_portuguese' | 'diego_martinez_broadcaster_male_spanish' | 'lena_fischer_female_german' | 'tech_podcast_aesthetic_voice_2_unknown_unknown' | 'pleasant_petra_female_german' | 'anton_male_ukrainian' | 'uno_voice_1_male_unknown' | 'cuong_male_vietnamese' | 'charming_ceyda_female_turkish' | 'liam_voice_3_unknown_unknown' | 'serge_de_beer_male_dutch_8ef998' | 'anjali_female_german' | 'juan_carlos_male_spanish_8f2c47' | 'koen_male_dutch' | 'pierre_narrateur_male_french' | 'uno_voice_3_male_unknown' | 'kyoko_female_japanese' | 'uploaded_avatar_voice_1_male_unknown' | 'kiko_hdz_male_spanish' | 'ben_male_' | 'huynhduong_male_vietnamese' | 'manu_male_hindi_93f070' | 'marcus_male__93f7f2' | 'news_host_voice_1_female_unknown' | 'ethan_male_' | 'sofia_brazil_female_portuguese' | 'santa_male_' | 'jhenny_female_japanese' | 'takumi_warm_male_japanese' | 'cristiano_friendly_male_portuguese' | 'ricardo_calm_male_portuguese' | 'aditi_calm_female_hindi' | 'camila_friendly_female_portuguese' | 'astrid_friendly_female_swedish' | 'arlet_natural_female_catalan' | 'ines_friendly_female_portuguese' | 'elin_warm_female_swedish' | 'mads_natural_male_danish' | 'naja_natural_female_danish' | 'aalia_natural_female_bangla' | 'jaidev_professional_male_hindi' | 'marcus_natural_male_swedish' | 'abhijit_natural_male_bangla' | 'aruna_natural_female_hindi' | 'fabian_male_german' | 'nathan_male_filipino' | 'luningnig_female_filipino' | 'bhavin_newscaster_male_hindi' | 'leon_male_german' | 'hemlata_natural_female_hindi' | 'lucia_friendly_female_spanish' | 'adriana_natural_female_portuguese' | 'paulo_natural_male_portuguese' | 'hugo_friendly_male_swedish' | 'tilda_natural_female_swedish' | 'roland_natural_male_swedish' | 'alicia_natural_female_swedish' | 'von_friendly_male_swedish' | 'norain_natural_male_malay' | 'adi_natural_male_indonesian' | 'razif_natural_male_malay' | 'miriam_natural_female_hebrew' | 'tomass_natural_male_latvian' | 'norazila_natural_female_malay' | 'ruth_calm_female_hebrew' | 'intan_natural_female_malay' | 'citra_warm_female_indonesian' | 'somsak_gently_female_thai' | 'nhung_gently_female_vietnamese' | 'sarah_natural_female_hebrew' | 'slamet_natural_male_indonesian' | 'aiman_natural_male_malay' | 'julia_warm_female_spanish' | 'claudia_natural_female_catalan' | 'storm_kindly_female_vietnamese' | 'mia_professional_female_spanish' | 'chau_natural_female_vietnamese' | 'murat_male_turkish' | 'amir_natural_male_malay' | 'mateo_warm_male_spanish' | 'avigail_calm_female_hebrew' | 'aharon_calm_male_hebrew' | 'isaac_natural_male_hebrew' | 'ratna_warm_female_indonesian' | 'isaiah_serious_male_hebrew' | 'mustafa_male_turkish' | 'fatma_female_turkish' | 'aryeh_natural_male_hebrew' | 'hugo_newscaster_male_spanish' | 'dung_excited_male_vietnamese' | 'sofia_calm_female_spanish' | 'maria_serious_female_spanish' | 'ernestine_natural_male_dutch' | 'ernie_friendly_male_dutch' | 'gerard_natural_male_dutch' | 'harriet_natural_female_dutch' | 'hanna_natural_female_dutch' | 'rita_natural_female_swedish' | 'onyx_male_multilingual' | 'coral_female_multilingual' | 'nova_female_multilingual' | 'alloy_male_' | 'echo_male_' | 'ash_male_' | 'shimmer_female_multilingual' | 'sage_female_' | 'xiaoxin_professional_female_chinese' | 'brenda_professional_female_portuguese' | 'fatima_professional_female_arabic' | 'amal_natural_female_arabic' | 'salma_friendly_female_arabic' | 'dario_natural_male_spanish' | 'honza_professional_male_czech' | 'leonas_natural_male_lithuanian' | 'keita_newscaster_male_japanese' | 'jamal_newscaster_male_arabic' | 'gagan_natural_male_kannada' | 'omar_calm_male_arabic' | 'saleh_professional_male_arabic' | 'amala_warm_female_german' | 'pradeep_newscaster_male_bangla' | 'himari_natural_female_japanese' | 'blessica_natural_female_filipino' | 'fahed_calm_male_arabic' | 'sana_professional_female_arabic' | 'ahmet_male_turkish' | 'gadis_natural_female_indonesian' | 'colette_newscaster_female_dutch' | 'athina_natural_female_greek' | 'agnieszka_professional_female_polish' | 'zariyah_professional_female_arabic' | 'marek_natural_male_polish' | 'amina_newscaster_female_arabic' | 'taim_natural_male_arabic' | 'avril_natural_male_hebrew' | 'angelo_natural_male_filipino' | 'estrella_natural_female_spanish' | 'sapna_natural_female_kannada' | 'dmitry_professional_male_russian' | 'ingrid_natural_female_german' | 'ona_natural_female_lithuanian' | 'hila_natural_female_hebrew' | 'alain_professional_male_french' | 'shruti_female_telugu' | 'nestoras_natural_male_greek' | 'ardi_natural_male_indonesian' | 'amany_warm_female_arabic' | 'hamdan_natural_male_arabic' | 'ralf_professional_male_german' | 'iman_professional_female_arabic' | 'maryam_natural_female_arabic' | 'antonio_natural_male_portuguese' | 'moaz_professional_male_arabic' | 'laith_warm_male_arabic' | 'klarissa_professional_female_german' | 'diego_natural_male_italian' | 'emel_female_turkish' | 'hedi_friendly_male_arabic' | 'noura_natural_female_arabic' | 'denise_friendly_female_french' | 'lukas_natural_male_slovak' | 'mouna_newscaster_female_arabic' | 'ismael_serious_male_arabic' | 'viktoria_natural_female_slovak' | 'shakir_professional_male_arabic' | 'nabanita_natural_female_bangla' | 'gabriella_natural_female_italian' | 'vlasta_natural_female_czech' | 'yunyang_professional_male_chinese' | 'tamas_natural_male_hungarian' | 'hoai_natural_female_vietnamese' | 'mohan_male_telugu' | 'injoon_natural_male_korean' | 'hamed_natural_male_arabic' | 'rana_natural_female_arabic' | 'kalina_professional_female_bulgarian' | 'ali_newscaster_male_arabic' | 'bassel_friendly_male_arabic' | 'borislav_professional_male_bulgarian' | 'laila_friendly_female_arabic' | 'zofia_natural_female_polish' | 'dariya_professional_female_russian' | 'sunhi_natural_female_korean' | 'namminh_natural_male_vietnamese' | 'noemi_natural_female_hungarian' | 'joana_natural_female_catalan' | 'reem_friendly_female_arabic' | 'yunjhe_natural_male_chinese' | 'sakura_cheerful_female_japanese' | 'sylvie_professional_female_french' | 'elsa_cheerful_female_italian' | 'fernanda_natural_female_portuguese' | 'hiumaan_natural_female_chinese' | 'jonas_friendly_male_german' | 'dalia_friendly_female_spanish' | 'antoine_natural_male_french' | 'jorge_professional_male_spanish' | 'swara_friendly_female_hindi' | 'duarte_natural_male_portuguese' | 'donato_natural_male_portuguese' | 'leni_friendly_female_german' | 'wanlung_natural_male_chinese' | 'hsiaochen_friendly_female_chinese' | 'lorenzo_natural_male_spanish' | 'madhur_natural_male_hindi' | 'jan_natural_male_german' | 'ariane_natural_female_french' | 'fabrice_friendly_male_french' | 'catalina_warm_female_spanish' | 'gerard_professional_male_french' | 'elke_warm_female_german' | 'charline_natural_female_french' | 'paloma_natural_female_spanish' | 'kasper_newscaster_male_german' | 'xiaoshuang_cheerful_female_chinese' | 'maria_natural_female_portuguese' | 'alonso_professional_male_spanish' | 'xiaoxuan_serious_female_chinese' | 'celeste_professional_female_french' | 'yunye_calm_male_chinese' | 'xiaowen_cheerful_female_chinese' | 'louisa_natural_female_german' | 'elza_warm_female_portuguese' | 'yves_newscaster_male_french' | 'marcelo_warm_male_spanish' | 'hsiaoyu_natural_female_chinese' | 'klaus_natural_male_german' | 'henri_natural_male_french' | 'elena_natural_female_spanish' | 'killian_professional_male_german' | 'maja_newscaster_female_german' | 'tomas_natural_male_spanish' | 'fabio_newscaster_male_portuguese' | 'brigitte_natural_female_french' | 'humberto_professional_male_portuguese' | 'yvette_warm_female_french' | 'qiujing_warm_female_chinese' | 'alvaro_natural_male_spanish' | 'yunxi_friendly_male_chinese' | 'francisca_cheerful_female_portuguese' | 'salome_natural_female_spanish' | 'claude_friendly_male_french' | 'josephine_calm_female_french' | 'tanja_serious_female_german' | 'gunter_calm_male_german' | 'gonzalo_natural_male_spanish' | 'xiaomeng_warm_female_chinese' | 'gisela_natural_female_german' | 'xiaoyan_newscaster_female_chinese' | 'maurice_professional_male_french' | 'bernd_natural_male_german' | 'coralie_natural_female_french' | 'jerome_professional_male_french' | 'elvira_natural_female_spanish' | 'eloise_natural_female_french' | 'arnaud_professional_male_dutch' | 'dena_natural_female_dutch' | 'maarten_natural_male_dutch' | 'raquel_warm_female_portuguese' | 'sofia_cheerful_female_spanish' | 'osman_natural_male_malay' | 'yasmin_natural_female_malay' | 'xiaomo_friendly_female_chinese' | 'xiaocheng_natural_female_chinese' | 'xiaohan_peaceful_female_chinese' | 'xiaorui_cheerful_female_chinese' | 'hiugaai_natural_female_chinese' | 'jean_friendly_male_french' | 'sofie_natural_female_swedish' | 'manohar_natural_male_marathi' | 'sameera_natural_male_sinhala' | 'niranjan_natural_male_gujarati' | 'pernille_natural_female_norwegian' | 'marta_natural_female_spanish' | 'enric_natural_male_catalan' | 'salman_natural_male_urdu' | 'elias_natural_male_spanish' | 'nils_affinity_male_latvian' | 'polina_professional_female_ukrainian' | 'eka_natural_female_georgian' | 'anu_natural_female_estonian' | 'thilini_natural_female_sinhala' | 'alba_natural_female_catalan' | 'rehema_natural_female_kiswahili' | 'valluvar_natural_male_tamil' | 'alina_natural_female_romanian' | 'gabrijela_calm_female_croatian' | 'iselin_natural_female_norwegian' | 'gul_natural_female_urdu' | 'selma_natural_female_finnish' | 'niwat_natural_male_thai' | 'arnau_natural_male_spanish' | 'ostap_professional_male_ukrainian' | 'valentina_natural_female_spanish' | 'hemkala_natural_female_nepali' | 'noora_natural_female_finnish' | 'sagar_natural_male_nepali' | 'laia_friendly_female_spanish' | 'aarohi_natural_female_marathi' | 'kert_natural_male_estonian' | 'asad_natural_male_urdu' | 'dilara_female_persian' | 'jeppe_natural_male_danish' | 'emil_natural_male_romanian' | 'vera_friendly_female_spanish' | 'paola_cheerful_female_spanish' | 'achara_friendly_female_thai' | 'pallavi_natural_female_tamil' | 'srecko_natural_male_croatian' | 'mattias_natural_male_swedish' | 'christel_natural_female_danish' | 'dhwani_natural_female_gujarati' | 'finn_natural_male_norwegian' | 'farid_male_persian' | 'everita_gently_female_latvian' | 'irene_natural_female_spanish' | 'giorgi_natural_male_georgian' | 'harri_natural_male_finnish' | 'larissa_friendly_female_spanish' | 'premwadee_natural_female_thai' | 'abril_natural_female_spanish' | 'pierina_natural_female_italian' | 'uzma_natural_female_urdu' | 'lorena_natural_female_spanish' | 'benigno_natural_male_italian' | 'daudi_natural_male_kiswahili' | 'daran_outside_sitting_2_male_multilingual' | 'lukas_in_car_male_multilingual' | 'lea_in_car_female_multilingual' | 'lea_on_balcony_female_multilingual' | 'lea_in_car_2_female_multilingual' | 'lucas_inside_black_hoodie_male_multilingual' | 'daran_in_car_male_multilingual' | 'daran_inside_booth_male_multilingual_fe5b9e' | 'lea_inside_sitting_female_multilingual' | 'lea_inside_female_multilingual' | 'daran_outside_sitting_male_multilingual' | 'gail_inside_standing_female_multilingual' | 'lucas_outside_at_cafe_male_multilingual' | 'daran_inside_2_with_mic_male_multilingual' | 'gail_outside_walking_female_multilingual' | 'lea_outside_walking_female_multilingual_c4be40' | 'daran_inside_booth_male_multilingual_3833c2' | 'gail_in_car_female_multilingual' | 'daran_outside_walking_male_multilingual' | 'tim_outside_sitting_male_multilingual' | 'lea_outside_walking_female_multilingual_1753e5' | 'lea_inside_sitting_down_female_multilingual' | 'paul_broadcaster_male_multilingual' | 'paul_soothing_male_multilingual' | 'theo_soothing_male_multilingual' | 'ceecee_serious_female_multilingual' | 'rex_soothing_male_multilingual' | 'melissa_friendly_female_multilingual' | 'ceecee_soothing_female_multilingual' | 'ceecee_excited_female_multilingual' | 'rex_friendly_male_multilingual' | 'melissa_broadcaster_female_multilingual' | 'rex_broadcaster_male_multilingual' | 'melissa_serious_female_multilingual' | 'melissa_excited_female_multilingual' | 'elizabeth_excited_female_multilingual' | 'rex_excited_male_multilingual' | 'elizabeth_broadcaster_female_multilingual' | 'christine_serious_female_multilingual' | 'elizabeth_friendly_female_multilingual' | 'paul_serious_male_multilingual' | 'theo_friendly_male_multilingual' | 'paul_friendly_male_multilingual' | 'theo_serious_male_multilingual' | 'theo_broadcaster_male_multilingual' | 'christine_friendly_female_multilingual' | 'melissa_soothing_female_multilingual' | 'ceecee_broadcaster_female_multilingual' | 'paul_excited_male_multilingual' | 'christine_broadcaster_female_multilingual' | 'rex_serious_male_multilingual' | 'christine_soothing_female_multilingual' | 'ceecee_friendly_female_multilingual' | 'elizabeth_serious_female_multilingual' | 'christine_excited_female_multilingual' | 'theo_excited_male_multilingual' | 'elizabeth_soothing_female_multilingual' | undefined
+  /** Language code for speech generation. */
+  language?: 'af-ZA' | 'sq-AL' | 'am-ET' | 'ar' | 'ar-DZ' | 'ar-BH' | 'ar-EG' | 'ar-IQ' | 'ar-JO' | 'ar-KW' | 'ar-LB' | 'ar-LY' | 'ar-MA' | 'ar-OM' | 'ar-QA' | 'ar-SA' | 'ar-SY' | 'ar-TN' | 'ar-AE' | 'ar-001' | 'ar-YE' | 'hy-AM' | 'az-AZ' | 'bn-BD' | 'eu-ES' | 'be-BY' | 'bn-IN' | 'bs-BA' | 'bg' | 'bg-BG' | 'my-MM' | 'ca-ES' | 'zh' | 'zh-HK' | 'zh-CN-shandong' | 'zh-CN' | 'zh-CN-liaoning' | 'zh-CN-sichuan' | 'zh-TW' | 'wuu-CN' | 'zh-CN-henan' | 'zh-CN-shaanxi' | 'hr' | 'hr-HR' | 'cs' | 'cs-CZ' | 'da' | 'da-DK' | 'nl' | 'nl-BE' | 'nl-NL' | 'en' | 'en-AU' | 'en-CA' | 'en-HK' | 'en-IN' | 'en-IE' | 'en-KE' | 'en-NZ' | 'en-NG' | 'en-PH' | 'en-SG' | 'en-ZA' | 'en-TZ' | 'en-GB' | 'en-US' | 'et-EE' | 'fil' | 'ceb-PH' | 'fil-PH' | 'fi' | 'fi-FI' | 'fr' | 'fr-BE' | 'fr-CA' | 'fr-FR' | 'fr-CH' | 'gl-ES' | 'ka-GE' | 'de' | 'de-AT' | 'de-DE' | 'de-CH' | 'el' | 'el-GR' | 'gu-IN' | 'ht-HT' | 'he-IL' | 'hi' | 'hi-IN' | 'hu-HU' | 'is-IS' | 'id' | 'id-ID' | 'ga-IE' | 'it' | 'it-IT' | 'ja' | 'ja-JP' | 'jv-ID' | 'kn-IN' | 'kk-KZ' | 'km-KH' | 'ko' | 'ko-KR' | 'lo-LA' | 'la-VA' | 'lv-LV' | 'lt-LT' | 'lb-LU' | 'mk-MK' | 'mg-MG' | 'ms' | 'ms-MY' | 'ml-IN' | 'mt-MT' | 'mr-IN' | 'mn-MN' | 'ne-NP' | 'nb-NO' | 'nn-NO' | 'or-IN' | 'ps-AF' | 'fa-IR' | 'pl' | 'pl-PL' | 'pt' | 'pt-BR' | 'pt-PT' | 'pa-IN' | 'ro' | 'ro-RO' | 'ru' | 'ru-RU' | 'sr-LATN-RS' | 'si-LK' | 'sk' | 'sk-SK' | 'sl-SI' | 'so-SO' | 'es' | 'es-AR' | 'es-BO' | 'es-CL' | 'es-CO' | 'es-CR' | 'es-CU' | 'es-DO' | 'es-EC' | 'es-SV' | 'es-GQ' | 'es-GT' | 'es-HN' | 'es-419' | 'es-MX' | 'es-NI' | 'es-PA' | 'es-PY' | 'es-PE' | 'es-PR' | 'es-ES' | 'es-US' | 'es-UY' | 'es-VE' | 'su-ID' | 'sw-KE' | 'sw-TZ' | 'sv' | 'sv-SE' | 'ta' | 'ta-IN' | 'ta-MY' | 'ta-SG' | 'ta-LK' | 'te-IN' | 'th-TH' | 'tr' | 'tr-TR' | 'uk' | 'uk-UA' | 'ur-IN' | 'ur-PK' | 'uz-UZ' | 'vi-VN' | 'cy-GB' | 'zu-ZA' | undefined
+  /** Volume level of the generated speech. */
+  volume?: number | undefined
+  /** Playback speed of the generated speech. */
+  speed?: number | undefined
+  /** Pitch adjustment for the voice. */
+  pitch?: number | undefined
+} | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Hex color code for solid background (e.g. #ff0000). */
+  backgroundColor?: string | undefined
+  /** Enable captions. When true, returns a sidecar SRT file and burns captions into the rendered video. */
+  caption?: boolean | undefined
+  /** How the avatar is scaled to the output canvas. When omitted, the server picks the best option based on source and canvas orientations. */
+  fit?: 'cover' | 'contain' | undefined
+  /** Amount of gesture and facial motion. `positivePrompt` overrides it where they overlap. */
+  motionExpressiveness?: 'default' | 'less' | undefined
+  /** Remove the avatar background. Video avatars must be trained with matting enabled. */
+  removeBackground?: boolean | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'videoInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Video output type. */
+  outputType?: 'URL' | undefined
+  /** File format for the generated video. */
+  outputFormat?: 'MP4' | 'WEBM' | 'MOV' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for video generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Safety checking mode for video generation. */
+  mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -7887,10 +8387,12 @@ export type HeygenVideoAgentParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -7971,10 +8473,12 @@ export type HeygenVideoTranslate10Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -8010,7 +8514,7 @@ export type HeygenVideo10Params = {
   resolution?: '480p' | '768p' | '1080p' | '2k' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). `auto` sets the length from the quoted dialogue in the prompt, at least 8 seconds. */
   duration?: number | 'auto' | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -8041,10 +8545,12 @@ export type HeygenVideo10Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -8229,7 +8735,7 @@ export type Hyper3dRodinGen2Params = {
 } | undefined
   /** Text prompt describing elements to include in the generated output. */
   positivePrompt?: string | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -8322,8 +8828,10 @@ export type Ideogram2aParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -8400,8 +8908,10 @@ export type Ideogram2aRemixParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -8471,8 +8981,10 @@ export type Ideogram20Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -8547,8 +9059,10 @@ export type Ideogram20RemixParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -8589,7 +9103,7 @@ export type Ideogram45Params = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -8624,8 +9138,10 @@ export type Ideogram45Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -8664,7 +9180,7 @@ export type Ideogram45PreciseEditParams = {
 }
   /** Text prompt describing elements to include in the generated output. */
   positivePrompt: string
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -8699,8 +9215,162 @@ export type Ideogram45PreciseEditParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+  /** Model-specific advanced configuration options. */
+  advancedFeatures?: {
+  /** Watermark configuration. */
+  watermark?: {
+  /** Watermark text. */
+  text?: string | undefined
+  /** Watermark image (UUID, URL, Data URI, or Base64). */
+  image?: string | undefined
+  /** Watermark position. */
+  displayPosition?: 'top-left' | 'top-center' | 'top-right' | 'center-left' | 'center-center' | 'center-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' | 'tiled' | undefined
+  /** Watermark opacity. */
+  opacity?: number | undefined
+  /** Text color in hex format. */
+  fontColor?: string | undefined
+  /** Background color in hex format. */
+  bgColor?: string | undefined
+} | undefined
+} | undefined
+}
+
+/**
+ * Params for `ideogram:4.6@0`.
+ */
+export type Ideogram46Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'ideogram:4.6@0'
+  /** Input assets for the task. */
+  inputs?: {
+  /** List of reference images (UUID, URL, Data URI, or Base64). The first image is the source to edit, the rest guide the edit. */
+  referenceImages?: readonly string[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. */
+  positivePrompt: string
+  /** Width of the generated media in pixels. */
+  width?: number | undefined
+  /** Height of the generated media in pixels. */
+  height?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
+  seed?: number | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Background of the generated image. */
+  background?: 'transparent' | 'opaque' | undefined
+  /** Automatic prompt enhancement. */
+  magicPrompt?: 'auto' | 'on' | 'off' | undefined
+  /** Rendering quality. */
+  quality?: 'very_low' | 'low' | 'medium' | 'high' | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'imageInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Image output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated image. */
+  outputFormat?: 'JPG' | 'PNG' | 'WEBP' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for image generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+  /** Model-specific advanced configuration options. */
+  advancedFeatures?: {
+  /** Watermark configuration. */
+  watermark?: {
+  /** Watermark text. */
+  text?: string | undefined
+  /** Watermark image (UUID, URL, Data URI, or Base64). */
+  image?: string | undefined
+  /** Watermark position. */
+  displayPosition?: 'top-left' | 'top-center' | 'top-right' | 'center-left' | 'center-center' | 'center-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' | 'tiled' | undefined
+  /** Watermark opacity. */
+  opacity?: number | undefined
+  /** Text color in hex format. */
+  fontColor?: string | undefined
+  /** Background color in hex format. */
+  bgColor?: string | undefined
+} | undefined
+} | undefined
+}
+
+/**
+ * Params for `ideogram:4.6@precise-edit`.
+ */
+export type Ideogram46PreciseEditParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'ideogram:4.6@precise-edit'
+  /** Input assets for the task. */
+  inputs: {
+  /** Image used as a starting point for the generation (UUID, URL, Data URI, or Base64). The output keeps its exact dimensions up to 16,777,216 pixels, or 4,194,304 with `settings.quality` `very_low`. A larger source comes back scaled down unless `settings.editRegion` is a box. */
+  seedImage: string
+  /** Image used to specify which areas of the input image should be edited (UUID, URL, Data URI, or Base64). White marks the area to edit, black is preserved. Must match the dimensions of `inputs.seedImage`. With a box in `settings.editRegion`, the white area must sit inside the box. */
+  maskImage?: string | undefined
+  /** List of reference images (UUID, URL, Data URI, or Base64). */
+  referenceImages?: readonly string[] | undefined
+}
+  /** Text prompt describing elements to include in the generated output. */
+  positivePrompt: string
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
+  seed?: number | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Region of `inputs.seedImage` sent to the model. */
+  editRegion?: 'auto' | 'none' | readonly number[] | undefined
+  /** Rendering quality. */
+  quality?: 'very_low' | 'low' | 'medium' | 'high' | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'imageInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Image output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated image. */
+  outputFormat?: 'JPG' | 'PNG' | 'WEBP' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for image generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -8807,8 +9477,10 @@ export type Ideogram40Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -8846,7 +9518,7 @@ export type Ideogram30Params = {
   height: number
   /** Factor by which to upscale the generated image. A value of 2 doubles width and height. */
   upscaleFactor?: 1 | 2 | 4 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -8890,8 +9562,10 @@ export type Ideogram30Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -8974,8 +9648,10 @@ export type Ideogram30RemixParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -9054,8 +9730,10 @@ export type Ideogram30EditParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -9128,8 +9806,10 @@ export type Ideogram30ReframeParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -9200,8 +9880,10 @@ export type Ideogram30ReplaceBackgroundParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -9237,7 +9919,7 @@ export type Ideogram40qParams = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Guidance scale representing how closely the output will resemble the prompt. Higher values produce results more aligned with the prompt. */
   CFGScale?: number | undefined
@@ -9319,8 +10001,10 @@ export type Ideogram40qParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -9392,8 +10076,10 @@ export type Ideogram40RemixParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -9428,7 +10114,7 @@ export type IdeogramLayerizeTextParams = {
 }
   /** Text description of the image. When omitted, one is generated from the image. */
   positivePrompt?: string | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Identifier for the type of task being performed. */
   taskType?: 'imageInference' | undefined
@@ -9454,8 +10140,10 @@ export type IdeogramLayerizeTextParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -9490,7 +10178,7 @@ export type IdeogramObjectRemoverParams = {
   /** Image used to specify which areas of the input image should be edited (UUID, URL, Data URI, or Base64). White marks the area to edit, black is preserved. */
   mask: string
 }
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Identifier for the type of task being performed. */
   taskType?: 'imageInference' | undefined
@@ -9516,8 +10204,10 @@ export type IdeogramObjectRemoverParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -9825,10 +10515,12 @@ export type Klingai25TurboStandardParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -9884,10 +10576,12 @@ export type Klingai25TurboProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -9938,10 +10632,12 @@ export type KlingaiLipSyncParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -9984,10 +10680,12 @@ export type KlingaiAvatar20ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -10030,10 +10728,12 @@ export type KlingaiAvatar20StandardParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -10080,8 +10780,104 @@ export type KlingaiImage30Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+  /** Model-specific advanced configuration options. */
+  advancedFeatures?: {
+  /** Watermark configuration. */
+  watermark?: {
+  /** Watermark text. */
+  text?: string | undefined
+  /** Watermark image (UUID, URL, Data URI, or Base64). */
+  image?: string | undefined
+  /** Watermark position. */
+  displayPosition?: 'top-left' | 'top-center' | 'top-right' | 'center-left' | 'center-center' | 'center-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' | 'tiled' | undefined
+  /** Watermark opacity. */
+  opacity?: number | undefined
+  /** Text color in hex format. */
+  fontColor?: string | undefined
+  /** Background color in hex format. */
+  bgColor?: string | undefined
+} | undefined
+} | undefined
+}
+
+/**
+ * Params for `klingai:kling-image@4.0`.
+ */
+export type KlingaiImage40Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'klingai:kling-image@4.0'
+  /** Input assets for the task. */
+  inputs?: {
+  /** List of reference images (UUID, URL, Data URI, or Base64). */
+  referenceImages?: readonly string[] | undefined
+  /** Reusable asset elements for image generation. Each element is built from images (UUID, URL, Data URI, or Base64) that are saved for reuse. Reference elements in the prompt using `<<<element_1>>>`, `<<<element_2>>>`, etc. in order. */
+  elements?: readonly ({
+  /** Unique identifier for this element. Use to create a new element or reference a previously created one. */
+  id: string
+  /** Description of the element. */
+  description?: string | undefined
+  /** Frontal reference image for the element. Required when using image-based elements. */
+  frontalImage?: string | undefined
+  /** Reference images for the element. Up to 3 images. Requires frontalImage. */
+  images?: readonly string[] | undefined
+  /** Classification tags for the element. */
+  tags?: readonly ('Animal' | 'Character' | 'Hottest' | 'Item' | 'Costume' | 'Scene' | 'Effect' | 'Others')[] | undefined
+})[] | undefined
+  /** Image whose visual and layout style the page takes (UUID, URL, Data URI, or Base64). */
+  styleImage?: string | undefined
+  /** Image of the subject the page keeps as it appears and is designed around (UUID, URL, Data URI, or Base64). */
+  subjectImage?: string | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. Reference images are referenced as `<<<image_1>>>` and elements as `<<<element_1>>>`, numbered in order. Must satisfy `E / 50000 + N / 21000 <= 1`, `E / 10000 + N / 4200 <= 1` with 8 to 10 reference images and elements combined, or `E / 166000 + N / 71000 <= 1` with `settings.pageType`, where `N` counts the non-ASCII characters and `E` the rest. */
+  positivePrompt: string
+  /** Width of the generated media in pixels. */
+  width?: number | undefined
+  /** Height of the generated media in pixels. */
+  height?: number | undefined
+  /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. Without reference images, the model picks the aspect ratio from the prompt. */
+  resolution?: '1K' | '2K' | '4K' | '8K' | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Length of the product page, in content sections. */
+  pageLength?: 'short' | 'medium' | 'long' | undefined
+  /** Long-form page design, returned as one tall image whose size the model picks. */
+  pageType?: 'ecommerce' | 'webpage' | undefined
+  /** Number of images in an image series. The images are planned together, keep subjects and style consistent, and are returned in series order. */
+  seriesLength?: number | 'auto' | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'imageInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Image output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated image. */
+  outputFormat?: 'JPG' | 'PNG' | 'WEBP' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for image generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -10146,8 +10942,10 @@ export type KlingaiImageO1Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -10210,8 +11008,10 @@ export type KlingaiImageO3Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -10301,10 +11101,12 @@ export type KlingaiVideo26ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -10357,10 +11159,12 @@ export type KlingaiVideo26StandardParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -10448,10 +11252,12 @@ export type KlingaiVideo304kParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -10547,10 +11353,12 @@ export type KlingaiVideo30ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -10646,10 +11454,12 @@ export type KlingaiVideo30StandardParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -10705,10 +11515,12 @@ export type KlingaiVideo30TurboParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -10758,9 +11570,14 @@ export type KlingaiVideo40Params = {
   /** Height of the generated media in pixels. */
   height?: number | undefined
   /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
-  resolution?: '720p' | '1080p' | undefined
+  resolution?: '720p' | '1080p' | '4k' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Dynamic range of the output video. */
+  dynamicRange?: 'sdr' | 'hdr' | undefined
+} | undefined
   /** Identifier for the type of task being performed. */
   taskType?: 'videoInference' | undefined
   /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
@@ -10785,10 +11602,12 @@ export type KlingaiVideo40Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -10868,10 +11687,12 @@ export type KlingaiVideo40FlashParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -10965,10 +11786,12 @@ export type KlingaiVideo30Omni4kParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -11062,10 +11885,12 @@ export type KlingaiVideo30OmniProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -11159,10 +11984,12 @@ export type KlingaiVideo30OmniStandardParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -11228,10 +12055,12 @@ export type KlingaiVideoO1ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -11297,10 +12126,12 @@ export type KlingaiVideoO1StandardParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -11326,7 +12157,7 @@ export type Krea2LargeParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -11364,8 +12195,10 @@ export type Krea2LargeParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -11409,7 +12242,7 @@ export type Krea2MediumParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -11447,8 +12280,10 @@ export type Krea2MediumParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -11492,7 +12327,7 @@ export type Krea2MediumTurboParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -11530,8 +12365,10 @@ export type Krea2MediumTurboParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -11578,10 +12415,10 @@ export type Krea2RawParams = {
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
   /** Width of the generated media in pixels. */
-  width: number
+  width?: number | undefined
   /** Height of the generated media in pixels. */
-  height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  height?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Optimization level. */
   acceleration?: 'none' | 'low' | 'medium' | 'high' | undefined
@@ -11616,8 +12453,10 @@ export type Krea2RawParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -11658,10 +12497,10 @@ export type Krea2TurboParams = {
   /** Text prompt describing elements to include in the generated output. */
   positivePrompt: string
   /** Width of the generated media in pixels. */
-  width: number
+  width?: number | undefined
   /** Height of the generated media in pixels. */
-  height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  height?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -11698,8 +12537,10 @@ export type Krea2TurboParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -11740,7 +12581,7 @@ export type Krea3Params = {
   height?: number | undefined
   /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
   resolution?: '1K' | '2K' | '4K' | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -11788,8 +12629,10 @@ export type Krea3Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -11872,10 +12715,12 @@ export type LightricksLtx2Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -11911,7 +12756,7 @@ export type LightricksLtx23Params = {
   duration?: number | undefined
   /** Frames per second for video generation. Higher values create smoother motion but require more processing time. */
   fps?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -11978,10 +12823,12 @@ export type LightricksLtx23Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -12013,7 +12860,7 @@ export type LightricksLtx23FastParams = {
   duration: number
   /** Frames per second for video generation. Higher values create smoother motion but require more processing time. */
   fps?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Configuration for Low-Rank Adaptation models. */
   lora?: readonly ({
@@ -12053,10 +12900,12 @@ export type LightricksLtx23FastParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -12121,10 +12970,12 @@ export type LightricksLtx25FastParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -12189,10 +13040,12 @@ export type LightricksLtx25ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -12288,10 +13141,12 @@ export type LumaRay32Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -12345,8 +13200,10 @@ export type LumaUni1Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -12418,8 +13275,10 @@ export type LumaUni1MaxParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -12569,8 +13428,10 @@ export type MetaMuseImageParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -12607,7 +13468,7 @@ export type MetaSam3dObjectsParams = {
 }
   /** Text prompt describing elements to include in the generated output. */
   positivePrompt: string
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Identifier for the type of task being performed. */
   taskType?: '3dInference' | undefined
@@ -12644,7 +13505,7 @@ export type MicrosoftTrellis2Params = {
   /** 3D model to re-texture (UUID or URL). Skips geometry generation and applies new textures using the reference image. */
   meshFile?: string | undefined
 }
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -12816,10 +13677,12 @@ export type Minimax01Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -12881,10 +13744,12 @@ export type Minimax01DirectorParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -12946,10 +13811,12 @@ export type Minimax01LiveParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -13011,10 +13878,12 @@ export type MinimaxHailuo02Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -13076,10 +13945,12 @@ export type MinimaxHailuo23Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -13141,10 +14012,12 @@ export type MinimaxHailuo23FastParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -13180,7 +14053,7 @@ export type MinimaxH3Params = {
   resolution?: '768p' | '1440p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -13211,10 +14084,12 @@ export type MinimaxH3Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -13250,7 +14125,7 @@ export type MinimaxH3FastParams = {
   resolution?: '480p' | '768p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Identifier for the type of task being performed. */
   taskType?: 'videoInference' | undefined
@@ -13276,10 +14151,12 @@ export type MinimaxH3FastParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -13315,7 +14192,7 @@ export type MinimaxH3HighspeedParams = {
   resolution?: '480p' | '768p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Identifier for the type of task being performed. */
   taskType?: 'videoInference' | undefined
@@ -13341,10 +14218,12 @@ export type MinimaxH3HighspeedParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -13354,6 +14233,8 @@ export type MinimaxH3HighspeedParams = {
 export type MinimaxH3ImageParams = {
   /** Identifier of the model to use for generation. */
   model: 'minimax:h3@image'
+  /** Include token usage statistics in the response. */
+  includeUsage?: boolean | undefined
   /** Input assets for the task. */
   inputs?: {
   /** List of reference images (UUID, URL, Data URI, or Base64). */
@@ -13396,8 +14277,10 @@ export type MinimaxH3ImageParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -13425,6 +14308,8 @@ export type MinimaxH3ImageParams = {
 export type MinimaxH3ImageHighspeedParams = {
   /** Identifier of the model to use for generation. */
   model: 'minimax:h3@image-highspeed'
+  /** Include token usage statistics in the response. */
+  includeUsage?: boolean | undefined
   /** Input assets for the task. */
   inputs?: {
   /** List of reference images (UUID, URL, Data URI, or Base64). */
@@ -13467,8 +14352,10 @@ export type MinimaxH3ImageHighspeedParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -13522,7 +14409,7 @@ export type MinimaxH3LiteParams = {
   resolution?: '480p' | '768p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Identifier for the type of task being performed. */
   taskType?: 'videoInference' | undefined
@@ -13548,10 +14435,12 @@ export type MinimaxH3LiteParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -13587,7 +14476,7 @@ export type MinimaxH3MaxParams = {
   resolution?: '480p' | '768p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -13618,10 +14507,12 @@ export type MinimaxH3MaxParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -13651,7 +14542,7 @@ export type MinimaxH3MaxTurboParams = {
   resolution?: '480p' | '768p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -13682,135 +14573,13 @@ export type MinimaxH3MaxTurboParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
-}
-
-/**
- * Params for `minimax:m2.7@0`.
- */
-export type MinimaxM27Params = {
-  /** Identifier of the model to use for generation. */
-  model: 'minimax:m2.7@0'
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
-  seed?: number | undefined
-  /** Global inference settings. */
-  settings?: {
-  /** System-level instruction that guides the model's behavior and output style across the entire generation. */
-  systemPrompt?: string | undefined
-  /** Controls randomness in generation. Lower values produce more deterministic outputs, higher values increase variation and creativity. */
-  temperature?: number | undefined
-  /** Nucleus sampling parameter that controls diversity by limiting the probability mass. Lower values make outputs more focused, higher values increase diversity. */
-  topP?: number | undefined
-  /** Maximum number of tokens to generate in the response. */
-  maxTokens?: number | undefined
-} | undefined
-  /** Controls how the model selects which tool to call. Requires tools to be defined. */
-  toolChoice?: {
-  /** Strategy the model uses to decide when and which tools to call. */
-  type: 'auto' | 'any' | 'tool' | 'none'
-  /** Name of the specific tool the model must call. Required when type is `tool`. */
-  name?: string | undefined
-} | undefined
-  /** Tool definitions available for the model to call during generation. */
-  tools?: readonly ({
-  /** Kind of tool to make available to the model. User-defined functions require `name` and `schema`, while built-in tools (`search`, `codeInterpreter`) are executed server-side by the provider. */
-  type: 'function'
-  /** Unique function name. Required for function tools. */
-  name?: string | undefined
-  /** Explanation of what the function does, used by the model to decide when to call it. */
-  description?: string | undefined
-  /** JSON Schema object describing the function's input parameters. */
-  schema?: Record<string, unknown> | undefined
-})[] | undefined
-  /** Identifier for the type of task being performed. */
-  taskType?: 'textInference' | undefined
-  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
-  taskUUID?: string | undefined
-  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
-  webhookURL?: string | undefined
-  /** Include task cost in the response. */
-  includeCost?: boolean | undefined
-  /** Array of chat messages forming the conversation context. The final message must use the user role. */
-  messages: readonly ({
-  /** Role of the message author. */
-  role: 'user' | 'assistant'
-  /** Text content of the message. */
-  content: string
-})[]
-  /** Output format for the generated text. */
-  outputFormat?: 'TEXT' | undefined
-  /** Determines how the API delivers task results. */
-  deliveryMethod?: 'sync' | 'async' | 'stream' | undefined
-  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
-  numberResults?: number | undefined
-  /** Include token usage statistics in the response. */
-  includeUsage?: boolean | undefined
-}
-
-/**
- * Params for `minimax:m2.7@highspeed`.
- */
-export type MinimaxM27HighspeedParams = {
-  /** Identifier of the model to use for generation. */
-  model: 'minimax:m2.7@highspeed'
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
-  seed?: number | undefined
-  /** Global inference settings. */
-  settings?: {
-  /** System-level instruction that guides the model's behavior and output style across the entire generation. */
-  systemPrompt?: string | undefined
-  /** Controls randomness in generation. Lower values produce more deterministic outputs, higher values increase variation and creativity. */
-  temperature?: number | undefined
-  /** Nucleus sampling parameter that controls diversity by limiting the probability mass. Lower values make outputs more focused, higher values increase diversity. */
-  topP?: number | undefined
-  /** Maximum number of tokens to generate in the response. */
-  maxTokens?: number | undefined
-} | undefined
-  /** Controls how the model selects which tool to call. Requires tools to be defined. */
-  toolChoice?: {
-  /** Strategy the model uses to decide when and which tools to call. */
-  type: 'auto' | 'any' | 'tool' | 'none'
-  /** Name of the specific tool the model must call. Required when type is `tool`. */
-  name?: string | undefined
-} | undefined
-  /** Tool definitions available for the model to call during generation. */
-  tools?: readonly ({
-  /** Kind of tool to make available to the model. User-defined functions require `name` and `schema`, while built-in tools (`search`, `codeInterpreter`) are executed server-side by the provider. */
-  type: 'function'
-  /** Unique function name. Required for function tools. */
-  name?: string | undefined
-  /** Explanation of what the function does, used by the model to decide when to call it. */
-  description?: string | undefined
-  /** JSON Schema object describing the function's input parameters. */
-  schema?: Record<string, unknown> | undefined
-})[] | undefined
-  /** Identifier for the type of task being performed. */
-  taskType?: 'textInference' | undefined
-  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
-  taskUUID?: string | undefined
-  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
-  webhookURL?: string | undefined
-  /** Include task cost in the response. */
-  includeCost?: boolean | undefined
-  /** Array of chat messages forming the conversation context. The final message must use the user role. */
-  messages: readonly ({
-  /** Role of the message author. */
-  role: 'user' | 'assistant'
-  /** Text content of the message. */
-  content: string
-})[]
-  /** Output format for the generated text. */
-  outputFormat?: 'TEXT' | undefined
-  /** Determines how the API delivers task results. */
-  deliveryMethod?: 'sync' | 'async' | 'stream' | undefined
-  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
-  numberResults?: number | undefined
-  /** Include token usage statistics in the response. */
-  includeUsage?: boolean | undefined
 }
 
 /**
@@ -13890,7 +14659,7 @@ export type MinimaxMusic26Params = {
   positivePrompt?: string | undefined
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -13945,7 +14714,7 @@ export type MinimaxMusicCoverParams = {
 }
   /** Text prompt describing elements to include in the generated output. */
   positivePrompt: string
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -14051,7 +14820,7 @@ export type MireloSfx15Params = {
   positivePrompt?: string | undefined
   /** Length of the generated audio track in seconds. */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -14086,168 +14855,6 @@ export type MireloSfx15Params = {
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
   sampleRate?: number | undefined
-} | undefined
-}
-
-/**
- * Params for `openai:1@2`.
- */
-export type OpenaiGptImage1MiniParams = {
-  /** Identifier of the model to use for generation. */
-  model: 'openai:1@2'
-  /** Input assets for the task. */
-  inputs?: {
-  /** Image used to specify which areas of the input image should be edited (UUID, URL, Data URI, or Base64). Must have the same width and height as the first reference image. White marks the area to edit, black is preserved. The model treats the mask as guidance rather than a hard boundary, so edits can extend past its shape. With several reference images the mask applies to the first. */
-  maskImage?: string | undefined
-  /** List of reference images (UUID, URL, Data URI, or Base64). */
-  referenceImages?: readonly string[] | undefined
-} | undefined
-  /** Text prompt describing elements to include in the generated output. */
-  positivePrompt: string
-  /** Width of the generated media in pixels. */
-  width: number
-  /** Height of the generated media in pixels. */
-  height: number
-  /** Global inference settings. */
-  settings?: {
-  /** Background handling in generated images. */
-  background?: 'auto' | 'opaque' | 'transparent' | undefined
-} | undefined
-  /** Provider-specific configuration settings. */
-  providerSettings?: {
-  /** Provider-specific settings for OpenAI. */
-  openai?: {
-  /** Content moderation level. */
-  moderation?: 'auto' | 'low' | undefined
-  /** Image quality level. */
-  quality?: 'auto' | 'high' | 'medium' | 'low' | undefined
-} | undefined
-} | undefined
-  /** Identifier for the type of task being performed. */
-  taskType?: 'imageInference' | undefined
-  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
-  taskUUID?: string | undefined
-  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
-  webhookURL?: string | undefined
-  /** Include task cost in the response. */
-  includeCost?: boolean | undefined
-  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
-  numberResults?: number | undefined
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
-  uploadEndpoint?: string | undefined
-  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
-  ttl?: number | undefined
-  /** Image output type. */
-  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
-  /** File format for the generated image. */
-  outputFormat?: 'JPG' | 'PNG' | 'WEBP' | undefined
-  /** Compression quality of the output. Higher values preserve quality but increase file size. */
-  outputQuality?: number | undefined
-  /** Determines how the API delivers task results. */
-  deliveryMethod?: 'sync' | 'async' | undefined
-  /** Content safety checking configuration for image generation. */
-  safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
-  checkContent?: boolean | undefined
-} | undefined
-  /** Model-specific advanced configuration options. */
-  advancedFeatures?: {
-  /** Watermark configuration. */
-  watermark?: {
-  /** Watermark text. */
-  text?: string | undefined
-  /** Watermark image (UUID, URL, Data URI, or Base64). */
-  image?: string | undefined
-  /** Watermark position. */
-  displayPosition?: 'top-left' | 'top-center' | 'top-right' | 'center-left' | 'center-center' | 'center-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' | 'tiled' | undefined
-  /** Watermark opacity. */
-  opacity?: number | undefined
-  /** Text color in hex format. */
-  fontColor?: string | undefined
-  /** Background color in hex format. */
-  bgColor?: string | undefined
-} | undefined
-} | undefined
-}
-
-/**
- * Params for `openai:4@1`.
- */
-export type OpenaiGptImage15Params = {
-  /** Identifier of the model to use for generation. */
-  model: 'openai:4@1'
-  /** Input assets for the task. */
-  inputs?: {
-  /** Image used to specify which areas of the input image should be edited (UUID, URL, Data URI, or Base64). Must have the same width and height as the first reference image. White marks the area to edit, black is preserved. The model treats the mask as guidance rather than a hard boundary, so edits can extend past its shape. With several reference images the mask applies to the first. */
-  maskImage?: string | undefined
-  /** List of reference images (UUID, URL, Data URI, or Base64). */
-  referenceImages?: readonly string[] | undefined
-} | undefined
-  /** Text prompt describing elements to include in the generated output. */
-  positivePrompt: string
-  /** Width of the generated media in pixels. */
-  width?: number | undefined
-  /** Height of the generated media in pixels. */
-  height?: number | undefined
-  /** Global inference settings. */
-  settings?: {
-  /** Background handling in generated images. */
-  background?: 'auto' | 'opaque' | 'transparent' | undefined
-} | undefined
-  /** Provider-specific configuration settings. */
-  providerSettings?: {
-  /** Provider-specific settings for OpenAI. */
-  openai?: {
-  /** Content moderation level. */
-  moderation?: 'auto' | 'low' | undefined
-  /** Image quality level. */
-  quality?: 'auto' | 'high' | 'medium' | 'low' | undefined
-} | undefined
-} | undefined
-  /** Identifier for the type of task being performed. */
-  taskType?: 'imageInference' | undefined
-  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
-  taskUUID?: string | undefined
-  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
-  webhookURL?: string | undefined
-  /** Include task cost in the response. */
-  includeCost?: boolean | undefined
-  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
-  numberResults?: number | undefined
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
-  uploadEndpoint?: string | undefined
-  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
-  ttl?: number | undefined
-  /** Image output type. */
-  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
-  /** File format for the generated image. */
-  outputFormat?: 'JPG' | 'PNG' | 'WEBP' | undefined
-  /** Compression quality of the output. Higher values preserve quality but increase file size. */
-  outputQuality?: number | undefined
-  /** Determines how the API delivers task results. */
-  deliveryMethod?: 'sync' | 'async' | undefined
-  /** Content safety checking configuration for image generation. */
-  safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
-  checkContent?: boolean | undefined
-} | undefined
-  /** Model-specific advanced configuration options. */
-  advancedFeatures?: {
-  /** Watermark configuration. */
-  watermark?: {
-  /** Watermark text. */
-  text?: string | undefined
-  /** Watermark image (UUID, URL, Data URI, or Base64). */
-  image?: string | undefined
-  /** Watermark position. */
-  displayPosition?: 'top-left' | 'top-center' | 'top-right' | 'center-left' | 'center-center' | 'center-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' | 'tiled' | undefined
-  /** Watermark opacity. */
-  opacity?: number | undefined
-  /** Text color in hex format. */
-  fontColor?: string | undefined
-  /** Background color in hex format. */
-  bgColor?: string | undefined
-} | undefined
 } | undefined
 }
 
@@ -14303,8 +14910,10 @@ export type OpenaiGptImage2Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -14332,6 +14941,8 @@ export type OpenaiGptImage2Params = {
 export type OpenaiGptImage25FlareParams = {
   /** Identifier of the model to use for generation. */
   model: 'openai:gpt-image@2.5-flare'
+  /** Include token usage statistics in the response. */
+  includeUsage?: boolean | undefined
   /** Input assets for the task. */
   inputs?: {
   /** Image used to specify which areas of the input image should be edited (UUID, URL, Data URI, or Base64). Must have the same width and height as the first reference image. White marks the area to edit, black is preserved. The model treats the mask as guidance rather than a hard boundary, so edits can extend past its shape. With several reference images the mask applies to the first. */
@@ -14378,8 +14989,10 @@ export type OpenaiGptImage25FlareParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -14407,6 +15020,8 @@ export type OpenaiGptImage25FlareParams = {
 export type OpenaiGptImage25SunburstParams = {
   /** Identifier of the model to use for generation. */
   model: 'openai:gpt-image@2.5-sunburst'
+  /** Include token usage statistics in the response. */
+  includeUsage?: boolean | undefined
   /** Input assets for the task. */
   inputs?: {
   /** Image used to specify which areas of the input image should be edited (UUID, URL, Data URI, or Base64). Must have the same width and height as the first reference image. White marks the area to edit, black is preserved. The model treats the mask as guidance rather than a hard boundary, so edits can extend past its shape. With several reference images the mask applies to the first. */
@@ -14453,8 +15068,10 @@ export type OpenaiGptImage25SunburstParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -14484,6 +15101,8 @@ export type OpenaiGptImage26FlareParams = {
   model: 'openai:gpt-image@2.6-flare'
   /** File format for the generated image. */
   outputFormat?: 'JPG' | 'PNG' | 'WEBP' | 'SVG' | 'GIF' | undefined
+  /** Include token usage statistics in the response. */
+  includeUsage?: boolean | undefined
   /** Input assets for the task. */
   inputs?: {
   /** Image used to specify which areas of the input image should be edited (UUID, URL, Data URI, or Base64). Must have the same width and height as the first reference image. White marks the area to edit, black is preserved. The model treats the mask as guidance rather than a hard boundary, so edits can extend past its shape. With several reference images the mask applies to the first. */
@@ -14546,8 +15165,10 @@ export type OpenaiGptImage26FlareParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -14577,6 +15198,8 @@ export type OpenaiGptImage26SunburstParams = {
   model: 'openai:gpt-image@2.6-sunburst'
   /** File format for the generated image. */
   outputFormat?: 'JPG' | 'PNG' | 'WEBP' | 'SVG' | 'GIF' | undefined
+  /** Include token usage statistics in the response. */
+  includeUsage?: boolean | undefined
   /** Input assets for the task. */
   inputs?: {
   /** Image used to specify which areas of the input image should be edited (UUID, URL, Data URI, or Base64). Must have the same width and height as the first reference image. White marks the area to edit, black is preserved. The model treats the mask as guidance rather than a hard boundary, so edits can extend past its shape. With several reference images the mask applies to the first. */
@@ -14639,8 +15262,10 @@ export type OpenaiGptImage26SunburstParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -14675,7 +15300,7 @@ export type OpenaiGpt5MiniParams = {
   /** Array of image inputs (UUID, URL, Data URI, or Base64). */
   images?: readonly string[] | undefined
 } | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -14742,7 +15367,7 @@ export type OpenaiGpt5NanoParams = {
   /** Array of image inputs (UUID, URL, Data URI, or Base64). */
   images?: readonly string[] | undefined
 } | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -14809,7 +15434,7 @@ export type OpenaiGpt54Params = {
   /** Array of image inputs (UUID, URL, Data URI, or Base64). */
   images?: readonly string[] | undefined
 } | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -14878,7 +15503,7 @@ export type OpenaiGpt54MiniParams = {
   /** Array of image inputs (UUID, URL, Data URI, or Base64). */
   images?: readonly string[] | undefined
 } | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -14947,7 +15572,7 @@ export type OpenaiGpt54NanoParams = {
   /** Array of image inputs (UUID, URL, Data URI, or Base64). */
   images?: readonly string[] | undefined
 } | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -15018,7 +15643,7 @@ export type OpenaiGpt54ProParams = {
   /** Array of image inputs (UUID, URL, Data URI, or Base64). */
   images?: readonly string[] | undefined
 } | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -15192,7 +15817,7 @@ export type PixverseV35Params = {
   resolution?: '360p' | '540p' | '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: 5 | 8 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -15230,10 +15855,12 @@ export type PixverseV35Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -15265,7 +15892,7 @@ export type PixverseV4Params = {
   resolution?: '360p' | '540p' | '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: 5 | 8 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -15305,10 +15932,12 @@ export type PixverseV4Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -15340,7 +15969,7 @@ export type PixverseV45Params = {
   resolution?: '360p' | '540p' | '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: 5 | 8 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -15380,10 +16009,12 @@ export type PixverseV45Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -15415,7 +16046,7 @@ export type PixverseV5Params = {
   resolution?: '360p' | '540p' | '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: 5 | 8 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -15451,10 +16082,12 @@ export type PixverseV5Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -15486,7 +16119,7 @@ export type PixverseV5FastParams = {
   resolution?: '360p' | '540p' | '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: 5 | 8 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Identifier for the type of task being performed. */
   taskType?: 'videoInference' | undefined
@@ -15512,10 +16145,12 @@ export type PixverseV5FastParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -15547,7 +16182,7 @@ export type PixverseV55Params = {
   resolution?: '360p' | '540p' | '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -15587,10 +16222,12 @@ export type PixverseV55Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -15622,7 +16259,7 @@ export type PixverseV56Params = {
   resolution?: '360p' | '540p' | '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -15660,10 +16297,12 @@ export type PixverseV56Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -15701,7 +16340,7 @@ export type PixverseV6Params = {
   resolution?: '360p' | '540p' | '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -15738,10 +16377,12 @@ export type PixverseV6Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -15789,10 +16430,12 @@ export type PixverseLipsyncParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -15815,7 +16458,7 @@ export type PixverseModifyParams = {
   positivePrompt: string
   /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
   resolution?: '360p' | '540p' | '720p' | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -15846,10 +16489,12 @@ export type PixverseModifyParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -15889,8 +16534,10 @@ export type PrunaaiPImageParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -15961,8 +16608,10 @@ export type PrunaaiPImageEditParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -15996,7 +16645,7 @@ export type PrunaaiPImageIdeogramParams = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -16029,8 +16678,10 @@ export type PrunaaiPImageIdeogramParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -16070,7 +16721,7 @@ export type PrunaaiPImageTryOnParams = {
 }
   /** Experimental guidance for non-flatlay garment images, for example which garment from which image to use. */
   positivePrompt?: string | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -16103,8 +16754,10 @@ export type PrunaaiPImageTryOnParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -16200,7 +16853,7 @@ export type PrunaaiPVideoParams = {
   duration?: number | undefined
   /** Frames per second for video generation. Higher values create smoother motion but require more processing time. */
   fps?: 24 | 48 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -16235,10 +16888,12 @@ export type PrunaaiPVideoParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -16272,7 +16927,7 @@ export type PrunaaiPVideo2Params = {
   duration?: number | undefined
   /** Frames per second for video generation. Higher values create smoother motion but require more processing time. */
   fps?: 24 | 48 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -16307,10 +16962,12 @@ export type PrunaaiPVideo2Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -16346,7 +17003,7 @@ export type PrunaaiPVideo2ProParams = {
   resolution?: '480p' | '768p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -16379,10 +17036,12 @@ export type PrunaaiPVideo2ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -16403,7 +17062,7 @@ export type PrunaaiPVideo2ProAvatarParams = {
   positivePrompt?: string | undefined
   /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. `1080p`, `2k` and `4k` upscale the 768p render. At `4k` the audio can be at most 125 seconds. */
   resolution?: '480p' | '768p' | '1080p' | '2k' | '4k' | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Settings for speech generation. */
   speech?: {
@@ -16418,7 +17077,7 @@ export type PrunaaiPVideo2ProAvatarParams = {
   settings?: {
   /** Automatically enhance the prompt for improved results. */
   promptUpsampling?: boolean | undefined
-  /** Content safety filtering. */
+  /** Blocks content in the provider's optional moderation categories. Sexual content involving minors and self-harm are blocked either way. */
   safetyFilter?: boolean | undefined
   /** Speaking style, tone, pacing, or emotion instructions for delivery. */
   voicePrompt?: string | undefined
@@ -16447,10 +17106,65 @@ export type PrunaaiPVideo2ProAvatarParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+}
+
+/**
+ * Params for `prunaai:p-video@2-pro-lipsync`.
+ */
+export type PrunaaiPVideo2ProLipsyncParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'prunaai:p-video@2-pro-lipsync'
+  /** Input assets for the task. */
+  inputs: {
+  /** Video input (UUID or URL). The person speaking, with the face visible. The output keeps its aspect ratio and resolution, with the long side capped at 1920 px, at 24 fps. */
+  video: string
+  /** Audio input (UUID or URL). Speech the person in the video is lip-synced to. It replaces the soundtrack of the video. The output is as long as the shorter of the video and the audio, up to 60 seconds. */
+  audio: string
+}
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
+  seed?: number | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Blocks content in the provider's optional moderation categories. Sexual content involving minors and self-harm are blocked either way. */
+  safetyFilter?: boolean | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'videoInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Video output type. */
+  outputType?: 'URL' | undefined
+  /** File format for the generated video. */
+  outputFormat?: 'MP4' | 'WEBM' | 'MOV' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for video generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Safety checking mode for video generation. */
+  mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -16475,7 +17189,7 @@ export type PrunaaiPVideo2ProReplaceParams = {
   settings?: {
   /** Preserve the source video audio track in the output. */
   preserveAudio?: boolean | undefined
-  /** Content safety filtering. */
+  /** Blocks content in the provider's optional moderation categories. Sexual content involving minors and self-harm are blocked either way. */
   safetyFilter?: boolean | undefined
   /** Drive lip and motion sync from the source video audio. Independent of `preserveAudio`, which controls audio in the final output. */
   sourceAudioSync?: boolean | undefined
@@ -16504,10 +17218,12 @@ export type PrunaaiPVideo2ProReplaceParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -16530,7 +17246,7 @@ export type PrunaaiPVideoAnimateParams = {
   resolution?: '720p' | '1080p' | undefined
   /** Frames per second for video generation. Higher values create smoother motion but require more processing time. */
   fps?: 24 | 48 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -16561,10 +17277,12 @@ export type PrunaaiPVideoAnimateParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -16590,7 +17308,7 @@ export type PrunaaiPVideoAvatarParams = {
   positivePrompt?: string | undefined
   /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
   resolution?: '720p' | '1080p' | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Settings for speech generation. */
   speech?: {
@@ -16634,10 +17352,12 @@ export type PrunaaiPVideoAvatarParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -16656,7 +17376,7 @@ export type PrunaaiPVideoEditParams = {
 }
   /** Text prompt describing elements to include in the generated output. */
   positivePrompt: string
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -16691,10 +17411,12 @@ export type PrunaaiPVideoEditParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -16717,7 +17439,7 @@ export type PrunaaiPVideoReplaceParams = {
   resolution?: '720p' | '1080p' | undefined
   /** Frames per second for video generation. Higher values create smoother motion but require more processing time. */
   fps?: 24 | 48 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -16752,10 +17474,12 @@ export type PrunaaiPVideoReplaceParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -16776,7 +17500,7 @@ export type PrunaaiPVideoUpscaleParams = {
   fps?: number | undefined
   /** Global inference settings. */
   settings?: {
-  /** Content safety filtering. */
+  /** Blocks content in the provider's optional moderation categories. Sexual content involving minors and self-harm are blocked either way. */
   safetyFilter?: boolean | undefined
   /** Enable turbo mode for faster generation. May reduce subtle details in complex tasks. */
   turbo?: boolean | undefined
@@ -16883,8 +17607,10 @@ export type RecraftV4ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -17000,8 +17726,10 @@ export type RecraftV41ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -17072,8 +17800,10 @@ export type RecraftV41UtilityProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -17144,8 +17874,10 @@ export type RecraftV41UtilityParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -17216,8 +17948,10 @@ export type RecraftV41Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -17288,8 +18022,10 @@ export type RecraftV41FlashParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -17360,8 +18096,10 @@ export type RecraftV4Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -17441,8 +18179,10 @@ export type RecraftV4StylesParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -17522,8 +18262,10 @@ export type RecraftV4StylesProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -17719,7 +18461,7 @@ export type RundiffusionJuggernautLightningFluxParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -17866,8 +18608,10 @@ export type RundiffusionJuggernautLightningFluxParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -17912,7 +18656,7 @@ export type RundiffusionJuggernautBaseFluxParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Scheduler to use for the diffusion process. */
   scheduler?: 'DDIM' | 'DDIMScheduler' | 'DDPMScheduler' | 'DEISMultistepScheduler' | 'Default' | 'DPM++' | 'DPM++ 2M' | 'DPM++ 2M Beta' | 'DPM++ 2M Exponential' | 'DPM++ 2M Karras' | 'DPM++ 2M SDE' | 'DPM++ 2M SDE Beta' | 'DPM++ 2M SDE Exponential' | 'DPM++ 2M SDE Karras' | 'DPM++ 2M SDE Uniform' | 'DPM++ 2M Uniform' | 'DPM++ 3M' | 'DPM++ 3M Beta' | 'DPM++ 3M Exponential' | 'DPM++ 3M Karras' | 'DPM++ 3M SDE Uniform' | 'DPM++ 3M Uniform' | 'DPM++ Beta' | 'DPM++ Exponential' | 'DPM++ Karras' | 'DPM++ SDE' | 'DPM++ SDE Beta' | 'DPM++ SDE Exponential' | 'DPM++ SDE Karras' | 'DPM++ Uniform' | 'DPM++ Uniform Beta' | 'DPM++ Uniform Exponential' | 'DPM++ Uniform Karras' | 'DPMSolverMultistepInverse' | 'DPMSolverMultistepScheduler' | 'DPMSolverSinglestepScheduler' | 'EDMDPMSolverMultistepScheduler' | 'EDMEulerScheduler' | 'Euler' | 'Euler a' | 'Euler Beta' | 'Euler Exponential' | 'Euler Karras' | 'EulerAncestralDiscreteScheduler' | 'EulerDiscreteScheduler' | 'FlowMatchEulerDiscreteScheduler' | 'Heun' | 'HeunDiscreteScheduler' | 'Heun Karras' | 'IPNDMScheduler' | 'IPNDM Uniform' | 'IPNDM Uniform Beta' | 'IPNDM Uniform Exponential' | 'IPNDM Uniform Karras' | 'KDPM2AncestralDiscreteScheduler' | 'KDPM2DiscreteScheduler' | 'LCM' | 'LCMScheduler' | 'LMS' | 'LMSDiscreteScheduler' | 'LMS Karras' | 'PNDMScheduler' | 'TCDScheduler' | 'UniPC' | 'UniPC 2M' | 'UniPC 2M Karras' | 'UniPC 2M Uniform' | 'UniPC 3M' | 'UniPC 3M Karras' | 'UniPC 3M Uniform' | 'UniPC Karras' | 'UniPC Uniform' | 'UniPC Uniform Beta' | 'UniPC Uniform Exponential' | 'UniPC Uniform Karras' | undefined
@@ -18086,8 +18830,10 @@ export type RundiffusionJuggernautBaseFluxParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -18114,7 +18860,7 @@ export type RundiffusionJuggernautProFluxParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Scheduler to use for the diffusion process. */
   scheduler?: 'DDIM' | 'DDIMScheduler' | 'DDPMScheduler' | 'DEISMultistepScheduler' | 'Default' | 'DPM++' | 'DPM++ 2M' | 'DPM++ 2M Beta' | 'DPM++ 2M Exponential' | 'DPM++ 2M Karras' | 'DPM++ 2M SDE' | 'DPM++ 2M SDE Beta' | 'DPM++ 2M SDE Exponential' | 'DPM++ 2M SDE Karras' | 'DPM++ 2M SDE Uniform' | 'DPM++ 2M Uniform' | 'DPM++ 3M' | 'DPM++ 3M Beta' | 'DPM++ 3M Exponential' | 'DPM++ 3M Karras' | 'DPM++ 3M SDE Uniform' | 'DPM++ 3M Uniform' | 'DPM++ Beta' | 'DPM++ Exponential' | 'DPM++ Karras' | 'DPM++ SDE' | 'DPM++ SDE Beta' | 'DPM++ SDE Exponential' | 'DPM++ SDE Karras' | 'DPM++ Uniform' | 'DPM++ Uniform Beta' | 'DPM++ Uniform Exponential' | 'DPM++ Uniform Karras' | 'DPMSolverMultistepInverse' | 'DPMSolverMultistepScheduler' | 'DPMSolverSinglestepScheduler' | 'EDMDPMSolverMultistepScheduler' | 'EDMEulerScheduler' | 'Euler' | 'Euler a' | 'Euler Beta' | 'Euler Exponential' | 'Euler Karras' | 'EulerAncestralDiscreteScheduler' | 'EulerDiscreteScheduler' | 'FlowMatchEulerDiscreteScheduler' | 'Heun' | 'HeunDiscreteScheduler' | 'Heun Karras' | 'IPNDMScheduler' | 'IPNDM Uniform' | 'IPNDM Uniform Beta' | 'IPNDM Uniform Exponential' | 'IPNDM Uniform Karras' | 'KDPM2AncestralDiscreteScheduler' | 'KDPM2DiscreteScheduler' | 'LCM' | 'LCMScheduler' | 'LMS' | 'LMSDiscreteScheduler' | 'LMS Karras' | 'PNDMScheduler' | 'TCDScheduler' | 'UniPC' | 'UniPC 2M' | 'UniPC 2M Karras' | 'UniPC 2M Uniform' | 'UniPC 3M' | 'UniPC 3M Karras' | 'UniPC 3M Uniform' | 'UniPC Karras' | 'UniPC Uniform' | 'UniPC Uniform Beta' | 'UniPC Uniform Exponential' | 'UniPC Uniform Karras' | undefined
@@ -18288,8 +19034,10 @@ export type RundiffusionJuggernautProFluxParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -18320,7 +19068,7 @@ export type RundiffusionJuggernautZParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Strength of the transformation. Lower values result in more influence from the original input. */
   strength?: number | undefined
@@ -18418,8 +19166,10 @@ export type RundiffusionJuggernautZParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -18466,7 +19216,7 @@ export type RundiffusionJuggernautZFastParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Guidance scale representing how closely the output will resemble the prompt. Higher values produce results more aligned with the prompt. */
   CFGScale?: number | undefined
@@ -18566,8 +19316,10 @@ export type RundiffusionJuggernautZFastParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -18610,7 +19362,7 @@ export type BflFlux1SchnellParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -18729,8 +19481,10 @@ export type BflFlux1SchnellParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -18775,7 +19529,7 @@ export type BflFlux1DevParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Scheduler to use for the diffusion process. */
   scheduler?: 'DDIM' | 'DDIMScheduler' | 'DDPMScheduler' | 'DEISMultistepScheduler' | 'Default' | 'DPM++' | 'DPM++ 2M' | 'DPM++ 2M Beta' | 'DPM++ 2M Exponential' | 'DPM++ 2M Karras' | 'DPM++ 2M SDE' | 'DPM++ 2M SDE Beta' | 'DPM++ 2M SDE Exponential' | 'DPM++ 2M SDE Karras' | 'DPM++ 2M SDE Uniform' | 'DPM++ 2M Uniform' | 'DPM++ 3M' | 'DPM++ 3M Beta' | 'DPM++ 3M Exponential' | 'DPM++ 3M Karras' | 'DPM++ 3M SDE Uniform' | 'DPM++ 3M Uniform' | 'DPM++ Beta' | 'DPM++ Exponential' | 'DPM++ Karras' | 'DPM++ SDE' | 'DPM++ SDE Beta' | 'DPM++ SDE Exponential' | 'DPM++ SDE Karras' | 'DPM++ Uniform' | 'DPM++ Uniform Beta' | 'DPM++ Uniform Exponential' | 'DPM++ Uniform Karras' | 'DPMSolverMultistepInverse' | 'DPMSolverMultistepScheduler' | 'DPMSolverSinglestepScheduler' | 'EDMDPMSolverMultistepScheduler' | 'EDMEulerScheduler' | 'Euler' | 'Euler a' | 'Euler Beta' | 'Euler Exponential' | 'Euler Karras' | 'EulerAncestralDiscreteScheduler' | 'EulerDiscreteScheduler' | 'FlowMatchEulerDiscreteScheduler' | 'Heun' | 'HeunDiscreteScheduler' | 'Heun Karras' | 'IPNDMScheduler' | 'IPNDM Uniform' | 'IPNDM Uniform Beta' | 'IPNDM Uniform Exponential' | 'IPNDM Uniform Karras' | 'KDPM2AncestralDiscreteScheduler' | 'KDPM2DiscreteScheduler' | 'LCM' | 'LCMScheduler' | 'LMS' | 'LMSDiscreteScheduler' | 'LMS Karras' | 'PNDMScheduler' | 'TCDScheduler' | 'UniPC' | 'UniPC 2M' | 'UniPC 2M Karras' | 'UniPC 2M Uniform' | 'UniPC 3M' | 'UniPC 3M Karras' | 'UniPC 3M Uniform' | 'UniPC Karras' | 'UniPC Uniform' | 'UniPC Uniform Beta' | 'UniPC Uniform Exponential' | 'UniPC Uniform Karras' | undefined
@@ -18949,8 +19703,10 @@ export type BflFlux1DevParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -18965,7 +19721,7 @@ export type BflFlux1FillDevParams = {
   /** Image used as a starting point for the generation (UUID, URL, Data URI, or Base64). */
   seedImage: string
   /** Image used to specify which areas of the input image should be edited (UUID, URL, Data URI, or Base64). White marks the area to edit, black is preserved. */
-  maskImage: string
+  maskImage?: string | undefined
 }
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -18988,7 +19744,7 @@ export type BflFlux1FillDevParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Scheduler to use for the diffusion process. */
   scheduler?: 'DDIM' | 'DDIMScheduler' | 'DDPMScheduler' | 'DEISMultistepScheduler' | 'Default' | 'DPM++' | 'DPM++ 2M' | 'DPM++ 2M Beta' | 'DPM++ 2M Exponential' | 'DPM++ 2M Karras' | 'DPM++ 2M SDE' | 'DPM++ 2M SDE Beta' | 'DPM++ 2M SDE Exponential' | 'DPM++ 2M SDE Karras' | 'DPM++ 2M SDE Uniform' | 'DPM++ 2M Uniform' | 'DPM++ 3M' | 'DPM++ 3M Beta' | 'DPM++ 3M Exponential' | 'DPM++ 3M Karras' | 'DPM++ 3M SDE Uniform' | 'DPM++ 3M Uniform' | 'DPM++ Beta' | 'DPM++ Exponential' | 'DPM++ Karras' | 'DPM++ SDE' | 'DPM++ SDE Beta' | 'DPM++ SDE Exponential' | 'DPM++ SDE Karras' | 'DPM++ Uniform' | 'DPM++ Uniform Beta' | 'DPM++ Uniform Exponential' | 'DPM++ Uniform Karras' | 'DPMSolverMultistepInverse' | 'DPMSolverMultistepScheduler' | 'DPMSolverSinglestepScheduler' | 'EDMDPMSolverMultistepScheduler' | 'EDMEulerScheduler' | 'Euler' | 'Euler a' | 'Euler Beta' | 'Euler Exponential' | 'Euler Karras' | 'EulerAncestralDiscreteScheduler' | 'EulerDiscreteScheduler' | 'FlowMatchEulerDiscreteScheduler' | 'Heun' | 'HeunDiscreteScheduler' | 'Heun Karras' | 'IPNDMScheduler' | 'IPNDM Uniform' | 'IPNDM Uniform Beta' | 'IPNDM Uniform Exponential' | 'IPNDM Uniform Karras' | 'KDPM2AncestralDiscreteScheduler' | 'KDPM2DiscreteScheduler' | 'LCM' | 'LCMScheduler' | 'LMS' | 'LMSDiscreteScheduler' | 'LMS Karras' | 'PNDMScheduler' | 'TCDScheduler' | 'UniPC' | 'UniPC 2M' | 'UniPC 2M Karras' | 'UniPC 2M Uniform' | 'UniPC 3M' | 'UniPC 3M Karras' | 'UniPC 3M Uniform' | 'UniPC Karras' | 'UniPC Uniform' | 'UniPC Uniform Beta' | 'UniPC Uniform Exponential' | 'UniPC Uniform Karras' | undefined
@@ -19162,8 +19918,10 @@ export type BflFlux1FillDevParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -19186,7 +19944,7 @@ export type BflFlux1KontextDevParams = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -19275,8 +20033,10 @@ export type BflFlux1KontextDevParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -19321,7 +20081,7 @@ export type KreaFlux1KreaDevParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Scheduler to use for the diffusion process. */
   scheduler?: 'DDIM' | 'DDIMScheduler' | 'DDPMScheduler' | 'DEISMultistepScheduler' | 'Default' | 'DPM++' | 'DPM++ 2M' | 'DPM++ 2M Beta' | 'DPM++ 2M Exponential' | 'DPM++ 2M Karras' | 'DPM++ 2M SDE' | 'DPM++ 2M SDE Beta' | 'DPM++ 2M SDE Exponential' | 'DPM++ 2M SDE Karras' | 'DPM++ 2M SDE Uniform' | 'DPM++ 2M Uniform' | 'DPM++ 3M' | 'DPM++ 3M Beta' | 'DPM++ 3M Exponential' | 'DPM++ 3M Karras' | 'DPM++ 3M SDE Uniform' | 'DPM++ 3M Uniform' | 'DPM++ Beta' | 'DPM++ Exponential' | 'DPM++ Karras' | 'DPM++ SDE' | 'DPM++ SDE Beta' | 'DPM++ SDE Exponential' | 'DPM++ SDE Karras' | 'DPM++ Uniform' | 'DPM++ Uniform Beta' | 'DPM++ Uniform Exponential' | 'DPM++ Uniform Karras' | 'DPMSolverMultistepInverse' | 'DPMSolverMultistepScheduler' | 'DPMSolverSinglestepScheduler' | 'EDMDPMSolverMultistepScheduler' | 'EDMEulerScheduler' | 'Euler' | 'Euler a' | 'Euler Beta' | 'Euler Exponential' | 'Euler Karras' | 'EulerAncestralDiscreteScheduler' | 'EulerDiscreteScheduler' | 'FlowMatchEulerDiscreteScheduler' | 'Heun' | 'HeunDiscreteScheduler' | 'Heun Karras' | 'IPNDMScheduler' | 'IPNDM Uniform' | 'IPNDM Uniform Beta' | 'IPNDM Uniform Exponential' | 'IPNDM Uniform Karras' | 'KDPM2AncestralDiscreteScheduler' | 'KDPM2DiscreteScheduler' | 'LCM' | 'LCMScheduler' | 'LMS' | 'LMSDiscreteScheduler' | 'LMS Karras' | 'PNDMScheduler' | 'TCDScheduler' | 'UniPC' | 'UniPC 2M' | 'UniPC 2M Karras' | 'UniPC 2M Uniform' | 'UniPC 3M' | 'UniPC 3M Karras' | 'UniPC 3M Uniform' | 'UniPC Karras' | 'UniPC Uniform' | 'UniPC Uniform Beta' | 'UniPC Uniform Exponential' | 'UniPC Uniform Karras' | undefined
@@ -19495,8 +20255,10 @@ export type KreaFlux1KreaDevParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -19521,7 +20283,7 @@ export type AlibabaQwenImageParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -19630,8 +20392,10 @@ export type AlibabaQwenImageParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -19672,7 +20436,7 @@ export type AlibabaQwenImageEditParams = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -19764,8 +20528,10 @@ export type AlibabaQwenImageEditParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -19806,7 +20572,7 @@ export type AlibabaQwenImageEditPlusParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -19898,8 +20664,10 @@ export type AlibabaQwenImageEditPlusParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -20021,7 +20789,7 @@ export type Flux1DevSrpoParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Scheduler to use for the diffusion process. */
   scheduler?: 'DDIM' | 'DDIMScheduler' | 'DDPMScheduler' | 'DEISMultistepScheduler' | 'Default' | 'DPM++' | 'DPM++ 2M' | 'DPM++ 2M Beta' | 'DPM++ 2M Exponential' | 'DPM++ 2M Karras' | 'DPM++ 2M SDE' | 'DPM++ 2M SDE Beta' | 'DPM++ 2M SDE Exponential' | 'DPM++ 2M SDE Karras' | 'DPM++ 2M SDE Uniform' | 'DPM++ 2M Uniform' | 'DPM++ 3M' | 'DPM++ 3M Beta' | 'DPM++ 3M Exponential' | 'DPM++ 3M Karras' | 'DPM++ 3M SDE Uniform' | 'DPM++ 3M Uniform' | 'DPM++ Beta' | 'DPM++ Exponential' | 'DPM++ Karras' | 'DPM++ SDE' | 'DPM++ SDE Beta' | 'DPM++ SDE Exponential' | 'DPM++ SDE Karras' | 'DPM++ Uniform' | 'DPM++ Uniform Beta' | 'DPM++ Uniform Exponential' | 'DPM++ Uniform Karras' | 'DPMSolverMultistepInverse' | 'DPMSolverMultistepScheduler' | 'DPMSolverSinglestepScheduler' | 'EDMDPMSolverMultistepScheduler' | 'EDMEulerScheduler' | 'Euler' | 'Euler a' | 'Euler Beta' | 'Euler Exponential' | 'Euler Karras' | 'EulerAncestralDiscreteScheduler' | 'EulerDiscreteScheduler' | 'FlowMatchEulerDiscreteScheduler' | 'Heun' | 'HeunDiscreteScheduler' | 'Heun Karras' | 'IPNDMScheduler' | 'IPNDM Uniform' | 'IPNDM Uniform Beta' | 'IPNDM Uniform Exponential' | 'IPNDM Uniform Karras' | 'KDPM2AncestralDiscreteScheduler' | 'KDPM2DiscreteScheduler' | 'LCM' | 'LCMScheduler' | 'LMS' | 'LMSDiscreteScheduler' | 'LMS Karras' | 'PNDMScheduler' | 'TCDScheduler' | 'UniPC' | 'UniPC 2M' | 'UniPC 2M Karras' | 'UniPC 2M Uniform' | 'UniPC 3M' | 'UniPC 3M Karras' | 'UniPC 3M Uniform' | 'UniPC Karras' | 'UniPC Uniform' | 'UniPC Uniform Beta' | 'UniPC Uniform Exponential' | 'UniPC Uniform Karras' | undefined
@@ -20172,8 +20940,10 @@ export type Flux1DevSrpoParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -20673,7 +21443,7 @@ export type AlibabaWan25PreviewParams = {
   resolution?: '480p' | '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: 5 | 10 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -20709,10 +21479,12 @@ export type AlibabaWan25PreviewParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -20760,8 +21532,10 @@ export type AlibabaWan25PreviewImageParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -20798,7 +21572,7 @@ export type ObjectEraserParams = {
 }
   /** Text prompt describing elements to include in the generated output. */
   positivePrompt?: string | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -20828,8 +21602,10 @@ export type ObjectEraserParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -21497,10 +22273,10 @@ export type BflFlux2DevParams = {
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
   /** Width of the generated media in pixels. */
-  width: number
+  width?: number | undefined
   /** Height of the generated media in pixels. */
-  height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  height?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -21564,8 +22340,10 @@ export type BflFlux2DevParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -21603,10 +22381,10 @@ export type BflFlux2Klein9bParams = {
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
   /** Width of the generated media in pixels. */
-  width: number
+  width?: number | undefined
   /** Height of the generated media in pixels. */
-  height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  height?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -21670,8 +22448,10 @@ export type BflFlux2Klein9bParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -21709,10 +22489,10 @@ export type BflFlux2Klein9bBaseParams = {
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
   /** Width of the generated media in pixels. */
-  width: number
+  width?: number | undefined
   /** Height of the generated media in pixels. */
-  height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  height?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -21776,8 +22556,10 @@ export type BflFlux2Klein9bBaseParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -21815,10 +22597,10 @@ export type BflFlux2Klein4bParams = {
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
   /** Width of the generated media in pixels. */
-  width: number
+  width?: number | undefined
   /** Height of the generated media in pixels. */
-  height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  height?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -21882,8 +22664,10 @@ export type BflFlux2Klein4bParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -21921,10 +22705,10 @@ export type BflFlux2Klein4bBaseParams = {
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
   /** Width of the generated media in pixels. */
-  width: number
+  width?: number | undefined
   /** Height of the generated media in pixels. */
-  height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  height?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -21988,8 +22772,10 @@ export type BflFlux2Klein4bBaseParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -22027,10 +22813,10 @@ export type BflFlux2Klein9bKvParams = {
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
   /** Width of the generated media in pixels. */
-  width: number
+  width?: number | undefined
   /** Height of the generated media in pixels. */
-  height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  height?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -22094,8 +22880,10 @@ export type BflFlux2Klein9bKvParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -22138,7 +22926,7 @@ export type StabilityaiStableDiffusion3Params = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -22259,8 +23047,10 @@ export type StabilityaiStableDiffusion3Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -22296,7 +23086,7 @@ export type ClarityParams = {
   positivePrompt?: string | undefined
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -22350,7 +23140,7 @@ export type CcsrParams = {
   positivePrompt?: string | undefined
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -22400,7 +23190,7 @@ export type StableDiffusionLatentUpscalerParams = {
   positivePrompt?: string | undefined
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -22520,7 +23310,7 @@ export type HidreamI1FullParams = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -22586,8 +23376,10 @@ export type HidreamI1FullParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -22623,7 +23415,7 @@ export type HidreamI1DevParams = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -22689,8 +23481,10 @@ export type HidreamI1DevParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -22726,7 +23520,7 @@ export type HidreamI1FastParams = {
   width?: number | undefined
   /** Height of the generated media in pixels. */
   height?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -22792,8 +23586,10 @@ export type HidreamI1FastParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -22832,7 +23628,7 @@ export type AceStepV15BaseParams = {
   negativePrompt?: string | undefined
   /** Length of the generated audio track in seconds. */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -22905,7 +23701,7 @@ export type AceStepV15TurboParams = {
   positivePrompt: string
   /** Length of the generated audio track in seconds. */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -22976,7 +23772,7 @@ export type AceStepV15XlBaseParams = {
   negativePrompt?: string | undefined
   /** Length of the generated audio track in seconds. */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -23060,7 +23856,7 @@ export type AceStepV15XlSftParams = {
   negativePrompt?: string | undefined
   /** Length of the generated audio track in seconds. */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -23142,7 +23938,7 @@ export type AceStepV15XlTurboParams = {
   positivePrompt: string
   /** Length of the generated audio track in seconds. */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -23598,7 +24394,7 @@ export type Dia22bParams = {
 } | undefined
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Guidance scale representing how closely the output will resemble the prompt. Higher values produce results more aligned with the prompt. */
   CFGScale?: number | undefined
@@ -23841,7 +24637,7 @@ export type Kandinsky50ImageLiteParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -23907,8 +24703,10 @@ export type Kandinsky50ImageLiteParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -24012,7 +24810,7 @@ export type TwinflowZImageTurboParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -24080,8 +24878,10 @@ export type TwinflowZImageTurboParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -24126,7 +24926,7 @@ export type AlibabaZImageParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Scheduler to use for the diffusion process. */
   scheduler?: 'DDIM' | 'DDIMScheduler' | 'DDPMScheduler' | 'DEISMultistepScheduler' | 'Default' | 'DPM++' | 'DPM++ 2M' | 'DPM++ 2M Beta' | 'DPM++ 2M Exponential' | 'DPM++ 2M Karras' | 'DPM++ 2M SDE' | 'DPM++ 2M SDE Beta' | 'DPM++ 2M SDE Exponential' | 'DPM++ 2M SDE Karras' | 'DPM++ 2M SDE Uniform' | 'DPM++ 2M Uniform' | 'DPM++ 3M' | 'DPM++ 3M Beta' | 'DPM++ 3M Exponential' | 'DPM++ 3M Karras' | 'DPM++ 3M SDE Uniform' | 'DPM++ 3M Uniform' | 'DPM++ Beta' | 'DPM++ Exponential' | 'DPM++ Karras' | 'DPM++ SDE' | 'DPM++ SDE Beta' | 'DPM++ SDE Exponential' | 'DPM++ SDE Karras' | 'DPM++ Uniform' | 'DPM++ Uniform Beta' | 'DPM++ Uniform Exponential' | 'DPM++ Uniform Karras' | 'DPMSolverMultistepInverse' | 'DPMSolverMultistepScheduler' | 'DPMSolverSinglestepScheduler' | 'EDMDPMSolverMultistepScheduler' | 'EDMEulerScheduler' | 'Euler' | 'Euler a' | 'Euler Beta' | 'Euler Exponential' | 'Euler Karras' | 'EulerAncestralDiscreteScheduler' | 'EulerDiscreteScheduler' | 'FlowMatchEulerDiscreteScheduler' | 'Heun' | 'HeunDiscreteScheduler' | 'Heun Karras' | 'IPNDMScheduler' | 'IPNDM Uniform' | 'IPNDM Uniform Beta' | 'IPNDM Uniform Exponential' | 'IPNDM Uniform Karras' | 'KDPM2AncestralDiscreteScheduler' | 'KDPM2DiscreteScheduler' | 'LCM' | 'LCMScheduler' | 'LMS' | 'LMSDiscreteScheduler' | 'LMS Karras' | 'PNDMScheduler' | 'TCDScheduler' | 'UniPC' | 'UniPC 2M' | 'UniPC 2M Karras' | 'UniPC 2M Uniform' | 'UniPC 3M' | 'UniPC 3M Karras' | 'UniPC 3M Uniform' | 'UniPC Karras' | 'UniPC Uniform' | 'UniPC Uniform Beta' | 'UniPC Uniform Exponential' | 'UniPC Uniform Karras' | undefined
@@ -24228,8 +25028,10 @@ export type AlibabaZImageParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -24316,7 +25118,7 @@ export type AlibabaZImageTurboParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number | undefined
@@ -24439,8 +25241,10 @@ export type AlibabaZImageTurboParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -24486,7 +25290,7 @@ export type RunwayGen4TurboParams = {
   height?: number | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -24523,10 +25327,12 @@ export type RunwayGen4TurboParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -24554,7 +25360,7 @@ export type RunwayGen45Params = {
   height: number
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: 5 | 8 | 10 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -24591,10 +25397,12 @@ export type RunwayGen45Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -24650,8 +25458,10 @@ export type RunwayGen4ImageParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -24725,8 +25535,10 @@ export type RunwayGen4ImageTurboParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -24794,10 +25606,82 @@ export type RunwayAleph20Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+}
+
+/**
+ * Params for `sandai:magi@2`.
+ */
+export type SandaiMagi2Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'sandai:magi@2'
+  /** Input assets for the task. */
+  inputs?: {
+  /** List of reference images (UUID, URL, Data URI, or Base64). */
+  referenceImages?: readonly string[] | undefined
+  /** List of frame-specific image inputs. Each item can be either a plain image input (UUID, URL, Data URI, or Base64) or an object with an image and a target position in the video. */
+  frameImages?: readonly (string | {
+  /** Image input (UUID, URL, Data URI, or Base64). */
+  image: string
+  /** Target frame position for the image. Supports first and last frame. */
+  frame?: 'first' | 'last' | 0 | -1 | undefined
+})[] | undefined
+  /** List of reference videos (UUID or URL). */
+  referenceVideos?: readonly string[] | undefined
+  /** List of reference audios (UUID or URL). */
+  referenceAudios?: readonly string[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. Reference assets in array order as `Image 1`, `Video 1` and `Audio 1`, numbered from one. */
+  positivePrompt: string
+  /** Width of the generated media in pixels. */
+  width?: number | undefined
+  /** Height of the generated media in pixels. */
+  height?: number | undefined
+  /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
+  duration?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
+  seed?: number | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Generate synchronized audio. */
+  audio?: boolean | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'videoInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Video output type. */
+  outputType?: 'URL' | undefined
+  /** File format for the generated video. */
+  outputFormat?: 'MP4' | 'WEBM' | 'MOV' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for video generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Safety checking mode for video generation. */
+  mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -24878,10 +25762,12 @@ export type SkyworkSkyreelsV4Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -24930,8 +25816,10 @@ export type SourcefulRiverflow20FastParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -24998,8 +25886,10 @@ export type SourcefulRiverflow20ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -25104,8 +25994,10 @@ export type SourcefulRiverflow25FastParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -25210,8 +26102,10 @@ export type SourcefulRiverflow25ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -25307,10 +26201,12 @@ export type Sync3Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -25385,10 +26281,12 @@ export type SyncLipsync2ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -25463,10 +26361,12 @@ export type SyncLipsync2Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -25525,10 +26425,12 @@ export type SyncReact1Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -25787,6 +26689,10 @@ export type TopazlabsWonder35Params = {
 export type TopazlabsWonder4Params = {
   /** Identifier of the model to use for generation. */
   model: 'topazlabs:wonder@4'
+  /** Width of the generated media in pixels. The source aspect ratio is preserved: sent alone, the height follows from it, and sent with `height`, the image is fit inside both, so one side can come back smaller. Each output side must be 1 to 6 times the source's, and the output must not exceed 256 megapixels or 32000 pixels per side. */
+  width?: number | undefined
+  /** Height of the generated media in pixels. The source aspect ratio is preserved: sent alone, the width follows from it, and sent with `width`, the image is fit inside both, so one side can come back smaller. Each output side must be 1 to 6 times the source's, and the output must not exceed 256 megapixels or 32000 pixels per side. */
+  height?: number | undefined
   /** Factor by which to upscale the generated image. A value of 2 doubles width and height. The output must not exceed 256 megapixels or 32000 pixels per side. */
   upscaleFactor?: number | undefined
   /** Identifier for the type of task being performed. */
@@ -25833,7 +26739,7 @@ export type TripoV31Params = {
   positivePrompt?: string | undefined
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -25903,7 +26809,7 @@ export type VeedFabric10HostedParams = {
 }
   /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
   resolution?: '480p' | '720p' | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Optimization level. */
   acceleration?: 'none' | 'low' | 'medium' | 'high' | undefined
@@ -25955,10 +26861,12 @@ export type VeedFabric10HostedParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -25988,7 +26896,7 @@ export type ViduQ1ClassicParams = {
   resolution?: '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: 5 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -26022,10 +26930,12 @@ export type ViduQ1ClassicParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -26053,7 +26963,7 @@ export type ViduQ1Params = {
   height?: number | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: 5 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -26089,10 +26999,12 @@ export type ViduQ1Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -26122,7 +27034,7 @@ export type Vidu20Params = {
   height?: number | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: 4 | 8 | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -26158,10 +27070,12 @@ export type Vidu20Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -26191,7 +27105,7 @@ export type ViduQ2ProParams = {
   height?: number | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -26227,10 +27141,12 @@ export type ViduQ2ProParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -26260,7 +27176,7 @@ export type ViduQ2TurboParams = {
   height?: number | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -26296,10 +27212,12 @@ export type ViduQ2TurboParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -26329,7 +27247,7 @@ export type ViduQ3Params = {
   resolution?: '360p' | '540p' | '720p' | '1080p' | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -26363,10 +27281,12 @@ export type ViduQ3Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -26394,7 +27314,7 @@ export type ViduQ3TurboParams = {
   height?: number | undefined
   /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
   duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Provider-specific configuration settings. */
   providerSettings?: {
@@ -26428,10 +27348,12 @@ export type ViduQ3TurboParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -26476,8 +27398,10 @@ export type ViduQ1ImageParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -26542,8 +27466,10 @@ export type XaiGrokImagineImageParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -26613,8 +27539,10 @@ export type XaiGrokImagineImage20Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -26690,10 +27618,12 @@ export type XaiGrokImagineVideoParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -26711,8 +27641,8 @@ export type XaiGrokImagineVideo15Params = {
   frameImages?: readonly (string | {
   /** Image input (UUID, URL, Data URI, or Base64). */
   image: string
-  /** Target frame position for the image. This model only supports the first frame. */
-  frame?: 'first' | 0 | undefined
+  /** Target frame position for the image. Supports first and last frame. */
+  frame?: 'first' | 'last' | 0 | -1 | undefined
 })[] | undefined
 } | undefined
   /** Text prompt describing elements to include in the generated output. */
@@ -26754,10 +27684,12 @@ export type XaiGrokImagineVideo15Params = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -26811,10 +27743,12 @@ export type XaiGrokImagineVideo15LiteParams = {
   deliveryMethod?: 'sync' | 'async' | undefined
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean | undefined
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -26829,7 +27763,7 @@ export type XaiGrok43Params = {
   /** Array of image inputs (UUID, URL, Data URI, or Base64). */
   images?: readonly string[] | undefined
 } | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -26937,7 +27871,7 @@ export type XaiTtsParams = {
 export type ZaiGlm51Params = {
   /** Identifier of the model to use for generation. */
   model: 'zai:glm@5.1'
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
@@ -27105,13 +28039,18 @@ export type ModelParamsMap = {
   'google:gemini@3.1-flash-tts': GoogleGemini31FlashTtsParams
   'google:gemini@3.1-pro': GoogleGemini31ProParams
   'google:gemini@3.5-flash': GoogleGemini35FlashParams
+  'google:gemini@3.8-flash-tts': GoogleGemini38FlashTtsParams
   'google:gemini@omni-flash-1.1': GoogleGeminiOmniFlash11Params
   'google:gemini@omni-flash-1.2': GoogleGeminiOmniFlash12Params
+  'google:lyria@3-clip': GoogleLyria3ClipParams
+  'google:lyria@3-pro': GoogleLyria3ProParams
   'google:nano-banana@2-lite': GoogleNanoBanana2LiteParams
   'google:nano-banana@2.1': GoogleNanoBanana21Params
   'google:veo@3.1-lite': GoogleVeo31LiteParams
   'heygen:avatar@4': HeygenAvatarIvParams
   'heygen:avatar@5': HeygenAvatarVParams
+  'heygen:avatar@6': HeygenAvatar6Params
+  'heygen:avatar@6-turbo': HeygenAvatar6TurboParams
   'heygen:video-agent@0': HeygenVideoAgentParams
   'heygen:video-translate@1.0': HeygenVideoTranslate10Params
   'heygen:video@1.0': HeygenVideo10Params
@@ -27125,6 +28064,8 @@ export type ModelParamsMap = {
   'ideogram:3@2': Ideogram20RemixParams
   'ideogram:4.5@0': Ideogram45Params
   'ideogram:4.5@precise-edit': Ideogram45PreciseEditParams
+  'ideogram:4.6@0': Ideogram46Params
+  'ideogram:4.6@precise-edit': Ideogram46PreciseEditParams
   'ideogram:4@0': Ideogram40Params
   'ideogram:4@1': Ideogram30Params
   'ideogram:4@2': Ideogram30RemixParams
@@ -27146,6 +28087,7 @@ export type ModelParamsMap = {
   'klingai:avatar@2.0-pro': KlingaiAvatar20ProParams
   'klingai:avatar@2.0-standard': KlingaiAvatar20StandardParams
   'klingai:kling-image@3': KlingaiImage30Params
+  'klingai:kling-image@4.0': KlingaiImage40Params
   'klingai:kling-image@o1': KlingaiImageO1Params
   'klingai:kling-image@o3': KlingaiImageO3Params
   'klingai:kling-video@2.6-pro': KlingaiVideo26ProParams
@@ -27193,15 +28135,11 @@ export type ModelParamsMap = {
   'minimax:h3@lite': MinimaxH3LiteParams
   'minimax:h3@max': MinimaxH3MaxParams
   'minimax:h3@max-turbo': MinimaxH3MaxTurboParams
-  'minimax:m2.7@0': MinimaxM27Params
-  'minimax:m2.7@highspeed': MinimaxM27HighspeedParams
   'minimax:m3@0': MinimaxM3Params
   'minimax:music@2.6': MinimaxMusic26Params
   'minimax:music@cover': MinimaxMusicCoverParams
   'minimax:speech@2.8': MinimaxSpeech28Params
   'mirelo:1@1': MireloSfx15Params
-  'openai:1@2': OpenaiGptImage1MiniParams
-  'openai:4@1': OpenaiGptImage15Params
   'openai:gpt-image@2': OpenaiGptImage2Params
   'openai:gpt-image@2.5-flare': OpenaiGptImage25FlareParams
   'openai:gpt-image@2.5-sunburst': OpenaiGptImage25SunburstParams
@@ -27234,6 +28172,7 @@ export type ModelParamsMap = {
   'prunaai:p-video@2': PrunaaiPVideo2Params
   'prunaai:p-video@2-pro': PrunaaiPVideo2ProParams
   'prunaai:p-video@2-pro-avatar': PrunaaiPVideo2ProAvatarParams
+  'prunaai:p-video@2-pro-lipsync': PrunaaiPVideo2ProLipsyncParams
   'prunaai:p-video@2-pro-replace': PrunaaiPVideo2ProReplaceParams
   'prunaai:p-video@animate': PrunaaiPVideoAnimateParams
   'prunaai:p-video@avatar': PrunaaiPVideoAvatarParams
@@ -27352,6 +28291,7 @@ export type ModelParamsMap = {
   'runway:4@1': RunwayGen4ImageParams
   'runway:4@2': RunwayGen4ImageTurboParams
   'runway:aleph@2.0': RunwayAleph20Params
+  'sandai:magi@2': SandaiMagi2Params
   'skywork:skyreels@v4': SkyworkSkyreelsV4Params
   'sourceful:riverflow-2.0@fast': SourcefulRiverflow20FastParams
   'sourceful:riverflow-2.0@pro': SourcefulRiverflow20ProParams

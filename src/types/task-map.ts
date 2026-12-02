@@ -1,5 +1,5 @@
 /**
- * AUTO-GENERATED from schema-map@20261116211641 — do not edit manually.
+ * AUTO-GENERATED from schema-map@20261202155143 — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
 
@@ -52,8 +52,10 @@ export type ExactlyIllustrativeParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -95,7 +97,7 @@ export type Flux1DevParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number
@@ -269,8 +271,10 @@ export type Flux1DevParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   [key: string]: unknown
 }
@@ -292,7 +296,7 @@ export type Flux1KontextDevParams = {
   width?: number
   /** Height of the generated media in pixels. */
   height?: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number
@@ -379,8 +383,10 @@ export type Flux1KontextDevParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -422,7 +428,7 @@ export type Flux1SchnellParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number
@@ -539,8 +545,10 @@ export type Flux1SchnellParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -582,7 +590,7 @@ export type IllustriousParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number
@@ -749,8 +757,10 @@ export type IllustriousParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -792,10 +802,10 @@ export type Krea2RawOssParams = {
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string
   /** Width of the generated media in pixels. */
-  width: number
+  width?: number
   /** Height of the generated media in pixels. */
-  height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  height?: number
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number
@@ -832,8 +842,10 @@ export type Krea2RawOssParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -873,10 +885,10 @@ export type Krea2TurboOssParams = {
   /** Text prompt describing elements to include in the generated output. */
   positivePrompt: string
   /** Width of the generated media in pixels. */
-  width: number
+  width?: number
   /** Height of the generated media in pixels. */
-  height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  height?: number
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number
@@ -911,8 +923,10 @@ export type Krea2TurboOssParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -954,7 +968,7 @@ export type NoobaiParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number
@@ -1121,8 +1135,10 @@ export type NoobaiParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -1164,7 +1180,7 @@ export type PonyParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number
@@ -1331,8 +1347,10 @@ export type PonyParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -1374,7 +1392,7 @@ export type Sd15Params = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number
@@ -1532,8 +1550,10 @@ export type Sd15Params = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -1575,7 +1595,7 @@ export type SdxlParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number
@@ -1751,8 +1771,10 @@ export type SdxlParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -1794,7 +1816,7 @@ export type SdxlLightningParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number
@@ -1961,8 +1983,10 @@ export type SdxlLightningParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -2004,7 +2028,7 @@ export type SdxlTurboParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number
@@ -2171,8 +2195,10 @@ export type SdxlTurboParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -2214,7 +2240,7 @@ export type ZImageParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number
@@ -2316,8 +2342,10 @@ export type ZImageParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -2359,7 +2387,7 @@ export type ZImageTurboParams = {
   width: number
   /** Height of the generated media in pixels. */
   height: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated in the unsigned 32-bit range. */
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number
@@ -2480,8 +2508,10 @@ export type ZImageTurboParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -2589,8 +2619,10 @@ export type ImageInferenceParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -2669,10 +2701,12 @@ export type VideoInferenceParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full'
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   [key: string]: unknown
 }
@@ -3265,8 +3299,10 @@ export type RoutedImageInferenceParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for image generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
@@ -3620,10 +3656,12 @@ export type RoutedVideoInferenceParams = {
   deliveryMethod?: 'sync' | 'async'
   /** Content safety checking configuration for video generation. */
   safety?: {
-  /** Enable or disable content safety checking. Increases total generation time. */
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full'
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean
 }
   [key: string]: unknown
 }
@@ -3690,7 +3728,7 @@ export type ModelSearchParams = {
   source?: 'official' | 'community'
   /** Filter models by category. */
   category?: 'checkpoint' | 'lora' | 'lycoris' | 'vae' | 'embeddings'
-  /** Filter by model architecture. */
+  /** Filter by model architecture, such as `flux-1-dev`. */
   architecture?: string
   /** Filter by model capabilities. */
   capabilities?: string[]
@@ -3796,6 +3834,43 @@ export type AudioInferenceResult = {
   audioDataURI?: string
   /** The seed used for generation. If none was provided, shows the randomly generated seed. */
   seed?: number
+  /** Token usage statistics for the request. */
+  usage?: {
+  /** Every input token, cached ones included. */
+  promptTokens: number
+  /** Every output token, reasoning included. */
+  completionTokens: number
+  /** The sum of promptTokens and completionTokens. */
+  totalTokens: number
+  /** Deprecated in favor of completionTokensDetails.reasoningTokens. Output tokens spent reasoning, sent by some text models only. */
+  thinkingTokens?: number
+  /** Input tokens by kind. Only the kinds the model reports are present. */
+  promptTokensDetails?: {
+  /** Input tokens from text. */
+  textTokens?: number
+  /** Input tokens from images. */
+  imageTokens?: number
+  /** Input tokens from video. */
+  videoTokens?: number
+  /** Input tokens from audio. */
+  audioTokens?: number
+  /** Input tokens read from the provider's cache. They are part of promptTokens. */
+  cachedTokens?: number
+  /** Input tokens written into the provider's cache. They are part of promptTokens. */
+  cacheCreationTokens?: number
+}
+  /** Output tokens by kind. Only the kinds the model reports are present. */
+  completionTokensDetails?: {
+  /** Output tokens of text. */
+  textTokens?: number
+  /** Output tokens of images. */
+  imageTokens?: number
+  /** Output tokens of audio. */
+  audioTokens?: number
+  /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
+  reasoningTokens?: number
+}
+}
 }
 
 /**
@@ -3863,6 +3938,43 @@ export type ImageInferenceResult = {
   seed?: number
   /** Flag indicating if NSFW content was detected. */
   NSFWContent?: boolean
+  /** Token usage statistics for the request. */
+  usage?: {
+  /** Every input token, cached ones included. */
+  promptTokens: number
+  /** Every output token, reasoning included. */
+  completionTokens: number
+  /** The sum of promptTokens and completionTokens. */
+  totalTokens: number
+  /** Deprecated in favor of completionTokensDetails.reasoningTokens. Output tokens spent reasoning, sent by some text models only. */
+  thinkingTokens?: number
+  /** Input tokens by kind. Only the kinds the model reports are present. */
+  promptTokensDetails?: {
+  /** Input tokens from text. */
+  textTokens?: number
+  /** Input tokens from images. */
+  imageTokens?: number
+  /** Input tokens from video. */
+  videoTokens?: number
+  /** Input tokens from audio. */
+  audioTokens?: number
+  /** Input tokens read from the provider's cache. They are part of promptTokens. */
+  cachedTokens?: number
+  /** Input tokens written into the provider's cache. They are part of promptTokens. */
+  cacheCreationTokens?: number
+}
+  /** Output tokens by kind. Only the kinds the model reports are present. */
+  completionTokensDetails?: {
+  /** Output tokens of text. */
+  textTokens?: number
+  /** Output tokens of images. */
+  imageTokens?: number
+  /** Output tokens of audio. */
+  audioTokens?: number
+  /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
+  reasoningTokens?: number
+}
+}
 }
 
 /**
@@ -3955,15 +4067,41 @@ export type TextInferenceResult = {
   /** The reason why the model stopped generating tokens. */
   finishReason: 'stop' | 'length' | 'content_filter' | 'unknown'
   /** Token usage statistics for the request. */
-  usage: {
-  /** Number of tokens in the input prompt. */
+  usage?: {
+  /** Every input token, cached ones included. */
   promptTokens: number
-  /** Number of tokens generated in the response. */
+  /** Every output token, reasoning included. */
   completionTokens: number
-  /** Total number of tokens used (prompt + completion). */
+  /** The sum of promptTokens and completionTokens. */
   totalTokens: number
-  /** Number of tokens used for internal reasoning. Billed separately. */
+  /** Deprecated in favor of completionTokensDetails.reasoningTokens. Output tokens spent reasoning, sent by some text models only. */
   thinkingTokens?: number
+  /** Input tokens by kind. Only the kinds the model reports are present. */
+  promptTokensDetails?: {
+  /** Input tokens from text. */
+  textTokens?: number
+  /** Input tokens from images. */
+  imageTokens?: number
+  /** Input tokens from video. */
+  videoTokens?: number
+  /** Input tokens from audio. */
+  audioTokens?: number
+  /** Input tokens read from the provider's cache. They are part of promptTokens. */
+  cachedTokens?: number
+  /** Input tokens written into the provider's cache. They are part of promptTokens. */
+  cacheCreationTokens?: number
+}
+  /** Output tokens by kind. Only the kinds the model reports are present. */
+  completionTokensDetails?: {
+  /** Output tokens of text. */
+  textTokens?: number
+  /** Output tokens of images. */
+  imageTokens?: number
+  /** Output tokens of audio. */
+  audioTokens?: number
+  /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
+  reasoningTokens?: number
+}
 }
 }
 
@@ -4086,61 +4224,6 @@ export type VideoInferenceResult = {
 }
 
 /**
- * Model Upload Response
- */
-export type ModelUploadResult = {
-  /** Identifier for the type of task this response belongs to. */
-  taskType?: 'modelUpload'
-  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
-  taskUUID: string
-  /** Status of the upload operation phase. */
-  status: 'validated' | 'downloaded' | 'optimized' | 'stored' | 'ready' | 'failed'
-  /** Status message or error details. */
-  message: string
-  /** The AIR identifier of the uploaded model. */
-  air?: string
-}
-
-/**
- * Get Task Details Response
- */
-export type GetTaskDetailsResult = {
-  /** Identifier for the type of task this response belongs to. */
-  taskType: 'getTaskDetails'
-  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
-  taskUUID: string
-  /** The original request array sent for this task. The structure of each object depends on the task type. */
-  request: Record<string, unknown>[]
-  /** The original API response for this task. Contains a `data` array when the task completed successfully, or an `errors` array when the task failed. */
-  response: Record<string, unknown>
-}
-
-/**
- * Media Storage Response
- */
-export type MediaStorageResult = {
-  /** Identifier for the type of task this response belongs to. */
-  taskType: 'mediaStorage'
-  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
-  taskUUID: string
-  /** The media storage operation that produced this response. */
-  operation: 'upload'
-  /** UUID of the stored media. */
-  mediaUUID: string
-  /** URL where the stored media is accessible. */
-  mediaURL: string
-} | {
-  /** Identifier for the type of task this response belongs to. */
-  taskType: 'mediaStorage'
-  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
-  taskUUID: string
-  /** The media storage operation that produced this response. */
-  operation: 'delete'
-  /** UUID of the stored media. */
-  mediaUUID: string
-}
-
-/**
  * Image Upload Response
  */
 export type ImageUploadResult = {
@@ -4155,81 +4238,24 @@ export type ImageUploadResult = {
 }
 
 /**
- * Model Search Response
+ * Task Response
  */
-export type ModelSearchResult = {
+export type GetResponseResult = {
   /** Identifier for the type of task this response belongs to. */
-  taskType: 'modelSearch'
+  taskType: 'authentication' | 'imageInference' | 'videoInference' | 'audioInference' | 'textInference' | '3dInference' | 'modelSearch' | 'modelUpload' | 'accountManagement' | 'imageUpload' | 'mediaStorage' | 'getResponse' | 'caption' | 'controlNetPreprocess' | 'imageMasking' | 'promptEnhance' | 'removeBackground' | 'upscale' | 'vectorize' | 'training' | 'tools' | 'ping'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Total number of models matching the search criteria. */
-  totalResults: number
-  /** List of models found. */
-  results: ({
-  /** Artificial Intelligence Resource identifier. */
-  air: string
-  /** Model name. */
-  name: string
-  /** Model category. */
-  category: 'checkpoint' | 'lora' | 'lycoris' | 'vae' | 'embeddings'
-  /** Model architecture. */
-  architecture: string | null
-  /** Model capabilities. */
-  capabilities: string[]
-  /** Model source. */
-  source: 'official' | 'community'
-  /** Representative image URL. */
-  heroImage: string | null
-  /** Whether the model is private. */
-  private: boolean
-  /** Whether the model is favorited. */
-  isFavorite?: boolean
-  /** Model provider. */
-  provider?: string
-  /** Short description. */
-  shortDescription?: string
-  /** Positive trigger words. */
-  positiveTriggerWords?: string
-  /** Negative trigger words. */
-  negativeTriggerWords?: string
-  /** Additional comments or notes. */
-  comment?: string
-  /** Checkpoint type. */
-  type?: 'base' | 'inpainting' | 'refiner' | 'pix2pix'
-  /** Version of the model. */
-  version?: string
-  /** Tags associated with the model. */
-  tags?: string[]
-  /** Unix timestamp of when the model was added. */
-  addedUnixTimestamp?: number
-  /** Unix timestamp of when the model was last updated. */
-  updatedDateUnixTimestamp?: number
-  /** Floating point precision of the model weights. */
-  floatingPoint?: string
-  /** Unique identifier for the model. */
-  uniqueIdentifier?: string
-  /** Default output width. */
-  defaultWidth?: number | null
-  /** Default output height. */
-  defaultHeight?: number | null
-  /** Default number of inference steps. */
-  defaultSteps?: number
-  /** Default classifier-free guidance scale. */
-  defaultCFG?: number
-  /** Default scheduler. */
-  defaultScheduler?: string
-  /** Default strength for img2img. */
-  defaultStrength?: number
-  /** Default weight for the model. */
-  defaultWeight?: number
-  /** Default frames per second. */
-  defaultFPS?: number
-  /** Default number of frames. */
-  defaultNumberOfFrames?: number
-  /** Default duration in seconds. */
-  defaultDuration?: number
-  [key: string]: unknown
-})[]
+  /** Current status of the task. */
+  status: 'processing' | 'success' | 'error'
+  /** Task progress as a percentage from 0 to 100. Returned while `status` is `processing`, and only for tasks that support progress reporting. */
+  progress?: number
+  /** Error details if the task failed. */
+  error?: {
+  /** Error code. */
+  code?: string
+  /** Error message description. */
+  message?: string
+}
   [key: string]: unknown
 }
 
@@ -4628,24 +4654,136 @@ export type AccountManagementResult = {
 }
 
 /**
- * Task Response
+ * Model Upload Response
  */
-export type GetResponseResult = {
+export type ModelUploadResult = {
   /** Identifier for the type of task this response belongs to. */
-  taskType: 'authentication' | 'imageInference' | 'videoInference' | 'audioInference' | 'textInference' | '3dInference' | 'modelSearch' | 'modelUpload' | 'accountManagement' | 'imageUpload' | 'mediaStorage' | 'getResponse' | 'caption' | 'controlNetPreprocess' | 'imageMasking' | 'promptEnhance' | 'removeBackground' | 'upscale' | 'vectorize' | 'training' | 'tools' | 'ping'
+  taskType?: 'modelUpload'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Current status of the task. */
-  status: 'processing' | 'success' | 'error'
-  /** Task progress as a percentage from 0 to 100. Returned while `status` is `processing`, and only for tasks that support progress reporting. */
-  progress?: number
-  /** Error details if the task failed. */
-  error?: {
-  /** Error code. */
-  code?: string
-  /** Error message description. */
-  message?: string
+  /** Status of the upload operation phase. */
+  status: 'validated' | 'downloaded' | 'optimized' | 'stored' | 'ready' | 'failed'
+  /** Status message or error details. */
+  message: string
+  /** The AIR identifier of the uploaded model. */
+  air?: string
 }
+
+/**
+ * Media Storage Response
+ */
+export type MediaStorageResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'mediaStorage'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** The media storage operation that produced this response. */
+  operation: 'upload'
+  /** UUID of the stored media. */
+  mediaUUID: string
+  /** URL where the stored media is accessible. */
+  mediaURL: string
+} | {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'mediaStorage'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** The media storage operation that produced this response. */
+  operation: 'delete'
+  /** UUID of the stored media. */
+  mediaUUID: string
+}
+
+/**
+ * Get Task Details Response
+ */
+export type GetTaskDetailsResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'getTaskDetails'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** The original request array sent for this task. The structure of each object depends on the task type. */
+  request: Record<string, unknown>[]
+  /** The original API response for this task. Contains a `data` array when the task completed successfully, or an `errors` array when the task failed. */
+  response: Record<string, unknown>
+}
+
+/**
+ * Model Search Response
+ */
+export type ModelSearchResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'modelSearch'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Total number of models matching the search criteria. */
+  totalResults: number
+  /** List of models found. */
+  results: ({
+  /** Artificial Intelligence Resource identifier. */
+  air: string
+  /** Model name. */
+  name: string
+  /** Model category. */
+  category: 'checkpoint' | 'lora' | 'lycoris' | 'vae' | 'embeddings'
+  /** Model architecture. */
+  architecture: string | null
+  /** Model capabilities. */
+  capabilities: string[]
+  /** Model source. */
+  source: 'official' | 'community'
+  /** Representative image URL. */
+  heroImage: string | null
+  /** Whether the model is private. */
+  private: boolean
+  /** Whether the model is favorited. */
+  isFavorite?: boolean
+  /** Model provider. */
+  provider?: string
+  /** Short description. */
+  shortDescription?: string
+  /** Positive trigger words. */
+  positiveTriggerWords?: string
+  /** Negative trigger words. */
+  negativeTriggerWords?: string
+  /** Additional comments or notes. */
+  comment?: string
+  /** Checkpoint type. */
+  type?: 'base' | 'inpainting' | 'refiner' | 'pix2pix'
+  /** Version of the model. */
+  version?: string
+  /** Tags associated with the model. */
+  tags?: string[]
+  /** Unix timestamp of when the model was added. */
+  addedUnixTimestamp?: number
+  /** Unix timestamp of when the model was last updated. */
+  updatedDateUnixTimestamp?: number
+  /** Floating point precision of the model weights. */
+  floatingPoint?: string
+  /** Unique identifier for the model. */
+  uniqueIdentifier?: string
+  /** Default output width. */
+  defaultWidth?: number | null
+  /** Default output height. */
+  defaultHeight?: number | null
+  /** Default number of inference steps. */
+  defaultSteps?: number
+  /** Default classifier-free guidance scale. */
+  defaultCFG?: number
+  /** Default scheduler. */
+  defaultScheduler?: string
+  /** Default strength for img2img. */
+  defaultStrength?: number
+  /** Default weight for the model. */
+  defaultWeight?: number
+  /** Default frames per second. */
+  defaultFPS?: number
+  /** Default number of frames. */
+  defaultNumberOfFrames?: number
+  /** Default duration in seconds. */
+  defaultDuration?: number
+  [key: string]: unknown
+})[]
   [key: string]: unknown
 }
 
@@ -4908,13 +5046,18 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'google:gemini@3.1-flash-tts': { taskType: 'audioInference', id: 'google-gemini-3-1-flash-tts' },
   'google:gemini@3.1-pro': { taskType: 'textInference', id: 'google-gemini-3-1-pro' },
   'google:gemini@3.5-flash': { taskType: 'textInference', id: 'google-gemini-3-5-flash' },
+  'google:gemini@3.8-flash-tts': { taskType: 'audioInference', id: 'google-gemini-3-8-flash-tts' },
   'google:gemini@omni-flash-1.1': { taskType: 'videoInference', id: 'google-gemini-omni-flash-1-1' },
   'google:gemini@omni-flash-1.2': { taskType: 'videoInference', id: 'google-gemini-omni-flash-1-2' },
+  'google:lyria@3-clip': { taskType: 'audioInference', id: 'google-lyria-3-clip' },
+  'google:lyria@3-pro': { taskType: 'audioInference', id: 'google-lyria-3-pro' },
   'google:nano-banana@2-lite': { taskType: 'imageInference', id: 'google-nano-banana-2-lite' },
   'google:nano-banana@2.1': { taskType: 'imageInference', id: 'google-nano-banana-2-1' },
   'google:veo@3.1-lite': { taskType: 'videoInference', id: 'google-veo-3-1-lite' },
   'heygen:avatar@4': { taskType: 'videoInference', id: 'heygen-avatar-iv' },
   'heygen:avatar@5': { taskType: 'videoInference', id: 'heygen-avatar-v' },
+  'heygen:avatar@6': { taskType: 'videoInference', id: 'heygen-avatar-6' },
+  'heygen:avatar@6-turbo': { taskType: 'videoInference', id: 'heygen-avatar-6-turbo' },
   'heygen:video-agent@0': { taskType: 'videoInference', id: 'heygen-video-agent' },
   'heygen:video-translate@1.0': { taskType: 'videoInference', id: 'heygen-video-translate-1-0' },
   'heygen:video@1.0': { taskType: 'videoInference', id: 'heygen-video-1-0' },
@@ -4928,6 +5071,8 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'ideogram:3@2': { taskType: 'imageInference', id: 'ideogram-2-0-remix' },
   'ideogram:4.5@0': { taskType: 'imageInference', id: 'ideogram-4-5' },
   'ideogram:4.5@precise-edit': { taskType: 'imageInference', id: 'ideogram-4-5-precise-edit' },
+  'ideogram:4.6@0': { taskType: 'imageInference', id: 'ideogram-4-6' },
+  'ideogram:4.6@precise-edit': { taskType: 'imageInference', id: 'ideogram-4-6-precise-edit' },
   'ideogram:4@0': { taskType: 'imageInference', id: 'ideogram-4-0' },
   'ideogram:4@1': { taskType: 'imageInference', id: 'ideogram-3-0' },
   'ideogram:4@2': { taskType: 'imageInference', id: 'ideogram-3-0-remix' },
@@ -4949,6 +5094,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'klingai:avatar@2.0-pro': { taskType: 'videoInference', id: 'klingai-avatar-2-0-pro' },
   'klingai:avatar@2.0-standard': { taskType: 'videoInference', id: 'klingai-avatar-2-0-standard' },
   'klingai:kling-image@3': { taskType: 'imageInference', id: 'klingai-image-3-0' },
+  'klingai:kling-image@4.0': { taskType: 'imageInference', id: 'klingai-image-4-0' },
   'klingai:kling-image@o1': { taskType: 'imageInference', id: 'klingai-image-o1' },
   'klingai:kling-image@o3': { taskType: 'imageInference', id: 'klingai-image-o3' },
   'klingai:kling-video@2.6-pro': { taskType: 'videoInference', id: 'klingai-video-2-6-pro' },
@@ -4996,15 +5142,11 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'minimax:h3@lite': { taskType: 'videoInference', id: 'minimax-h3-lite' },
   'minimax:h3@max': { taskType: 'videoInference', id: 'minimax-h3-max' },
   'minimax:h3@max-turbo': { taskType: 'videoInference', id: 'minimax-h3-max-turbo' },
-  'minimax:m2.7@0': { taskType: 'textInference', id: 'minimax-m2-7' },
-  'minimax:m2.7@highspeed': { taskType: 'textInference', id: 'minimax-m2-7-highspeed' },
   'minimax:m3@0': { taskType: 'textInference', id: 'minimax-m3' },
   'minimax:music@2.6': { taskType: 'audioInference', id: 'minimax-music-2-6' },
   'minimax:music@cover': { taskType: 'audioInference', id: 'minimax-music-cover' },
   'minimax:speech@2.8': { taskType: 'audioInference', id: 'minimax-speech-2-8' },
   'mirelo:1@1': { taskType: 'audioInference', id: 'mirelo-sfx-1-5' },
-  'openai:1@2': { taskType: 'imageInference', id: 'openai-gpt-image-1-mini' },
-  'openai:4@1': { taskType: 'imageInference', id: 'openai-gpt-image-1-5' },
   'openai:gpt-image@2': { taskType: 'imageInference', id: 'openai-gpt-image-2' },
   'openai:gpt-image@2.5-flare': { taskType: 'imageInference', id: 'openai-gpt-image-2-5-flare' },
   'openai:gpt-image@2.5-sunburst': { taskType: 'imageInference', id: 'openai-gpt-image-2-5-sunburst' },
@@ -5037,6 +5179,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'prunaai:p-video@2': { taskType: 'videoInference', id: 'prunaai-p-video-2' },
   'prunaai:p-video@2-pro': { taskType: 'videoInference', id: 'prunaai-p-video-2-pro' },
   'prunaai:p-video@2-pro-avatar': { taskType: 'videoInference', id: 'prunaai-p-video-2-pro-avatar' },
+  'prunaai:p-video@2-pro-lipsync': { taskType: 'videoInference', id: 'prunaai-p-video-2-pro-lipsync' },
   'prunaai:p-video@2-pro-replace': { taskType: 'videoInference', id: 'prunaai-p-video-2-pro-replace' },
   'prunaai:p-video@animate': { taskType: 'videoInference', id: 'prunaai-p-video-animate' },
   'prunaai:p-video@avatar': { taskType: 'videoInference', id: 'prunaai-p-video-avatar' },
@@ -5155,6 +5298,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'runway:4@1': { taskType: 'imageInference', id: 'runway-gen-4-image' },
   'runway:4@2': { taskType: 'imageInference', id: 'runway-gen-4-image-turbo' },
   'runway:aleph@2.0': { taskType: 'videoInference', id: 'runway-aleph-2-0' },
+  'sandai:magi@2': { taskType: 'videoInference', id: 'sandai-magi-2' },
   'skywork:skyreels@v4': { taskType: 'videoInference', id: 'skywork-skyreels-v4' },
   'sourceful:riverflow-2.0@fast': { taskType: 'imageInference', id: 'sourceful-riverflow-2-0-fast' },
   'sourceful:riverflow-2.0@pro': { taskType: 'imageInference', id: 'sourceful-riverflow-2-0-pro' },
@@ -5295,13 +5439,18 @@ export type ModelResultMap = {
   'google:gemini@3.1-flash-tts': AudioInferenceResult
   'google:gemini@3.1-pro': TextInferenceResult
   'google:gemini@3.5-flash': TextInferenceResult
+  'google:gemini@3.8-flash-tts': AudioInferenceResult
   'google:gemini@omni-flash-1.1': VideoInferenceResult
   'google:gemini@omni-flash-1.2': VideoInferenceResult
+  'google:lyria@3-clip': AudioInferenceResult
+  'google:lyria@3-pro': AudioInferenceResult
   'google:nano-banana@2-lite': ImageInferenceResult
   'google:nano-banana@2.1': ImageInferenceResult
   'google:veo@3.1-lite': VideoInferenceResult
   'heygen:avatar@4': VideoInferenceResult
   'heygen:avatar@5': VideoInferenceResult
+  'heygen:avatar@6': VideoInferenceResult
+  'heygen:avatar@6-turbo': VideoInferenceResult
   'heygen:video-agent@0': VideoInferenceResult
   'heygen:video-translate@1.0': VideoInferenceResult
   'heygen:video@1.0': VideoInferenceResult
@@ -5315,6 +5464,8 @@ export type ModelResultMap = {
   'ideogram:3@2': ImageInferenceResult
   'ideogram:4.5@0': ImageInferenceResult
   'ideogram:4.5@precise-edit': ImageInferenceResult
+  'ideogram:4.6@0': ImageInferenceResult
+  'ideogram:4.6@precise-edit': ImageInferenceResult
   'ideogram:4@0': ImageInferenceResult
   'ideogram:4@1': ImageInferenceResult
   'ideogram:4@2': ImageInferenceResult
@@ -5336,6 +5487,7 @@ export type ModelResultMap = {
   'klingai:avatar@2.0-pro': VideoInferenceResult
   'klingai:avatar@2.0-standard': VideoInferenceResult
   'klingai:kling-image@3': ImageInferenceResult
+  'klingai:kling-image@4.0': ImageInferenceResult
   'klingai:kling-image@o1': ImageInferenceResult
   'klingai:kling-image@o3': ImageInferenceResult
   'klingai:kling-video@2.6-pro': VideoInferenceResult
@@ -5383,15 +5535,11 @@ export type ModelResultMap = {
   'minimax:h3@lite': VideoInferenceResult
   'minimax:h3@max': VideoInferenceResult
   'minimax:h3@max-turbo': VideoInferenceResult
-  'minimax:m2.7@0': TextInferenceResult
-  'minimax:m2.7@highspeed': TextInferenceResult
   'minimax:m3@0': TextInferenceResult
   'minimax:music@2.6': AudioInferenceResult
   'minimax:music@cover': AudioInferenceResult
   'minimax:speech@2.8': AudioInferenceResult
   'mirelo:1@1': AudioInferenceResult
-  'openai:1@2': ImageInferenceResult
-  'openai:4@1': ImageInferenceResult
   'openai:gpt-image@2': ImageInferenceResult
   'openai:gpt-image@2.5-flare': ImageInferenceResult
   'openai:gpt-image@2.5-sunburst': ImageInferenceResult
@@ -5424,6 +5572,7 @@ export type ModelResultMap = {
   'prunaai:p-video@2': VideoInferenceResult
   'prunaai:p-video@2-pro': VideoInferenceResult
   'prunaai:p-video@2-pro-avatar': VideoInferenceResult
+  'prunaai:p-video@2-pro-lipsync': VideoInferenceResult
   'prunaai:p-video@2-pro-replace': VideoInferenceResult
   'prunaai:p-video@animate': VideoInferenceResult
   'prunaai:p-video@avatar': VideoInferenceResult
@@ -5542,6 +5691,7 @@ export type ModelResultMap = {
   'runway:4@1': ImageInferenceResult
   'runway:4@2': ImageInferenceResult
   'runway:aleph@2.0': VideoInferenceResult
+  'sandai:magi@2': VideoInferenceResult
   'skywork:skyreels@v4': VideoInferenceResult
   'sourceful:riverflow-2.0@fast': ImageInferenceResult
   'sourceful:riverflow-2.0@pro': ImageInferenceResult

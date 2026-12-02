@@ -36,11 +36,13 @@ const curated = async (client: RunwareClient, seed: number | undefined) => {
   // @ts-expect-error a value of the wrong type
   await client.run({ ...image, width: 'wide' })
   // @ts-expect-error a required field left out
-  await client.run({ model: 'runware:400@2', positivePrompt: 'a cat', width: 1024 })
+  await client.run({ model: 'runware:400@2', width: 1024, height: 1024 })
   // @ts-expect-error the taskType of another task
   await client.run({ ...image, taskType: 'videoInference' })
 
   await client.run({ ...image, inputs: { referenceImages: ['https://example.com/a.png'] } } as const)
+  const reference = { referenceImages: ['https://example.com/a.png'] }
+  await client.run({ model: 'runware:400@2', positivePrompt: 'a cat', inputs: reference })
 
   const params: ModelParams<'runware:400@2'> = { ...image }
   await client.run(params)
