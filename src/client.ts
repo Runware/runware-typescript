@@ -508,6 +508,8 @@ const abortedBy = (signal: AbortSignal | undefined): Abort => {
 // getResponse answers a taskUUID it has no record of with a row of its own
 // type, processing, for as long as it is asked. A task it knows shows its own
 // type within a second of its ACK, so one unknown for this long is not coming.
+// Only result() gives up on it: run() saw the API take the task, and failing
+// would leave it running and billed while the caller sends it again.
 const UNKNOWN_TASK_MS = 30_000
 
 const throwIfUnknownTask = (
@@ -633,7 +635,8 @@ const pollWebSocketTasks = async (
   tasks: TaskPayload[],
   transport: WebSocketTransport,
   config: SDKConfig,
-  options?: RunOptions,
+  options: RunOptions | undefined,
+  failUnknown: boolean,
 ): Promise<unknown[]> => {
   const subscribed = subscriptions(transport)
   const signal = options?.signal
@@ -770,7 +773,7 @@ const pollWebSocketTasks = async (
           throw (parsed.code === 'connection' || parsed.code === 'auth') ? pollFailed(parsed) : parsed
         }
 
-        throwIfUnknownTask(result.items, uuid, startTime)
+        if (failUnknown) { throwIfUnknownTask(result.items, uuid, startTime) }
         const successItems = result.items.filter((item) => item.status === 'success')
         resultsPerTask.set(uuid, successItems)
 
@@ -806,7 +809,7 @@ const executeWebSocketAsync = async (
   options?: RunOptions,
 ): Promise<unknown[]> => {
   await sendWebSocketAsync(tasks, transport, config, options)
-  return pollWebSocketTasks(tasks, transport, config, options)
+  return pollWebSocketTasks(tasks, transport, config, options, false)
 }
 
 const executeWebSocket = async (
@@ -924,7 +927,7 @@ const executeRest = async (
   const isAsync = tasks.some((task) => task.deliveryMethod === 'async')
   if (isAsync) {
     await sendRestAsync(tasks, transport, options)
-    const resultsPerTask = await pollRestTasks(tasks, transport, config, options)
+    const resultsPerTask = await pollRestTasks(tasks, transport, config, options, false)
     return tasks.flatMap((task) => resultsPerTask.get(task.taskUUID) ?? [])
   }
 
@@ -938,7 +941,7 @@ const executeRest = async (
   if (handedOff.length === 0) { return items }
 
   config.log.request(`${handedOff.length} sync task(s) still processing after the server wait`)
-  const polled = await pollRestTasks(handedOff, transport, config, options)
+  const polled = await pollRestTasks(handedOff, transport, config, options, false)
   return replaceHandedOffRows(items, polled)
 }
 
@@ -974,7 +977,8 @@ const pollRestTasks = async (
   tasks: TaskPayload[],
   transport: Transport,
   config: SDKConfig,
-  options?: RunOptions,
+  options: RunOptions | undefined,
+  failUnknown: boolean,
 ): Promise<Map<string, Record<string, unknown>[]>> => {
   const signal = options?.signal
   const dispatcher = createItemDispatcher(config, options)
@@ -1075,7 +1079,7 @@ const pollRestTasks = async (
         throw parsed
       }
 
-      throwIfUnknownTask(items, taskUUID, startTime)
+      if (failUnknown) { throwIfUnknownTask(items, taskUUID, startTime) }
       const successItems = items.filter((item) => item.status === 'success')
       resultsPerTask.set(taskUUID, successItems)
 
@@ -1381,9 +1385,9 @@ export const createClient = async (userConfig: UserConfig = {}): Promise<Runware
     try {
       if (transport.type === 'websocket') {
         await transport.ensureConnected?.()
-        return await pollWebSocketTasks(tasks, transport, fullConfig, options)
+        return await pollWebSocketTasks(tasks, transport, fullConfig, options, true)
       }
-      const resultsPerTask = await pollRestTasks(tasks, transport, fullConfig, options)
+      const resultsPerTask = await pollRestTasks(tasks, transport, fullConfig, options, true)
       return resultsPerTask.get(submitted.taskUUID) ?? []
     } catch (error) {
       nameTask(error, tasks[0])
