@@ -1,0 +1,73 @@
+# Changelog
+
+## 2.1.0
+
+### Added
+
+- `createClient()` reads `RUNWARE_API_KEY` when no `apiKey` is passed, on runtimes that have `process.env` (Node, Bun, Deno with `--allow-env`). On Cloudflare Workers or in a browser, pass `apiKey`. `apiKey` also accepts `undefined`, so `createClient({ apiKey: process.env.RUNWARE_API_KEY })` compiles under `strict`.
+
+### Fixed
+
+- An async request the API turned down over REST, such as an invalid parameter or missing credits, said the task "may still be running" and pointed at `getResponse`. It now comes back as the API's own error.
+- A misspelled field on a curated model gets only the error that applies, at the field, instead of the errors of every `run()` and `submit()` signature first.
+
+## 2.0.0
+
+### Added
+
+- `submit()` sends a task and returns once the API has accepted it. `result()` waits for its results as `run()` does, with what `submit()` returned or with the taskUUID alone, from the same process or another. See [Submit now, collect later](https://github.com/Runware/runware-typescript#submit-now-collect-later).
+- Every error of `run()`, `submit()` and `result()` includes the task's `taskUUID`, so `client.result(error.taskUUID)` collects a task whose wait was aborted.
+- Parameter types per model. A misspelled field, a value of the wrong type or a missing required field fails to compile, and the error gives the field. `ModelParams<'runware:400@2'>` is a model's type, for a params object you declare before the call.
+- When the connection drops before the reply of a sync task, `run()` reads the result back with `getTaskDetails`, for a single inference task with one result.
+- `safety.blockContent` moderates the request's text and input images before generation, and rejects a flagged request with no charge.
+- `usage.promptTokensDetails` and `usage.completionTokensDetails`.
+- `includeUsage` and `usage` on GPT-Image-2.5 Flare, GPT-Image-2.5 Sunburst, GPT-Image-2.6 Flare, GPT-Image-2.6 Sunburst, MiniMax H3 Image, MiniMax H3 Image Highspeed, Nano Banana 2 Lite and Nano Banana 2.1.
+- Parameter and result types for these models. The SDK runs any Runware model, including ones released after the version you have installed, and looks each one up when you call it.
+  - Gemini 3.8 Flash TTS (`google:gemini@3.8-flash-tts`)
+  - HeyGen Avatar 6 (`heygen:avatar@6`)
+  - HeyGen Avatar 6 Turbo (`heygen:avatar@6-turbo`)
+  - Ideogram 4.6 (`ideogram:4.6@0`)
+  - Ideogram 4.6 Precise Edit (`ideogram:4.6@precise-edit`)
+  - Kling IMAGE 4.0 (`klingai:kling-image@4.0`)
+  - Lyria 3 Clip (`google:lyria@3-clip`)
+  - Lyria 3 Pro (`google:lyria@3-pro`)
+  - P-Video-2-Pro-Lipsync (`prunaai:p-video@2-pro-lipsync`)
+
+### Changed
+
+- **Breaking:** a call on a model written as a literal AIR is type-checked against that model's parameters. Besides real mistakes, these stop compiling: a value TypeScript widens to `string` where the model takes a fixed set, such as `role: 'user'` in an array declared without `as const`, a generic wrapper such as `<M extends string>(model: M) => client.run({ model, ... })`, and a model typed as a union of more than 25 AIRs.
+- **Breaking:** `TextInferenceResult.usage` is optional. Check it before reading it.
+- **Breaking:** `CollectionMetadata.order` is optional.
+- **Breaking:** a network failure raises a `RunwareError` with code `connection` and the original error as its `cause`, instead of a `TypeError`.
+- **Breaking:** a sync task, or an async text or audio task, that times out fails with `retryable: false` instead of being sent again, since it may be running. The SDK sent it again before, and it could run and be billed twice.
+- The first request opens the WebSocket, so `connect()` is optional.
+- `stream()` refuses a model that does not stream text.
+- `width` and `height` are optional on the FLUX.2 models (`runware:400@1` to `runware:400@6`, `bfl:5@1`, `bfl:6@1`), which take the size of a reference image, and on Krea 2 Raw, Krea 2 Turbo, Seedream 5.0 Lite, Wan2.6 Image, Wan2.7 Image and Wan2.7 Image Pro, which use their default size.
+
+### Deprecated
+
+- `usage.thinkingTokens`, in favor of `usage.completionTokensDetails.reasoningTokens`.
+
+### Removed
+
+- Types for these models:
+  - GPT Image 1 Mini (`openai:1@2`), deactivated on December 1, 2026
+  - GPT Image 1.5 (`openai:4@1`), deactivated on December 1, 2026
+  - MiniMax M2.7 (`minimax:m2.7@0`), removed on November 18, 2026
+  - MiniMax M2.7 Highspeed (`minimax:m2.7@highspeed`), removed on November 18, 2026
+
+### Fixed
+
+- An error raised after a task may have started has `retryable: false`, the `taskUUID` and the request that reads the result, so code that retries on `retryable` never runs a task twice.
+- A request held during a WebSocket reconnect that was never sent fails as retryable, and its message says so.
+- `run(params, { timeout })` applies on REST.
+- `listCollections()` and `getCollection()` type each collection's fields. `CollectionWithModels` had lost every field except `models`.
+- The type declarations compile under `moduleResolution: nodenext`. They gave 21 errors, and every type became `any` with `skipLibCheck`.
+- `run()` no longer hangs when `connect()` or `disconnect()` overlaps its first connection, or after a `disconnect()` that was not awaited.
+- After a `disconnect()` during a reconnect backoff, the next connection reconnects on its own when it drops.
+- A `disconnect()` or a closed socket during authentication no longer keeps the process alive, and an authentication reply after `disconnect()` no longer leaves the client marked as connected.
+- When the API key is rejected while requests wait for the connection, they fail with `authFailed`.
+
+## Earlier versions
+
+Releases before 2.0.0 have no entry here. Their notes, from 1.10.0, are on the GitHub releases.
