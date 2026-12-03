@@ -531,7 +531,6 @@ const rowsToWaitFor = (rows: unknown[]): number => rows.filter((row) => (isRow(r
 const unknownTaskClock = (failUnknown: boolean) => {
   const since = new Map<string, number>()
   return {
-    // A poll that had to go out again got no answer the first time.
     restart: (taskUUID: string) => { since.delete(taskUUID) },
     check: (taskUUID: string, rows: unknown[]) => {
       if (!failUnknown) { return }
@@ -679,11 +678,17 @@ const pollWebSocketTasks = async (
     tasksByUUID.set(task.taskUUID, task)
   }
 
-  type PollResult = { items: Record<string, unknown>[], errors: Record<string, unknown>[] }
+  type PollResult = {
+    items: Record<string, unknown>[]
+    errors: Record<string, unknown>[]
+    frame: number
+  }
   const pendingPolls = new Map<string, (result: PollResult) => void>()
   const aborted = abortedBy(signal)
   const clock = unknownTaskClock(failUnknown)
-  const connections = () => transport.getConnections?.() ?? 0
+  // Frames heard, in order, and per task the last one with a record of it.
+  let framesHeard = 0
+  const lastRecordFrame = new Map<string, number>()
 
   for (const task of tasks) {
     subscribed.add(task.taskUUID, (response) => {
@@ -694,12 +699,16 @@ const pollWebSocketTasks = async (
         : null
       // Any reply with a record of the task starts the count over, also one
       // that reaches no poll, such as the reply to another wait on the task.
+      framesHeard += 1
       const rows = response.data ?? []
-      if (rows.length > 0 && !hasNoRecord(rows)) { clock.restart(task.taskUUID) }
+      if (rows.length > 0 && !hasNoRecord(rows)) {
+        lastRecordFrame.set(task.taskUUID, framesHeard)
+        clock.restart(task.taskUUID)
+      }
       const pollResolver = pendingPolls.get(task.taskUUID)
       if (!pollResolver) { return }
       pendingPolls.delete(task.taskUUID)
-      pollResolver({ items: response.data ?? [], errors: errors ?? [] })
+      pollResolver({ items: response.data ?? [], errors: errors ?? [], frame: framesHeard })
     })
   }
 
@@ -757,10 +766,6 @@ const pollWebSocketTasks = async (
           taskType: 'getResponse',
           taskUUID: uuid,
         }])
-        // A poll goes out on this connection, or on the next one when the
-        // transport holds it. Answered on any later one, it was sent again
-        // after a drop, so it did not get through.
-        const sentOn = connections() + (transport.isHeld?.(uuid) === true ? 1 : 0)
         let timerId: ReturnType<typeof setTimeout> | undefined
         try {
           const result = await Promise.race([
@@ -776,7 +781,6 @@ const pollWebSocketTasks = async (
               )
             }),
           ])
-          if (connections() !== sentOn) { clock.restart(uuid) }
           return { uuid, result }
         } finally {
           if (timerId) { clearTimeout(timerId) }
@@ -823,6 +827,8 @@ const pollWebSocketTasks = async (
           pending.delete(uuid)
           continue
         }
+        // A later reply with a record has started the count over already.
+        if ((lastRecordFrame.get(uuid) ?? 0) > result.frame) { continue }
         clock.check(uuid, result.items)
       }
 
@@ -1081,11 +1087,7 @@ const pollRestTasks = async (
     )
     const polled = await Promise.all(uuids.map(async (taskUUID) => {
       const pollTasks = normalizeTasks('getResponse', { taskUUID })
-      const pollOptions = {
-        signal,
-        timeout: perPollTimeout,
-        onRetry: () => { clock.restart(taskUUID) },
-      }
+      const pollOptions = { signal, timeout: perPollTimeout }
       const rawResponse = await transport.sendRequest(pollTasks, pollOptions)
       // REST poll response shape varies by terminal state.
       // Narrowed by toResultsArray and error checks downstream.

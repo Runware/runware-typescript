@@ -11,9 +11,8 @@ import type { TaskPayload } from '../src/types/sdk'
 import { advance, createServer, imageParams } from './ws-server'
 
 type Row = Record<string, unknown>
-// What getResponse answers for each poll: rows, or a poll that does not get
-// through (a 503 over REST, a dropped socket over WebSocket).
-type Reply = (ms: number) => unknown[] | 'fail'
+// What getResponse answers for each poll, given the milliseconds since the first.
+type Reply = (ms: number) => unknown[]
 
 // What getResponse answers for a taskUUID it has no record of.
 const noRecord: Row = { taskType: 'getResponse', status: 'processing' }
@@ -38,8 +37,7 @@ const playApi = async (transport: 'rest' | 'websocket', reply: Reply) => {
     first ??= Date.now()
     const ms = Date.now() - first
     polls.push(ms)
-    const rows = reply(ms)
-    return rows === 'fail' ? rows : rows.map((row) => (isObject(row) ? { ...row, taskUUID } : row))
+    return reply(ms).map((row) => (isObject(row) ? { ...row, taskUUID } : row))
   }
   const acknowledge = (task: TaskPayload) => ({
     data: [{
@@ -53,14 +51,12 @@ const playApi = async (transport: 'rest' | 'websocket', reply: Reply) => {
     const fetchImpl = async (_url: string, init: RequestInit) => {
       const [task] = JSON.parse(init.body as string) as TaskPayload[]
       if (task!.taskType !== 'getResponse') { return json(200, acknowledge(task!)) }
-      const rows = answer(task!.taskUUID)
-      return rows === 'fail' ? json(503, null) : json(200, { data: rows })
+      return json(200, { data: answer(task!.taskUUID) })
     }
     const client = await createClient({
       apiKey: 'k',
       transport: 'rest',
-      maxRetries: 1,
-      retryDelay: 1,
+      maxRetries: 0,
       dependencies: { fetch: fetchImpl as unknown as typeof fetch },
     })
     return {
@@ -74,12 +70,7 @@ const playApi = async (transport: 'rest' | 'websocket', reply: Reply) => {
       deliver(acknowledge(task))
       return
     }
-    const rows = answer(task.taskUUID)
-    if (rows === 'fail') {
-      server.drop()
-      return
-    }
-    deliver({ data: rows })
+    deliver({ data: answer(task.taskUUID) })
   })
   const client = await createClient({
     apiKey: 'k',
@@ -142,21 +133,6 @@ describe.each(['rest', 'websocket'] as const)('a task getResponse has no record 
 
     expect(await settle(outcome, 51_000)).toBe('pending')
     expect(notFound(await settle(outcome, 20_000))).toEqual(['notFound', 'typo'])
-  })
-
-  it('result() starts the count over after a poll that had to go out again', async () => {
-    let failed = false
-    const { client, polls } = await startApi(transport, (ms) => {
-      if (ms < 20_000 || failed) { return [noRecord] }
-      failed = true
-      return 'fail'
-    })
-    const outcome = client.result('typo')
-
-    expect(await settle(outcome, 51_000)).toBe('pending')
-    expect(failed).toBe(true)
-    expect(notFound(await settle(outcome, 20_000))).toEqual(['notFound', 'typo'])
-    expect(polls.filter((ms) => ms >= 20_000 && ms < 30_000)).toHaveLength(2)
   })
 
   it('result() keeps waiting for every row when a reply has no record of the task', async () => {
@@ -235,52 +211,6 @@ describe('a task getResponse has no record of, over REST', () => {
 })
 
 describe('a task getResponse has no record of, over WebSocket', () => {
-  it('result() keeps the count across a poll held for a reconnect', async () => {
-    let cut = false
-    const api = await startApi('websocket', (ms) => {
-      if (between(ms) && !cut) {
-        cut = true
-        // The network goes down after this reply, until after the next poll is due at 34.6s.
-        setTimeout(() => {
-          api.server!.state.down = true
-          api.server!.drop()
-          setTimeout(() => { api.server!.state.down = false }, 12_000)
-        }, 0)
-      }
-      return [noRecord]
-    })
-    const outcome = api.client.result('typo')
-
-    expect(notFound(await settle(outcome, 51_000))).toEqual(['notFound', 'typo'])
-    expect(api.server!.sockets.length).toBeGreaterThan(1)
-    expect(api.polls.filter((ms) => ms > 34_000)).toHaveLength(1)
-  })
-
-  it('result() starts the count over when a held poll is lost on the next connection', async () => {
-    let stage = 'up'
-    const api = await startApi('websocket', (ms) => {
-      if (stage === 'outage') {
-        // The held poll goes out on the new connection, which drops before answering.
-        stage = 'lost'
-        return 'fail'
-      }
-      if (between(ms) && stage === 'up') {
-        stage = 'outage'
-        setTimeout(() => {
-          api.server!.state.down = true
-          api.server!.drop()
-          setTimeout(() => { api.server!.state.down = false }, 12_000)
-        }, 0)
-      }
-      return [noRecord]
-    })
-    const outcome = api.client.result('typo')
-
-    expect(await settle(outcome, 61_000)).toBe('pending')
-    expect(stage).toBe('lost')
-    expect(notFound(await settle(outcome, 30_000))).toEqual(['notFound', 'typo'])
-  })
-
   it('result() keeps the count across an error frame that reaches no poll', async () => {
     const api = await startApi('websocket', () => [noRecord])
     let first: number | undefined
@@ -312,7 +242,8 @@ describe('a task getResponse has no record of, over WebSocket', () => {
     })
     const outcome = api.client.result('typo')
 
-    expect(await settle(outcome, 51_000)).toBe('pending')
-    expect(notFound(await settle(outcome, 20_000))).toEqual(['notFound', 'typo'])
+    // The count starts again at the next poll, at 34.6s, and not at the poll's own older reply.
+    expect(await settle(outcome, 61_000)).toBe('pending')
+    expect(notFound(await settle(outcome, 10_000))).toEqual(['notFound', 'typo'])
   })
 })

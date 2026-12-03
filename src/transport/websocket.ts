@@ -37,7 +37,6 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
   // Methods/props are accessed dynamically below.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let ws: any = null
-  let connections = 0
   let connectionState: ConnectionState = {
     connected: false,
     lastActivity: Date.now(),
@@ -281,7 +280,6 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
             connectionState.connected = true
             connectionState.lastActivity = Date.now()
             connectionState.connectedAt = Date.now()
-            connections += 1
             setupHeartbeat()
             sendInFlight()
             if (!settled) {
@@ -747,8 +745,6 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
     return connectionState.connectedAt
   }
 
-  const getConnections = (): number => connections
-
   return {
     type: 'websocket',
     connect,
@@ -758,7 +754,6 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
     isHeld,
     getSessionId,
     getConnectedAt,
-    getConnections,
     sendRequest,
     subscribeToTask,
     unsubscribeFromTask,
