@@ -405,3 +405,55 @@ describe('result() for a taskUUID the API does not know', () => {
     }
   })
 })
+
+describe('run() for a task getResponse has no record of', () => {
+  afterEach(() => { jest.useRealTimers() })
+
+  // The API took the task, so run() waits for it rather than failing while it
+  // runs and is billed.
+  it('keeps waiting past 30s over REST', async () => {
+    const api = restApi([[unknown('x')]])
+    const client = await restClient(api.fetchImpl)
+    jest.useFakeTimers()
+
+    expect(await settle(client.run({ ...imageParams, deliveryMethod: 'async' }), 60_000)).toBe('pending')
+  })
+
+  it('keeps waiting past 30s for a sync task handed off still processing', async () => {
+    const fetchImpl = async (url: string, init: RequestInit) => {
+      if (url.includes('/resolve/')) {
+        return json(200, { requestSchema: { type: 'object' }, responseSchema: null })
+      }
+      const [task] = JSON.parse(init.body as string) as TaskPayload[]
+      if (task!.taskType === 'getResponse') { return json(200, { data: [unknown(task!.taskUUID)] }) }
+      return json(200, { data: [{ ...processing(task!.taskUUID), taskType: task!.taskType }] })
+    }
+    const client = await restClient(fetchImpl)
+    jest.useFakeTimers()
+
+    expect(await settle(client.run({ ...imageParams, deliveryMethod: 'sync' }), 60_000)).toBe('pending')
+  })
+
+  it('keeps waiting past 30s over WebSocket', async () => {
+    const server = createServer()
+    server.onTask((task, deliver) => {
+      deliver({
+        data: [task.taskType === 'getResponse'
+          ? unknown(task.taskUUID)
+          : { taskType: task.taskType, taskUUID: task.taskUUID }],
+      })
+    })
+    const client = await createClient({
+      apiKey: 'k',
+      retryDelay: 1,
+      dependencies: { WebSocket: server.WebSocket },
+    })
+    jest.useFakeTimers()
+    try {
+      expect(await settle(client.run({ ...imageParams, deliveryMethod: 'async' }), 60_000)).toBe('pending')
+    } finally {
+      jest.useRealTimers()
+      await client.disconnect()
+    }
+  })
+})

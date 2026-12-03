@@ -508,48 +508,20 @@ const abortedBy = (signal: AbortSignal | undefined): Abort => {
 // getResponse answers a taskUUID it has no record of with a row of its own
 // type, processing, for as long as it is asked. A task it knows shows its own
 // type within a second of its ACK, so one unknown for this long is not coming.
+// Only result() gives up on it: run() saw the API take the task, and failing
+// would leave it running and billed while the caller sends it again.
 const UNKNOWN_TASK_MS = 30_000
 
-const isRow = (row: unknown): row is Record<string, unknown> =>
-  typeof row === 'object' && row !== null && !Array.isArray(row)
-
-// A row this client cannot read is no proof that getResponse lacks the task.
-const isNoRecord = (row: unknown): boolean => isRow(row) && row.taskType === 'getResponse'
-
-const hasNoRecord = (rows: unknown[]): boolean => rows.length > 0 && rows.every(isNoRecord)
-
-// The rows a task waits for: those that can still succeed, and those this
-// client cannot read. Waiting for any other row would never end. A null row
-// reads as an empty one.
-const rowsToWaitFor = (rows: unknown[]): number => rows.filter((row) => (isRow(row)
-  ? !isNoRecord(row) && (row.status === 'success' || row.status === 'processing')
-  : row !== null)).length
-
-// Times the replies with no record of a task, in a row. Only result() fails on
-// them: run() saw the API take the task, and failing would leave it running and
-// billed while the caller sends it again.
-const unknownTaskClock = (failUnknown: boolean) => {
-  const since = new Map<string, number>()
-  return {
-    restart: (taskUUID: string) => { since.delete(taskUUID) },
-    check: (taskUUID: string, rows: unknown[]) => {
-      if (!failUnknown) { return }
-      if (!hasNoRecord(rows)) {
-        since.delete(taskUUID)
-        return
-      }
-      const first = since.get(taskUUID)
-      if (first === undefined) {
-        since.set(taskUUID, Date.now())
-        return
-      }
-      if (Date.now() - first < UNKNOWN_TASK_MS) { return }
-      throw createRunwareError(
-        'taskNotFound',
-        `getResponse has had no record of task ${taskUUID} for ${UNKNOWN_TASK_MS / 1000}s. Check the taskUUID.`,
-      )
-    },
-  }
+const throwIfUnknownTask = (
+  items: Record<string, unknown>[],
+  taskUUID: string,
+  startTime: number,
+): void => {
+  if (items[0]?.taskType !== 'getResponse' || Date.now() - startTime < UNKNOWN_TASK_MS) { return }
+  throw createRunwareError(
+    'taskNotFound',
+    `getResponse has no record of task ${taskUUID} after ${UNKNOWN_TASK_MS / 1000}s of polling. Check the taskUUID.`,
+  )
 }
 
 // A call sends one task, and its errors name it: an abort stops the wait, not
@@ -678,17 +650,9 @@ const pollWebSocketTasks = async (
     tasksByUUID.set(task.taskUUID, task)
   }
 
-  type PollResult = {
-    items: Record<string, unknown>[]
-    errors: Record<string, unknown>[]
-    frame: number
-  }
+  type PollResult = { items: Record<string, unknown>[], errors: Record<string, unknown>[] }
   const pendingPolls = new Map<string, (result: PollResult) => void>()
   const aborted = abortedBy(signal)
-  const clock = unknownTaskClock(failUnknown)
-  // Frames heard, in order, and per task the last one with a record of it.
-  let framesHeard = 0
-  const lastRecordFrame = new Map<string, number>()
 
   for (const task of tasks) {
     subscribed.add(task.taskUUID, (response) => {
@@ -697,18 +661,10 @@ const pollWebSocketTasks = async (
       const errors = rawErrors
         ? (Array.isArray(rawErrors) ? rawErrors : [rawErrors])
         : null
-      // Any reply with a record of the task starts the count over, also one
-      // that reaches no poll, such as the reply to another wait on the task.
-      framesHeard += 1
-      const rows = response.data ?? []
-      if (rows.length > 0 && !hasNoRecord(rows)) {
-        lastRecordFrame.set(task.taskUUID, framesHeard)
-        clock.restart(task.taskUUID)
-      }
       const pollResolver = pendingPolls.get(task.taskUUID)
       if (!pollResolver) { return }
       pendingPolls.delete(task.taskUUID)
-      pollResolver({ items: response.data ?? [], errors: errors ?? [], frame: framesHeard })
+      pollResolver({ items: response.data ?? [], errors: errors ?? [] })
     })
   }
 
@@ -817,19 +773,16 @@ const pollWebSocketTasks = async (
           throw (parsed.code === 'connection' || parsed.code === 'auth') ? pollFailed(parsed) : parsed
         }
 
+        if (failUnknown) { throwIfUnknownTask(result.items, uuid, startTime) }
         const successItems = result.items.filter((item) => item.status === 'success')
         resultsPerTask.set(uuid, successItems)
 
         // getResponse lists a row per result from the start, so a task read
         // without its numberResults still waits for every one.
-        const expected = Math.max(expectedPerTask.get(uuid) ?? 1, rowsToWaitFor(result.items))
+        const expected = Math.max(expectedPerTask.get(uuid) ?? 1, result.items.length)
         if (successItems.length >= expected) {
           pending.delete(uuid)
-          continue
         }
-        // A later reply with a record has started the count over already.
-        if ((lastRecordFrame.get(uuid) ?? 0) > result.frame) { continue }
-        clock.check(uuid, result.items)
       }
 
       pollNumber += 1
@@ -901,10 +854,9 @@ const createItemDispatcher = (config: SDKConfig, options?: RunOptions) => {
     try { cb(item) } catch (error) { config.log.warn('User callback threw', error) }
   }
 
-  const dispatch = (items: unknown[]): void => {
+  const dispatch = (items: Record<string, unknown>[]): void => {
     if (!options?.onResult && !options?.onProgress) { return }
     items.forEach((item, idx) => {
-      if (!isRow(item)) { return }
       const key = keyFor(item, idx)
       const status = item.status as string | undefined
       if (status === 'success' || status === 'error') {
@@ -1017,7 +969,7 @@ const replaceHandedOffRows = (
  * Polls getResponse until every task has its results. One poll per unique
  * taskUUID per cycle — the server returns the full state (all N items for a
  * numberResults=N task) every time. A task is done when its successful rows
- * reach `task.numberResults` and the rows the poll lists that can still finish.
+ * reach `task.numberResults` or the rows the poll lists, whichever is larger.
  * The ACK is no guide: it lists one placeholder per task regardless of
  * numberResults.
  */
@@ -1030,7 +982,6 @@ const pollRestTasks = async (
 ): Promise<Map<string, Record<string, unknown>[]>> => {
   const signal = options?.signal
   const dispatcher = createItemDispatcher(config, options)
-  const clock = unknownTaskClock(failUnknown)
 
   const expectedPerTask = new Map<string, number>()
   const resultsPerTask = new Map<string, Record<string, unknown>[]>()
@@ -1102,13 +1053,13 @@ const pollRestTasks = async (
     })
 
     for (const { taskUUID, response: pollResponse } of polled) {
-      const items: unknown[] = Array.isArray(pollResponse?.data)
+      const items: Record<string, unknown>[] = Array.isArray(pollResponse?.data)
         ? pollResponse.data : []
       const topLevelErrors: Record<string, unknown>[] = Array.isArray(pollResponse?.errors)
         ? pollResponse.errors : []
       const itemErrors = items
-        .filter((item) => isRow(item) && item.status === 'error')
-        .map((item) => rowError(item as Record<string, unknown>, taskUUID))
+        .filter((item) => item.status === 'error')
+        .map((item) => rowError(item, taskUUID))
       const errors = [...topLevelErrors, ...itemErrors]
 
       // Fire callbacks BEFORE throwing — so users see partial outcomes
@@ -1128,17 +1079,16 @@ const pollRestTasks = async (
         throw parsed
       }
 
-      const successItems = items.filter((item) => isRow(item) && item.status === 'success')
-      resultsPerTask.set(taskUUID, successItems as Record<string, unknown>[])
+      if (failUnknown) { throwIfUnknownTask(items, taskUUID, startTime) }
+      const successItems = items.filter((item) => item.status === 'success')
+      resultsPerTask.set(taskUUID, successItems)
 
       // getResponse lists a row per result from the start, so a task read
       // without its numberResults still waits for every one.
-      const expected = Math.max(expectedPerTask.get(taskUUID) ?? 1, rowsToWaitFor(items))
+      const expected = Math.max(expectedPerTask.get(taskUUID) ?? 1, items.length)
       if (successItems.length >= expected) {
         pending.delete(taskUUID)
-        continue
       }
-      clock.check(taskUUID, items)
     }
 
     pollNumber += 1
