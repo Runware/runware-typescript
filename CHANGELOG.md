@@ -1,5 +1,39 @@
 # Changelog
 
+## 3.0.0
+
+### Added
+
+- `ModelResult<'air'>`, the result type of one curated model, as `ModelParams<'air'>` is its params type. See [TypeScript](https://github.com/Runware/runware-typescript#typescript).
+- `outputs` on the results of these models, which return it:
+  - FLUX 3 Video (`bfl:flux@3-video`)
+  - Gemini Omni Flash 1.2 (`google:gemini@omni-flash-1.2`)
+  - HeyGen Voice 1.0 (`heygen:voice@1.0`)
+  - HeyGen Voice 1.0 Turbo (`heygen:voice@1.0-turbo`)
+  - HeyGen Voice 1.0 Turbo Free (`heygen:voice@1.0-turbo-free`)
+  - Ideogram Layerize Text (`ideogram:layerize-text@0`)
+  - Lyria 3 Clip (`google:lyria@3-clip`)
+  - Lyria 3 Pro (`google:lyria@3-pro`)
+  - Recraft V4 Styles (`recraft:v4@styles`)
+  - Recraft V4 Styles Pro (`recraft:v4@styles-pro`)
+  - Recraft V4 Styles Pro Vector (`recraft:v4@styles-pro-vector`)
+  - Recraft V4 Styles Vector (`recraft:v4@styles-vector`)
+  - Seedance 2.5 (`bytedance:seedance@2.5`)
+  - Seedream 5.0 Flash (`bytedance:seedream@5.0-flash`)
+  - Seedream 5.0 Pro (`bytedance:seedream@5.0-pro`)
+  - Seedream 5.5 (`bytedance:seedream@5.5`)
+- `reasoningContent` on the results of these models:
+  - Claude Fable 5 (`anthropic:claude@fable-5`)
+  - MiniMax M3 (`minimax:m3@0`)
+- `structuredPrompt` on the results of these models:
+  - Ideogram 4.0 (`ideogram:4@0`)
+  - Ideogram 4.0 Remix (`ideogram:4@remix`)
+- `thoughtSignature` on the results of Gemini 3.5 Flash (`google:gemini@3.5-flash`).
+
+### Changed
+
+- **Breaking:** a call on a curated model written as a literal AIR returns that model's own result type, with the fields that model returns, instead of every field of its task. Reading a field the model never returns, most often `seed` or `usage`, such as `seed` on GPT Image 2.5 Flare (`openai:gpt-image@2.5-flare`), no longer compiles. It was always `undefined`.
+
 ## 2.1.0
 
 ### Added
