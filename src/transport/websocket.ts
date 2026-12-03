@@ -37,6 +37,7 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
   // Methods/props are accessed dynamically below.
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let ws: any = null
+  let connections = 0
   let connectionState: ConnectionState = {
     connected: false,
     lastActivity: Date.now(),
@@ -161,7 +162,8 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
       // Group items by taskUUID so each callback gets the whole batch in one
       // call (server often returns N items in a single frame for numberResults > 1).
       const itemsByTask = new Map<string, Record<string, unknown>[]>()
-      for (const item of response.data as Array<Record<string, unknown>>) {
+      for (const item of response.data as Array<Record<string, unknown> | null>) {
+        if (item === null || typeof item !== 'object') { continue }
         if (item.taskType === 'ping' && item.pong === true) { continue }
 
         if (item.taskType === 'authentication') {
@@ -280,6 +282,7 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
             connectionState.connected = true
             connectionState.lastActivity = Date.now()
             connectionState.connectedAt = Date.now()
+            connections += 1
             setupHeartbeat()
             sendInFlight()
             if (!settled) {
@@ -745,6 +748,8 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
     return connectionState.connectedAt
   }
 
+  const getConnections = (): number => connections
+
   return {
     type: 'websocket',
     connect,
@@ -754,6 +759,7 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
     isHeld,
     getSessionId,
     getConnectedAt,
+    getConnections,
     sendRequest,
     subscribeToTask,
     unsubscribeFromTask,

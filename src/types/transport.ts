@@ -44,6 +44,8 @@ export type ConnectionState = {
 export type RequestOptions = {
   timeout?: number | undefined
   signal?: AbortSignal | undefined
+  // Called when an attempt failed and the request is about to go out again.
+  onRetry?: (() => void) | undefined
   [key: string]: unknown
 }
 
@@ -66,6 +68,8 @@ export type WebSocketTransport = BaseTransport & {
   isConnected: () => boolean
   getSessionId: () => string | undefined
   getConnectedAt: () => number | undefined
+  /** How many connections have authenticated so far. */
+  getConnections?: () => number
   sendRequest: (data: TaskPayload | TaskPayload[], options?: RequestOptions) => Promise<void>
   subscribeToTask: (taskUUID: string, callback: ResponseCallback<WsResponse>) => void
   /** Without a callback, every subscriber of the task goes. */

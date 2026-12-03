@@ -147,7 +147,8 @@ export const createRestTransport = (config: SDKConfig): RestTransport => {
     const attempts: Attempts = { count: 0, mayHaveArrived: false }
 
     try {
-      return await fetchWithRetry(payload, resendable, attempts, requestTimeout, options?.signal)
+      const { signal, onRetry } = options ?? {}
+      return await fetchWithRetry(payload, resendable, attempts, requestTimeout, signal, onRetry)
     } catch (error: unknown) {
       if (options?.signal?.aborted) {
         throw createRunwareError('aborted', 'Request aborted')
@@ -172,6 +173,7 @@ export const createRestTransport = (config: SDKConfig): RestTransport => {
     attempts: Attempts,
     requestTimeout: number,
     externalSignal: AbortSignal | undefined,
+    retrying: (() => void) | undefined,
   ): Promise<T> => {
     const hasAsyncSubmission = payload.some(isDedupedAsyncSubmission)
     const [firstTask] = payload
@@ -302,6 +304,7 @@ export const createRestTransport = (config: SDKConfig): RestTransport => {
             return 'unknown'
           })()
           config.log.retry(`Retrying after ${reason}, attempt ${attempt}/${config.maxRetries} in ${Math.round(delayMs)}ms`)
+          retrying?.()
         },
       },
     )

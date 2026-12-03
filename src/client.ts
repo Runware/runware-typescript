@@ -510,16 +510,45 @@ const abortedBy = (signal: AbortSignal | undefined): Abort => {
 // type within a second of its ACK, so one unknown for this long is not coming.
 const UNKNOWN_TASK_MS = 30_000
 
-const throwIfUnknownTask = (
-  items: Record<string, unknown>[],
-  taskUUID: string,
-  startTime: number,
-): void => {
-  if (items[0]?.taskType !== 'getResponse' || Date.now() - startTime < UNKNOWN_TASK_MS) { return }
-  throw createRunwareError(
-    'taskNotFound',
-    `getResponse has no record of task ${taskUUID} after ${UNKNOWN_TASK_MS / 1000}s of polling. Check the taskUUID.`,
-  )
+const isRow = (row: unknown): row is Record<string, unknown> =>
+  typeof row === 'object' && row !== null && !Array.isArray(row)
+
+// A row this client cannot read is no proof that getResponse lacks the task.
+const isNoRecord = (row: unknown): boolean => isRow(row) && row.taskType === 'getResponse'
+
+// The rows a task waits for: those that can still succeed, and those this
+// client cannot read. Waiting for any other row would never end. A null row
+// reads as an empty one.
+const rowsToWaitFor = (rows: unknown[]): number => rows.filter((row) => (isRow(row)
+  ? !isNoRecord(row) && (row.status === 'success' || row.status === 'processing')
+  : row !== null)).length
+
+// Times the replies with no record of a task, in a row. Only result() fails on
+// them: run() saw the API take the task, and failing would leave it running and
+// billed while the caller sends it again.
+const unknownTaskClock = (failUnknown: boolean) => {
+  const since = new Map<string, number>()
+  return {
+    // A poll that had to go out again got no answer the first time.
+    restart: (taskUUID: string) => { since.delete(taskUUID) },
+    check: (taskUUID: string, rows: unknown[]) => {
+      if (!failUnknown) { return }
+      if (rows.length === 0 || !rows.every(isNoRecord)) {
+        since.delete(taskUUID)
+        return
+      }
+      const first = since.get(taskUUID)
+      if (first === undefined) {
+        since.set(taskUUID, Date.now())
+        return
+      }
+      if (Date.now() - first < UNKNOWN_TASK_MS) { return }
+      throw createRunwareError(
+        'taskNotFound',
+        `getResponse has had no record of task ${taskUUID} for ${UNKNOWN_TASK_MS / 1000}s. Check the taskUUID.`,
+      )
+    },
+  }
 }
 
 // A call sends one task, and its errors name it: an abort stops the wait, not
@@ -633,7 +662,8 @@ const pollWebSocketTasks = async (
   tasks: TaskPayload[],
   transport: WebSocketTransport,
   config: SDKConfig,
-  options?: RunOptions,
+  options: RunOptions | undefined,
+  failUnknown: boolean,
 ): Promise<unknown[]> => {
   const subscribed = subscriptions(transport)
   const signal = options?.signal
@@ -650,6 +680,8 @@ const pollWebSocketTasks = async (
   type PollResult = { items: Record<string, unknown>[], errors: Record<string, unknown>[] }
   const pendingPolls = new Map<string, (result: PollResult) => void>()
   const aborted = abortedBy(signal)
+  const clock = unknownTaskClock(failUnknown)
+  const connections = () => transport.getConnections?.() ?? 0
 
   for (const task of tasks) {
     subscribed.add(task.taskUUID, (response) => {
@@ -719,6 +751,10 @@ const pollWebSocketTasks = async (
           taskType: 'getResponse',
           taskUUID: uuid,
         }])
+        // A poll goes out on this connection, or on the next one when the
+        // transport holds it. Answered on any later one, it was sent again
+        // after a drop, so it did not get through.
+        const sentOn = connections() + (transport.isHeld?.(uuid) === true ? 1 : 0)
         let timerId: ReturnType<typeof setTimeout> | undefined
         try {
           const result = await Promise.race([
@@ -734,6 +770,7 @@ const pollWebSocketTasks = async (
               )
             }),
           ])
+          if (connections() !== sentOn) { clock.restart(uuid) }
           return { uuid, result }
         } finally {
           if (timerId) { clearTimeout(timerId) }
@@ -770,16 +807,17 @@ const pollWebSocketTasks = async (
           throw (parsed.code === 'connection' || parsed.code === 'auth') ? pollFailed(parsed) : parsed
         }
 
-        throwIfUnknownTask(result.items, uuid, startTime)
         const successItems = result.items.filter((item) => item.status === 'success')
         resultsPerTask.set(uuid, successItems)
 
         // getResponse lists a row per result from the start, so a task read
         // without its numberResults still waits for every one.
-        const expected = Math.max(expectedPerTask.get(uuid) ?? 1, result.items.length)
+        const expected = Math.max(expectedPerTask.get(uuid) ?? 1, rowsToWaitFor(result.items))
         if (successItems.length >= expected) {
           pending.delete(uuid)
+          continue
         }
+        clock.check(uuid, result.items)
       }
 
       pollNumber += 1
@@ -806,7 +844,7 @@ const executeWebSocketAsync = async (
   options?: RunOptions,
 ): Promise<unknown[]> => {
   await sendWebSocketAsync(tasks, transport, config, options)
-  return pollWebSocketTasks(tasks, transport, config, options)
+  return pollWebSocketTasks(tasks, transport, config, options, false)
 }
 
 const executeWebSocket = async (
@@ -851,9 +889,10 @@ const createItemDispatcher = (config: SDKConfig, options?: RunOptions) => {
     try { cb(item) } catch (error) { config.log.warn('User callback threw', error) }
   }
 
-  const dispatch = (items: Record<string, unknown>[]): void => {
+  const dispatch = (items: unknown[]): void => {
     if (!options?.onResult && !options?.onProgress) { return }
     items.forEach((item, idx) => {
+      if (!isRow(item)) { return }
       const key = keyFor(item, idx)
       const status = item.status as string | undefined
       if (status === 'success' || status === 'error') {
@@ -924,7 +963,7 @@ const executeRest = async (
   const isAsync = tasks.some((task) => task.deliveryMethod === 'async')
   if (isAsync) {
     await sendRestAsync(tasks, transport, options)
-    const resultsPerTask = await pollRestTasks(tasks, transport, config, options)
+    const resultsPerTask = await pollRestTasks(tasks, transport, config, options, false)
     return tasks.flatMap((task) => resultsPerTask.get(task.taskUUID) ?? [])
   }
 
@@ -938,7 +977,7 @@ const executeRest = async (
   if (handedOff.length === 0) { return items }
 
   config.log.request(`${handedOff.length} sync task(s) still processing after the server wait`)
-  const polled = await pollRestTasks(handedOff, transport, config, options)
+  const polled = await pollRestTasks(handedOff, transport, config, options, false)
   return replaceHandedOffRows(items, polled)
 }
 
@@ -966,7 +1005,7 @@ const replaceHandedOffRows = (
  * Polls getResponse until every task has its results. One poll per unique
  * taskUUID per cycle — the server returns the full state (all N items for a
  * numberResults=N task) every time. A task is done when its successful rows
- * reach `task.numberResults` or the rows the poll lists, whichever is larger.
+ * reach `task.numberResults` and the rows the poll lists that can still finish.
  * The ACK is no guide: it lists one placeholder per task regardless of
  * numberResults.
  */
@@ -974,10 +1013,12 @@ const pollRestTasks = async (
   tasks: TaskPayload[],
   transport: Transport,
   config: SDKConfig,
-  options?: RunOptions,
+  options: RunOptions | undefined,
+  failUnknown: boolean,
 ): Promise<Map<string, Record<string, unknown>[]>> => {
   const signal = options?.signal
   const dispatcher = createItemDispatcher(config, options)
+  const clock = unknownTaskClock(failUnknown)
 
   const expectedPerTask = new Map<string, number>()
   const resultsPerTask = new Map<string, Record<string, unknown>[]>()
@@ -1034,7 +1075,11 @@ const pollRestTasks = async (
     )
     const polled = await Promise.all(uuids.map(async (taskUUID) => {
       const pollTasks = normalizeTasks('getResponse', { taskUUID })
-      const pollOptions = { signal, timeout: perPollTimeout }
+      const pollOptions = {
+        signal,
+        timeout: perPollTimeout,
+        onRetry: () => { clock.restart(taskUUID) },
+      }
       const rawResponse = await transport.sendRequest(pollTasks, pollOptions)
       // REST poll response shape varies by terminal state.
       // Narrowed by toResultsArray and error checks downstream.
@@ -1049,13 +1094,13 @@ const pollRestTasks = async (
     })
 
     for (const { taskUUID, response: pollResponse } of polled) {
-      const items: Record<string, unknown>[] = Array.isArray(pollResponse?.data)
+      const items: unknown[] = Array.isArray(pollResponse?.data)
         ? pollResponse.data : []
       const topLevelErrors: Record<string, unknown>[] = Array.isArray(pollResponse?.errors)
         ? pollResponse.errors : []
       const itemErrors = items
-        .filter((item) => item.status === 'error')
-        .map((item) => rowError(item, taskUUID))
+        .filter((item) => isRow(item) && item.status === 'error')
+        .map((item) => rowError(item as Record<string, unknown>, taskUUID))
       const errors = [...topLevelErrors, ...itemErrors]
 
       // Fire callbacks BEFORE throwing — so users see partial outcomes
@@ -1075,16 +1120,17 @@ const pollRestTasks = async (
         throw parsed
       }
 
-      throwIfUnknownTask(items, taskUUID, startTime)
-      const successItems = items.filter((item) => item.status === 'success')
-      resultsPerTask.set(taskUUID, successItems)
+      const successItems = items.filter((item) => isRow(item) && item.status === 'success')
+      resultsPerTask.set(taskUUID, successItems as Record<string, unknown>[])
 
       // getResponse lists a row per result from the start, so a task read
       // without its numberResults still waits for every one.
-      const expected = Math.max(expectedPerTask.get(taskUUID) ?? 1, items.length)
+      const expected = Math.max(expectedPerTask.get(taskUUID) ?? 1, rowsToWaitFor(items))
       if (successItems.length >= expected) {
         pending.delete(taskUUID)
+        continue
       }
+      clock.check(taskUUID, items)
     }
 
     pollNumber += 1
@@ -1381,9 +1427,9 @@ export const createClient = async (userConfig: UserConfig = {}): Promise<Runware
     try {
       if (transport.type === 'websocket') {
         await transport.ensureConnected?.()
-        return await pollWebSocketTasks(tasks, transport, fullConfig, options)
+        return await pollWebSocketTasks(tasks, transport, fullConfig, options, true)
       }
-      const resultsPerTask = await pollRestTasks(tasks, transport, fullConfig, options)
+      const resultsPerTask = await pollRestTasks(tasks, transport, fullConfig, options, true)
       return resultsPerTask.get(submitted.taskUUID) ?? []
     } catch (error) {
       nameTask(error, tasks[0])
