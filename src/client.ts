@@ -516,6 +516,8 @@ const isRow = (row: unknown): row is Record<string, unknown> =>
 // A row this client cannot read is no proof that getResponse lacks the task.
 const isNoRecord = (row: unknown): boolean => isRow(row) && row.taskType === 'getResponse'
 
+const hasNoRecord = (rows: unknown[]): boolean => rows.length > 0 && rows.every(isNoRecord)
+
 // The rows a task waits for: those that can still succeed, and those this
 // client cannot read. Waiting for any other row would never end. A null row
 // reads as an empty one.
@@ -533,7 +535,7 @@ const unknownTaskClock = (failUnknown: boolean) => {
     restart: (taskUUID: string) => { since.delete(taskUUID) },
     check: (taskUUID: string, rows: unknown[]) => {
       if (!failUnknown) { return }
-      if (rows.length === 0 || !rows.every(isNoRecord)) {
+      if (!hasNoRecord(rows)) {
         since.delete(taskUUID)
         return
       }
@@ -690,6 +692,10 @@ const pollWebSocketTasks = async (
       const errors = rawErrors
         ? (Array.isArray(rawErrors) ? rawErrors : [rawErrors])
         : null
+      // Any reply with a record of the task starts the count over, also one
+      // that reaches no poll, such as the reply to another wait on the task.
+      const rows = response.data ?? []
+      if (rows.length > 0 && !hasNoRecord(rows)) { clock.restart(task.taskUUID) }
       const pollResolver = pendingPolls.get(task.taskUUID)
       if (!pollResolver) { return }
       pendingPolls.delete(task.taskUUID)

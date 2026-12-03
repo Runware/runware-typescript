@@ -183,8 +183,8 @@ describe.each(['rest', 'websocket'] as const)('a task getResponse has no record 
 })
 
 // Only REST hands a sync task still running over to polling, and the WebSocket
-// transport drops a reply with no rows and every row with no taskUUID, so these
-// cases reach only REST polls.
+// transport routes rows by taskUUID, so an empty reply or a row it cannot route
+// never reaches a WebSocket poll.
 describe('a task getResponse has no record of, over REST', () => {
   it('run() waits past 30s of no record for a sync task handed back processing', async () => {
     const { client } = await startApi('rest', (ms) => (ms < 60_000 ? [noRecord] : [done('i1')]))
@@ -281,9 +281,38 @@ describe('a task getResponse has no record of, over WebSocket', () => {
     expect(notFound(await settle(outcome, 30_000))).toEqual(['notFound', 'typo'])
   })
 
-  it('reads the other rows of a reply with a null row', async () => {
-    const { client } = await startApi('websocket', () => [done('i1'), null])
+  it('result() keeps the count across an error frame that reaches no poll', async () => {
+    const api = await startApi('websocket', () => [noRecord])
+    let first: number | undefined
+    api.server!.onTask((task, deliver) => {
+      first ??= Date.now()
+      deliver({ data: [{ ...noRecord, taskUUID: task.taskUUID }] })
+      if (between(Date.now() - first)) {
+        setTimeout(() => {
+          deliver({ errors: [{ code: 'invalidModel', message: 'Another call failed', taskUUID: task.taskUUID }] })
+        }, 2000)
+      }
+    })
+    const outcome = api.client.result('typo')
 
-    expect(imageUUIDs(await settle(client.run(imageParams), 5000))).toEqual(['i1'])
+    expect(notFound(await settle(outcome, 41_000))).toEqual(['notFound', 'typo'])
+  })
+
+  it('result() starts the count over on a reply that lists the task and reaches no poll', async () => {
+    const api = await startApi('websocket', () => [noRecord])
+    let first: number | undefined
+    api.server!.onTask((task, deliver) => {
+      first ??= Date.now()
+      const rows = [{ ...noRecord, taskUUID: task.taskUUID }]
+      deliver({ data: rows })
+      // A second reply for the same poll, as another wait on the task would get.
+      if (between(Date.now() - first)) {
+        deliver({ data: [noRecord, running].map((row) => ({ ...row, taskUUID: task.taskUUID })) })
+      }
+    })
+    const outcome = api.client.result('typo')
+
+    expect(await settle(outcome, 51_000)).toBe('pending')
+    expect(notFound(await settle(outcome, 20_000))).toEqual(['notFound', 'typo'])
   })
 })

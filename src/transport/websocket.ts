@@ -162,8 +162,7 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
       // Group items by taskUUID so each callback gets the whole batch in one
       // call (server often returns N items in a single frame for numberResults > 1).
       const itemsByTask = new Map<string, Record<string, unknown>[]>()
-      for (const item of response.data as Array<Record<string, unknown> | null>) {
-        if (item === null || typeof item !== 'object') { continue }
+      for (const item of response.data as Array<Record<string, unknown>>) {
         if (item.taskType === 'ping' && item.pong === true) { continue }
 
         if (item.taskType === 'authentication') {
