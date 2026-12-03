@@ -804,7 +804,15 @@ const params: ModelParams<'runware:400@1'> = {
 const images = await client.run(params)
 ```
 
-Any other model, such as a community fine-tune, takes loose params. A generic such as `run<'image'>` skips a curated model's own type.
+The result is typed with the fields that model returns, so reading one it never returns, such as `seed` on a model that takes none, fails to compile. `ModelResult` names that type:
+
+```typescript
+import type { ModelResult } from '@runware/sdk'
+
+const save = (image: ModelResult<'runware:400@1'>) => image.imageURL
+```
+
+Any other model, such as a community fine-tune, takes loose params. A generic such as `run<'image'>` skips a curated model's own types.
 
 ## License
 

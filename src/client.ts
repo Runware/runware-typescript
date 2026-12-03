@@ -5,7 +5,6 @@ import type { Transport, WebSocketTransport, WsResponse } from './types/transpor
 import type {
   SchemaKey,
   SchemaMap,
-  ModelResultMap,
   ModelAIR,
   RoutedMap,
   RoutedTaskType,
@@ -13,6 +12,7 @@ import type {
   RunParams,
 } from './types/task-map.js'
 import type { ModelParamsMap } from './types/model-params.js'
+import type { ModelResultMap } from './types/model-results.js'
 import type { TextStream } from './types/stream.js'
 import type { Registry } from './registry.js'
 

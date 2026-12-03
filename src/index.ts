@@ -2,7 +2,6 @@ export type { RunwareClient } from './client.js'
 export type {
   SchemaKey,
   SchemaMap,
-  ModelResultMap,
   ModelAIR,
   RoutedMap,
   RoutedTaskType,
@@ -60,6 +59,7 @@ export type {
   RoutedVectorizeParams,
 } from './types/task-map.js'
 export type { ModelParams, ModelParamsMap } from './types/model-params.js'
+export type { ModelResult, ModelResultMap } from './types/model-results.js'
 export type { TextStream, TextStreamResult, TextStreamChunk } from './types/stream.js'
 export type {
   ServerlessTask,

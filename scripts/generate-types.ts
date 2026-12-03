@@ -2,8 +2,8 @@
  * TypeScript type generator for the Runware SDK.
  *
  * Reads `schema-map.json` from the schemas service — the same bundle the
- * Python generator consumes — and emits `src/types/task-map.ts` and
- * `src/types/model-params.ts`.
+ * Python generator consumes — and emits `src/types/task-map.ts`,
+ * `src/types/model-params.ts` and `src/types/model-results.ts`.
  *
  * Source resolution order:
  *   1. `RUNWARE_SCHEMA_MAP_PATH` env var (a path to a local JSON file)
@@ -26,6 +26,7 @@ const OUTPUT_PATH = join(ROOT, 'src', 'types', 'task-map.ts')
 // Types only, kept apart from task-map.ts so the bundle's source map does not
 // carry them.
 const MODEL_PARAMS_PATH = join(ROOT, 'src', 'types', 'model-params.ts')
+const MODEL_RESULTS_PATH = join(ROOT, 'src', 'types', 'model-results.ts')
 // Optional local checkout fallback for offline dev. Real usage hits REMOTE_URL.
 const LOCAL_FALLBACK = resolve(ROOT, '..', 'schemas', 'dist-worker', 'schema-map.json')
 const REMOTE_URL = `https://schemas.runware.ai/releases/${SCHEMAS_VERSION}/schema-map.json`
@@ -490,14 +491,20 @@ const main = async () => {
   }
 
   // ----- curated models -----
-  type ModelEntry = { model: string, taskType: string, id: string, requestSchema: Json }
+  type ModelEntry = {
+    model: string, taskType: string, id: string, requestSchema: Json, responseSchema?: Json | null,
+  }
   const modelEntries: ModelEntry[] = []
   for (const entry of schemaMap.inference ?? []) {
     if (!entry.air || !entry.requestSchema) { continue }
     const taskType = extractTaskType(entry.requestSchema)
     if (!taskType) { continue }
     modelEntries.push({
-      model: entry.air, taskType, id: entry.slug, requestSchema: entry.requestSchema,
+      model: entry.air,
+      taskType,
+      id: entry.slug,
+      requestSchema: entry.requestSchema,
+      responseSchema: entry.responseSchema,
     })
   }
 
@@ -571,10 +578,14 @@ const main = async () => {
   const modelResultLines: string[] = []
   const modelParamsOutput: string[] = [`${header}import type { ModelAIR } from './task-map.js'
 `]
+  const modelResultsOutput: string[] = []
+  // A model without its own response falls back to its task's result type.
+  const taskResultImports = new Set<string>(['ModelAIR'])
+  const curatedModels: string[] = []
   const seenModels = new Set<string>()
   const sortedModels = modelEntries.sort((a, b) => a.model.localeCompare(b.model))
   for (const {
-    model, taskType, id, requestSchema,
+    model, taskType, id, requestSchema, responseSchema,
   } of sortedModels) {
     if (seenModels.has(model)) { continue }
     seenModels.add(model)
@@ -590,7 +601,19 @@ const main = async () => {
     }))
     modelParamsOutput.push('')
     modelParamsLines.push(`  '${model}': ${paramsType}`)
-    modelResultLines.push(`  '${model}': ${resultType}`)
+    curatedModels.push(model)
+    if (responseSchema) {
+      const modelResultType = toPascalCase(id) + 'Result'
+      modelResultsOutput.push(emitType(modelResultType, responseSchema, {
+        stripTaskFields: false,
+        description: `Result of \`${model}\`.`,
+      }))
+      modelResultsOutput.push('')
+      modelResultLines.push(`  '${model}': ${modelResultType}`)
+    } else {
+      taskResultImports.add(resultType)
+      modelResultLines.push(`  '${model}': ${resultType}`)
+    }
   }
 
   output.push(`
@@ -652,16 +675,9 @@ export const models: Record<string, { taskType: string, id: string }> = {
 ${modelLines.join(',\n')}
 }
 
-/**
- * Curated model AIRs → result type. Enables automatic return-type narrowing:
- * \`client.run({ model: 'inworld:tts@2' })\` returns \`AudioInferenceResult[]\`
- * without an explicit generic.
- */
-export type ModelResultMap = {
-${modelResultLines.join('\n')}
-}
-
-export type ModelAIR = keyof ModelResultMap
+/** The AIR of every curated model. */
+export type ModelAIR =
+${curatedModels.map((model) => `  | '${model}'`).join('\n')}
 
 /** Loose params for untyped \`.run()\` calls — model + anything. */
 export type RunParams = {
@@ -682,11 +698,26 @@ ${modelParamsLines.join('\n')}
 export type ModelParams<M extends ModelAIR> = ModelParamsMap[M]
 `)
 
+  modelResultsOutput.unshift(`${header}import type { ${[...taskResultImports].sort().join(', ')} } from './task-map.js'
+`)
+  modelResultsOutput.push(`/**
+ * Curated model AIRs → result type, the fields that model returns:
+ * \`client.run({ model: 'inworld:tts@2', ... })\` returns \`InworldTts2Result[]\`.
+ */
+export type ModelResultMap = {
+${modelResultLines.join('\n')}
+}
+
+/** Result of one curated model: \`ModelResult<'inworld:tts@2'>\`. */
+export type ModelResult<M extends ModelAIR> = ModelResultMap[M]
+`)
+
   await writeFile(OUTPUT_PATH, output.join('\n'), 'utf-8')
   await writeFile(MODEL_PARAMS_PATH, modelParamsOutput.join('\n'), 'utf-8')
+  await writeFile(MODEL_RESULTS_PATH, modelResultsOutput.join('\n'), 'utf-8')
 
   const lineCount = output.join('\n').split('\n').length
-  console.log(`\n✅ ${OUTPUT_PATH}, ${MODEL_PARAMS_PATH}`)
+  console.log(`\n✅ ${OUTPUT_PATH}, ${MODEL_PARAMS_PATH}, ${MODEL_RESULTS_PATH}`)
   console.log(`   ${archEntries.length} schema entries, ${utilEntries.length} utilities, ${lineCount} lines`)
 
   if (strict && warnings.length > 0) {

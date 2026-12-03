@@ -11,6 +11,8 @@ import type {
   ModelAIR,
   ModelParams,
   ModelParamsMap,
+  ModelResult,
+  ModelResultMap,
   RunParams,
   RunwareClient,
   SchemaKey,
@@ -64,6 +66,27 @@ const curated = async (client: RunwareClient, seed: number | undefined) => {
     collectedTyped,
     elsewhereLoose,
     annotatedTyped]
+}
+
+// A curated model's result has the fields that model returns, not every field
+// of its task.
+const results = async (
+  client: RunwareClient,
+  seedream: ModelResult<'bytedance:seedream@5.5'>,
+  m3: ModelResult<'minimax:m3@0'>,
+) => {
+  const flare = await client.run({ model: 'openai:gpt-image@2.5-flare', positivePrompt: 'a cat' })
+  const flareTyped: Same<typeof flare, ModelResult<'openai:gpt-image@2.5-flare'>[]> = true
+  // @ts-expect-error a field of imageInference this model never returns
+  const seed = flare[0].seed
+  const later = await client.result(await client.submit({ model: 'openai:gpt-image@2.5-flare', positivePrompt: 'a cat' }))
+  const laterTyped: Same<typeof later, ModelResult<'openai:gpt-image@2.5-flare'>[]> = true
+
+  return [flareTyped,
+    seed,
+    laterTyped,
+    seedream.outputs,
+    m3.reasoningContent]
 }
 
 // Anything that is not a curated AIR written as a literal keeps the params and
@@ -123,6 +146,10 @@ const streams = async (
 describe('run and stream params types', () => {
   it('cover every curated model', () => {
     expect(true satisfies Same<keyof ModelParamsMap, ModelAIR>).toBe(true)
-    expect([curated, loose, streams].every((check) => typeof check === 'function')).toBe(true)
+    expect(true satisfies Same<keyof ModelResultMap, ModelAIR>).toBe(true)
+    expect([curated,
+      results,
+      loose,
+      streams].every((check) => typeof check === 'function')).toBe(true)
   })
 })

@@ -8,6 +8,7 @@ export default [
       'node_modules/**',
       'src/types/task-map.ts',
       'src/types/model-params.ts',
+      'src/types/model-results.ts',
     ],
   },
   {

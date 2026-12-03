@@ -40,15 +40,15 @@ jobs:
       - run: bun run build
 
       - name: Verify generated types are up to date
-        # `bun run build` regenerates task-map.ts and model-params.ts via
+        # `bun run build` regenerates task-map.ts, model-params.ts and model-results.ts via
         # scripts/generate-types.ts. If the committed files differ from a fresh
         # regen against the pinned schemas version, fail — refusing to ship
         # out-of-sync types.
         run: |
-          if [ -n "$(git status --porcelain src/types/task-map.ts src/types/model-params.ts)" ]; then
-            echo "::error::src/types/task-map.ts or src/types/model-params.ts is out of sync with the pinned schemas version."
+          if [ -n "$(git status --porcelain src/types/task-map.ts src/types/model-params.ts src/types/model-results.ts)" ]; then
+            echo "::error::src/types/task-map.ts, model-params.ts or model-results.ts is out of sync with the pinned schemas version."
             echo "Run \`bun run scripts/generate-types.ts\` locally and commit the result."
-            git diff src/types/task-map.ts src/types/model-params.ts | head -80
+            git diff src/types/task-map.ts src/types/model-params.ts src/types/model-results.ts | head -80
             exit 1
           fi
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Pin SCHEMAS_VERSION to the current latest schemas release and regenerate
-# task-map.ts and model-params.ts. No argument needed — fetches
+# task-map.ts, model-params.ts and model-results.ts. No argument needed — fetches
 # `/releases/latest/schema-map.json`, reads its embedded `version` field, and
 # pins that.
 #
@@ -55,7 +55,7 @@ mv "$TMP" "$VERSION_FILE"
 cd "$ROOT"
 bun run scripts/generate-types.ts
 
-git add src/_schemas-version.ts src/types/task-map.ts src/types/model-params.ts
+git add src/_schemas-version.ts src/types/task-map.ts src/types/model-params.ts src/types/model-results.ts
 
 if [ "$COMMIT" -eq 1 ]; then
   git commit -m "chore: bump schemas to $VERSION"
@@ -67,6 +67,7 @@ else
   echo "  src/_schemas-version.ts"
   echo "  src/types/task-map.ts"
   echo "  src/types/model-params.ts"
+  echo "  src/types/model-results.ts"
   echo
   echo "Next: \`git commit -m 'chore: bump schemas to $VERSION'\`"
 fi
