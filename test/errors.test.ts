@@ -82,6 +82,7 @@ describe('deriveCode', () => {
     ['providerUnknownError', 'provider'],
     ['providerAuthenticationFailed', 'provider'], // upstream auth, not user
     ['inferenceError', 'provider'],
+    ['invalidProviderResponse', 'provider'], // the provider failed, not the request
     ['processingFailed', 'provider'],
     ['taskFailed', 'provider'],
     ['downloadFailed', 'provider'],
@@ -119,6 +120,8 @@ describe('deriveCode', () => {
     ['defaultError', 'serverError'],
     ['unrecognizedResponse', 'serverError'],
     ['errorRetrievingAccountManagement', 'serverError'],
+    ['serviceOverloaded', 'serverError'],
+    ['temporarilyUnavailable', 'serverError'],
 
     // connection (SDK-only)
     ['connectionFailed', 'connection'],

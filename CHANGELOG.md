@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.2
+
+### Fixed
+
+- An invalid response from a provider, such as an empty one, raises `provider` and is retryable. It raised `validation`, which is not.
+- A model whose queue is full, or a worker that is temporarily unavailable, raises `serverError` and is retryable. Both raised `unknown`.
+
 ## 3.0.1
 
 ### Fixed
