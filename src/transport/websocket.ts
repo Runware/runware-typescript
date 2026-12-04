@@ -649,7 +649,7 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
     if (!connectionState.connected) { return }
 
     request.resent = true
-    request.sentAt = Date.now()
+    request.sentAt = performance.now()
     send([request.task])
   }
 
@@ -669,18 +669,18 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
         continue
       }
 
-      const age = Date.now() - request.sentAt
+      const age = performance.now() - request.sentAt
       if (request.sent && request.task.deliveryMethod === 'async' && age < ASYNC_RESEND_MIN_AGE_MS) {
         if (!request.resendScheduled) {
           request.resendScheduled = true
-          setTimeout(() => { resendLater(taskUUID) }, ASYNC_RESEND_MIN_AGE_MS - age)
+          setTimeout(() => { resendLater(taskUUID) }, Math.ceil(ASYNC_RESEND_MIN_AGE_MS - age))
         }
         continue
       }
 
       if (request.sent) { request.resent = true }
       request.sent = true
-      request.sentAt = Date.now()
+      request.sentAt = performance.now()
       pending.push(request.task)
     }
 
@@ -700,7 +700,7 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
       inFlight.set(task.taskUUID, {
         task,
         sent: connectionState.connected,
-        sentAt: Date.now(),
+        sentAt: performance.now(),
         resent: false,
         resendScheduled: false,
       })

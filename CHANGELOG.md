@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.0.3
+
+### Fixed
+
+- After a WebSocket reconnect, an async request is sent again at least one second after the original. It could go up to a millisecond sooner.
+
 ## 3.0.2
 
 ### Fixed
