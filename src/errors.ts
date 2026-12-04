@@ -94,6 +94,8 @@ const SERVER_ERROR_CODES = new Set([
   'defaultError',
   'unrecognizedResponse',
   'errorRetrievingAccountManagement',
+  'serviceOverloaded',
+  'temporarilyUnavailable',
 ])
 
 const NOT_FOUND_CODES = new Set([
@@ -102,6 +104,7 @@ const NOT_FOUND_CODES = new Set([
 
 const PROVIDER_CODES = new Set([
   'inferenceError',
+  'invalidProviderResponse',
   'processingFailed',
   'taskFailed',
   'downloadFailed',
