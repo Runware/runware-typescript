@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'bun:test'
 
-import { deriveCode, isRetryable } from '../src/errors'
+import { RunwareError, deriveCode, isRetryable } from '../src/errors'
 
 describe('deriveCode', () => {
   // One representative per category — regression catches bucket drift.
@@ -141,6 +141,83 @@ describe('deriveCode', () => {
   for (const [raw, expected] of samples) {
     it(`maps "${raw}" → ${expected}`, () => {
       expect(deriveCode(raw)).toBe(expected)
+    })
+  }
+})
+
+describe('RunwareError on backend codes', () => {
+  const cases: Array<[string, ReturnType<typeof deriveCode>, boolean]> = [
+    ['mediaUnreachable', 'validation', false],
+    ['failedToTransferImage', 'validation', false],
+    ['fetchFailed', 'validation', false],
+    ['modelDownloadError', 'validation', false],
+    ['modelBadRequest', 'validation', false],
+    ['byokModelNotSupportedForProvider', 'validation', false],
+    ['failedLoraLoad', 'validation', false],
+    ['incompatibleFrameImageAspectRatio', 'validation', false],
+    ['kontextMissingDimensionsOrReferenceImage', 'validation', false],
+    ['thirdPartyMissingSeedImage', 'validation', false],
+    ['maskDimensionMismatch', 'validation', false],
+    ['maskOutsideEditRegion', 'validation', false],
+    ['mixedDeliveryMethods', 'validation', false],
+    ['streamingNotSupported', 'validation', false],
+    ['safetyModeRequiresCheckContent', 'validation', false],
+    ['wanAnimatePositivePromptRequiresLora', 'validation', false],
+    ['voiceLocaleNotSupported', 'validation', false],
+    ['exceededMediaSizeLimit', 'validation', false],
+    ['oversizedInlineInput', 'validation', false],
+    ['datasetContentsTooLarge', 'validation', false],
+    ['dateRangeTooLarge', 'validation', false],
+    ['toolNameTooLong', 'validation', false],
+    ['toolSchemaPropertiesEmpty', 'validation', false],
+    ['tokenLimitExceeded', 'validation', false],
+    ['requiredWidthAndHeight', 'validation', false],
+    ['requiredFirstFrameForFLF2V', 'validation', false],
+    ['requiredOneOfParameters', 'validation', false],
+    ['requiredPrompt', 'validation', false],
+    ['requiredFrameImages', 'validation', false],
+    ['requiredReferenceImages', 'validation', false],
+    ['requiredSeedImage', 'validation', false],
+    ['tooManyFrames', 'validation', false],
+    ['tooManyInputAudioFiles', 'validation', false],
+    ['tooManyModels', 'validation', false],
+    ['tooManyTools', 'validation', false],
+    ['tooManyApiKeys', 'validation', false], // a usage report parameter, not the caller's key
+    ['invalidApiKeys', 'validation', false],
+    ['providerBadRequest', 'validation', false], // the provider turned the request down
+    ['providerUnprocessableEntity', 'validation', false],
+    ['providerRequiredParameter', 'validation', false],
+    ['providerUnsupportedParameter', 'validation', false],
+    ['modelUploadNotEnabled', 'auth', false],
+    ['rateLimited', 'rateLimit', true],
+    ['concurrentRequestLimitExceeded', 'rateLimit', true],
+    ['throttleForAccountsWithoutPaymentMethod', 'rateLimit', true],
+    ['throttleForAccountsWithLowCreditBalance', 'rateLimit', true], // a per-second throttle, not out of credits
+    ['trainingTimedOut', 'timeout', true],
+    ['internalError', 'serverError', true],
+    ['serverError', 'serverError', true],
+    ['unknownErrorWhileReadingResults', 'serverError', true],
+    ['errorRetrievingUsage', 'serverError', true],
+    ['failedToCreateWatermarkFromText', 'serverError', true],
+    ['modelDeletionFailed', 'serverError', true],
+    ['modelProcessingError', 'serverError', true],
+    ['trainingQueueFailed', 'serverError', true],
+    ['trainingResultUnavailable', 'serverError', true],
+    ['loraModelNotReady', 'provider', true],
+    ['hiresFixModelUnavailable', 'provider', true],
+    ['serviceBFLUnavailable', 'provider', true],
+    ['failedCheckpointDownload', 'provider', true],
+    ['promptEnhanceFailed', 'provider', true],
+    ['datasetLoadFailed', 'provider', true],
+    ['trainingFailed', 'provider', true],
+    ['upstreamAuth', 'provider', true], // the provider rejected Runware's credentials, not the caller's
+  ]
+
+  for (const [raw, expected, retryable] of cases) {
+    it(`maps "${raw}" → ${expected}, retryable ${retryable}`, () => {
+      const error = new RunwareError(raw, 'x')
+      expect(error.code).toBe(expected)
+      expect(error.retryable).toBe(retryable)
     })
   }
 })

@@ -81,10 +81,21 @@ const AUTH_CODES = new Set([
   'organizationDisabled',
   'workspaceSuspended',
   'workspaceDisabled',
+  'modelUploadNotEnabled',
+])
+
+const RATE_LIMIT_CODES = new Set([
+  'rateLimitExceeded',
+  'rateLimited',
+  'concurrentRequestLimitExceeded',
+  'throttleForAccountsWithoutPaymentMethod',
+  'throttleForAccountsWithLowCreditBalance',
 ])
 
 const SERVER_ERROR_CODES = new Set([
   'internalServerError',
+  'internalError',
+  'serverError',
   'serviceUnavailable',
   'serverUnavailable',
   'modelRouterUnavailable',
@@ -93,9 +104,16 @@ const SERVER_ERROR_CODES = new Set([
   'undefinedError',
   'defaultError',
   'unrecognizedResponse',
+  'unknownErrorWhileReadingResults',
   'errorRetrievingAccountManagement',
+  'errorRetrievingUsage',
   'serviceOverloaded',
   'temporarilyUnavailable',
+  'failedToCreateWatermarkFromText',
+  'modelDeletionFailed',
+  'modelProcessingError',
+  'trainingQueueFailed',
+  'trainingResultUnavailable',
 ])
 
 const NOT_FOUND_CODES = new Set([
@@ -113,7 +131,56 @@ const PROVIDER_CODES = new Set([
   'modelUnavailable',
   'modelDisabled',
   'modelNotReady',
+  'loraModelNotReady',
+  'hiresFixModelUnavailable',
+  'serviceBFLUnavailable',
+  'failedCheckpointDownload',
+  'promptEnhanceFailed',
+  'datasetLoadFailed',
+  'trainingFailed',
+  'upstreamAuth',
   'mediaStorageFileCouldNotBeMoved',
+])
+
+const VALIDATION_CODES = new Set([
+  'unknownParameter',
+  'incompatibleParameters',
+  'mismatchProviderSettingsProvider',
+  'unknownProviderSettingsProvider',
+  'transparentModelMismatch',
+  'modelOwnershipValidationError',
+  'modelAlreadyExists',
+  'validationFailed',
+  'mediaUnreachable',
+  'failedToTransferImage',
+  'fetchFailed',
+  'modelDownloadError',
+  'modelBadRequest',
+  'providerBadRequest',
+  'providerUnprocessableEntity',
+  'providerRequiredParameter',
+  'providerUnsupportedParameter',
+  'tooManyApiKeys',
+  'invalidApiKeys',
+  'byokModelNotSupportedForProvider',
+  'failedLoraLoad',
+  'incompatibleFrameImageAspectRatio',
+  'kontextMissingDimensionsOrReferenceImage',
+  'thirdPartyMissingSeedImage',
+  'maskDimensionMismatch',
+  'maskOutsideEditRegion',
+  'mixedDeliveryMethods',
+  'streamingNotSupported',
+  'safetyModeRequiresCheckContent',
+  'wanAnimatePositivePromptRequiresLora',
+  'voiceLocaleNotSupported',
+  'exceededMediaSizeLimit',
+  'oversizedInlineInput',
+  'datasetContentsTooLarge',
+  'dateRangeTooLarge',
+  'toolNameTooLong',
+  'toolSchemaPropertiesEmpty',
+  'tokenLimitExceeded',
 ])
 
 const RETRYABLE_CODES: ReadonlySet<ErrorCode> = new Set([
@@ -137,14 +204,18 @@ export const deriveCode = (raw: string): ErrorCode => {
   if (raw === 'aborted') { return 'aborted' }
   if (raw === 'connectionFailed' || raw === 'notConnected' || raw === 'notOpen' || raw === 'reconnectionFailed' || raw === 'connectionLost' || raw === 'disconnected') { return 'connection' }
 
+  // Named codes come before the substring rules, which would read `providerBadRequest`
+  // as a provider failure, `tooManyApiKeys` as auth and
+  // `throttleForAccountsWithLowCreditBalance` as quota.
+  if (VALIDATION_CODES.has(raw)) { return 'validation' }
+  if (raw.includes('RateLimit') || RATE_LIMIT_CODES.has(raw)) { return 'rateLimit' }
   if (raw.includes('Credits') || raw.includes('Quota') || raw.includes('Balance') || raw === 'quotaExceeded' || raw === 'paymentRequired' || raw === 'environmentPaused') { return 'quota' }
-  if (raw.includes('RateLimit') || raw === 'rateLimitExceeded') { return 'rateLimit' }
 
   if (SAFETY_CODES.has(raw)) { return 'safety' }
 
   if (AUTH_CODES.has(raw) || raw.includes('ApiKey')) { return 'auth' }
 
-  if (raw.includes('Timeout') || raw === 'timeout') { return 'timeout' }
+  if (raw.includes('Timeout') || raw.endsWith('TimedOut') || raw === 'timeout') { return 'timeout' }
 
   if (NOT_FOUND_CODES.has(raw) || raw.endsWith('NotFound') || raw.endsWith('Expired')) { return 'notFound' }
 
@@ -158,21 +229,15 @@ export const deriveCode = (raw: string): ErrorCode => {
   if (
     raw.startsWith('invalid')
     || raw.startsWith('missing')
+    || raw.startsWith('required')
     || raw.startsWith('conflict')
     || raw.includes('Conflict')
     || raw.startsWith('duplicate')
     || raw.startsWith('unsupported')
     || raw.startsWith('value')
     || raw.startsWith('array')
-    || raw === 'unknownParameter'
-    || raw === 'incompatibleParameters'
-    || raw === 'mismatchProviderSettingsProvider'
-    || raw === 'unknownProviderSettingsProvider'
-    || raw === 'transparentModelMismatch'
-    || raw === 'modelOwnershipValidationError'
-    || raw === 'modelAlreadyExists'
     || raw.startsWith('max')
-    || raw === 'validationFailed'
+    || raw.startsWith('tooMany')
     // Every router rejection but `modelRouterUnavailable`, caught above as a server error,
     // names something about the request only the caller can change.
     || raw.startsWith('modelRouter')
