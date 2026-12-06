@@ -58,6 +58,7 @@ const SAFETY_CODES = new Set([
   'imageBlocked',
   'moderationFailed',
   'invalidProviderContent',
+  'rejectedContent',
 ])
 
 const AUTH_CODES = new Set([
@@ -140,6 +141,8 @@ const PROVIDER_CODES = new Set([
   'trainingFailed',
   'upstreamAuth',
   'mediaStorageFileCouldNotBeMoved',
+  'unavailableProvider',
+  'failedGeneration',
 ])
 
 const VALIDATION_CODES = new Set([
@@ -152,6 +155,7 @@ const VALIDATION_CODES = new Set([
   'modelAlreadyExists',
   'validationFailed',
   'unreachableMedia',
+  'rejectedRequest',
   'failedToTransferImage',
   'fetchFailed',
   'modelDownloadError',
@@ -215,7 +219,7 @@ export const deriveCode = (raw: string): ErrorCode => {
 
   if (AUTH_CODES.has(raw) || raw.includes('ApiKey')) { return 'auth' }
 
-  if (raw.includes('Timeout') || raw.endsWith('TimedOut') || raw === 'timeout') { return 'timeout' }
+  if (raw.includes('Timeout') || raw.endsWith('TimedOut') || raw === 'timeout' || raw === 'timedOutTask') { return 'timeout' }
 
   if (NOT_FOUND_CODES.has(raw) || raw.endsWith('NotFound') || raw.endsWith('Expired')) { return 'notFound' }
 
@@ -424,7 +428,7 @@ export const parseApiError = (raw: unknown, context?: ErrorContext): RunwareErro
       model: (first.model as string | undefined) ?? context?.model,
     },
   )
-  // Set by the SDK's own frames for a task that may have run, never by the API.
+  // Set by the SDK's own frames for a task that may have run, and by the API beside a stable code that cannot be retried.
   if (first.retryable === false) { error.retryable = false }
   return error
 }
