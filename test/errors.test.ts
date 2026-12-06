@@ -147,7 +147,7 @@ describe('deriveCode', () => {
 
 describe('RunwareError on backend codes', () => {
   const cases: Array<[string, ReturnType<typeof deriveCode>, boolean]> = [
-    ['mediaUnreachable', 'validation', false],
+    ['unreachableMedia', 'validation', false],
     ['failedToTransferImage', 'validation', false],
     ['fetchFailed', 'validation', false],
     ['modelDownloadError', 'validation', false],
