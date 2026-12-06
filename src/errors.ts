@@ -151,7 +151,7 @@ const VALIDATION_CODES = new Set([
   'modelOwnershipValidationError',
   'modelAlreadyExists',
   'validationFailed',
-  'mediaUnreachable',
+  'unreachableMedia',
   'failedToTransferImage',
   'fetchFailed',
   'modelDownloadError',
