@@ -199,10 +199,8 @@ export const isRetryable = (code: ErrorCode): boolean => RETRYABLE_CODES.has(cod
 
 /**
  * Maps the raw server-side or SDK-internal identifier into a small, stable
- * enum users can switch on. Server's raw identifier itself is intentionally
- * not exposed on `RunwareError` — the backend catalog is hundreds of strings
- * and unstable. Users get `code` (this enum), `parameter`, and `message` for
- * everything they need to react.
+ * enum users can switch on. The API's own code stays in `apiCode`, since most
+ * models answer with codes of their own.
  */
 export const deriveCode = (raw: string): ErrorCode => {
   if (raw === 'aborted') { return 'aborted' }
@@ -251,11 +249,35 @@ export const deriveCode = (raw: string): ErrorCode => {
   return 'unknown'
 }
 
+/**
+ * Fields the API sends beside the code, under the API's names. A model on the
+ * stable error catalog sends the rule the request broke. Other models send
+ * fields of their own, such as `type` or `multiplier`.
+ */
+export type ErrorDetails = {
+  expectedType?: string[]
+  min?: number
+  max?: number
+  minLength?: number
+  maxLength?: number
+  minItems?: number
+  maxItems?: number
+  allowedValues?: unknown[]
+  parameters?: string[]
+  condition?: { parameter: string, value?: unknown }
+  property?: string
+  [field: string]: unknown
+}
+
 export class RunwareError extends Error {
   /** Stable category for this error. Use this for switch/if statements. */
   code: ErrorCode
   /** True if retrying the same request might succeed. */
   retryable: boolean
+  /** The code the API answered with, such as `invalidValue`. Absent on the SDK's own errors. */
+  declare apiCode?: string
+  /** Fields the API sent beside the code, such as the limit the request broke. */
+  declare details?: ErrorDetails
   /** The request parameter related to the error, if applicable. */
   declare parameter?: string
   /** The task type of the request that failed. */
@@ -274,13 +296,13 @@ export class RunwareError extends Error {
   declare problemType?: string
   /** Correlation id for the failed request, echoed in `X-Request-Id`. */
   declare requestId?: string
-  /** Seconds to wait before retrying, from a `Retry-After` header. */
+  /** Seconds to wait before retrying, from the error or a `Retry-After` header. */
   declare retryAfter?: number
   /**
    * Structured AJV errors describing each field that failed.
    * Only present when `code === 'validation'` and the failure was raised by the
    * opt-in client-side validator (`validate: true`). Server-side validation
-   * errors only expose `parameter` and `message`.
+   * errors carry `apiCode` and `details` instead.
    */
   declare validationErrors?: unknown[]
 
@@ -355,7 +377,7 @@ export const buildDocumentationUrl = (
   return undefined
 }
 
-type ErrorDetails = {
+type ErrorOrigin = {
   parameter?: string | undefined
   taskType?: string | undefined
   taskUUID?: string | undefined
@@ -367,7 +389,7 @@ type ErrorDetails = {
 export const createRunwareError = (
   rawCode: string,
   message: string,
-  details?: ErrorDetails,
+  details?: ErrorOrigin,
 ): RunwareError => {
   const error = new RunwareError(rawCode, message)
   if (details?.parameter) { error.parameter = details.parameter }
@@ -394,6 +416,23 @@ export type ErrorContext = {
   taskType?: string | undefined
   model?: string | undefined
 }
+
+// The codes of the error frames the WebSocket transport writes for a task it
+// had to fail, which never came from the API.
+const SDK_FRAME_CODES = new Set([...SDK_ONLY_RAW_CODES, 'authFailed', 'disconnected'])
+
+// The fields of an API error that `RunwareError` carries under its own names.
+const ITEM_FIELDS = new Set([
+  'code',
+  'message',
+  'parameter',
+  'taskType',
+  'taskUUID',
+  'model',
+  'documentation',
+  'retryable',
+  'retryAfter',
+])
 
 export const parseApiError = (raw: unknown, context?: ErrorContext): RunwareError => {
   if (typeof raw !== 'object' || raw === null) {
@@ -431,6 +470,12 @@ export const parseApiError = (raw: unknown, context?: ErrorContext): RunwareErro
   // Set by the SDK's own frames for a task that may have run, and by the API beside a stable
   // code that cannot be retried.
   if (first.retryable === false) { error.retryable = false }
+  if (typeof first.code === 'string' && !SDK_FRAME_CODES.has(first.code)) { error.apiCode = first.code }
+  const fields = Object.entries(first).filter(([field]) => !ITEM_FIELDS.has(field))
+  if (fields.length > 0) { error.details = Object.fromEntries(fields) }
+  if (typeof first.retryAfter === 'number' && Number.isFinite(first.retryAfter) && first.retryAfter >= 0) {
+    error.retryAfter = first.retryAfter
+  }
   return error
 }
 

@@ -372,6 +372,8 @@ try {
     console.error(error.retryable)     // true for provider/timeout/connection/rateLimit/serverError, unless the task may already have run
     console.error(error.message)       // Human-readable description
     console.error(error.parameter)     // Which param caused the error, if any
+    console.error(error.apiCode)       // The API's own code, such as 'invalidValue'
+    console.error(error.details)       // Fields the API sent next to the code, such as { min: 2, max: 45 }
     console.error(error.documentation) // Link to model / utility / errors docs
   }
 }
@@ -379,7 +381,7 @@ try {
 
 (For serialization-survived errors or cross-realm setups, use the `isRunwareError(error)` helper instead of `instanceof`.)
 
-`code` is a small, stable enum — `validation`, `auth`, `quota`, `rateLimit`, `safety`, `provider`, `timeout`, `notFound`, `serverError`, `connection`, `aborted`, `unknown`. Switch on it for high-level handling. The server's raw error identifier (which has hundreds of values and is unstable) is intentionally not exposed — the `code` enum + `parameter` + `message` cover what you need to react.
+`code` is a small, stable enum: `validation`, `auth`, `quota`, `rateLimit`, `safety`, `provider`, `timeout`, `notFound`, `serverError`, `connection`, `aborted`, `unknown`. Switch on it for high-level handling. `apiCode` keeps the code the API answered with, and `details` the fields it sent next to it, under the API's names. A model with [stable errors](https://runware.ai/docs/models-api/errors#error-codes) answers with a fixed set of codes and sends the rule the request broke, such as `min` and `max`, so you can read the limit instead of parsing the message.
 
 ```typescript
 if (error.code === 'validation') {
