@@ -5,6 +5,7 @@ type RetryOptions = {
   retryDelay: number
   retryStrategy?: RetryStrategy | undefined
   minDelay?: number | undefined
+  waitFor?: ((error: unknown) => number | undefined) | undefined
   shouldRetry?: ((error: unknown) => boolean) | undefined
   onRetry?: ((error: unknown, attempt: number, delayMs: number) => void) | undefined
   signal?: AbortSignal | undefined
@@ -25,6 +26,16 @@ export const calculateRetryDelay = (
   }
 
   return Math.min(delay, 30000)
+}
+
+/** Seconds a `Retry-After` header asks for, written as seconds or as a date. */
+export const parseRetryAfter = (value: string | null): number | undefined => {
+  if (!value) { return undefined }
+  const seconds = Number(value)
+  if (Number.isFinite(seconds) && seconds >= 0) { return seconds }
+  const at = Date.parse(value)
+  if (Number.isNaN(at)) { return undefined }
+  return Math.max(0, Math.ceil((at - Date.now()) / 1000))
 }
 
 const interruptibleSleep = async (ms: number, signal?: AbortSignal): Promise<void> =>
@@ -54,6 +65,7 @@ export const withRetry = async <T>(fn: () => Promise<T>, options: RetryOptions):
     retryDelay,
     retryStrategy = 'exponential',
     minDelay = 0,
+    waitFor,
     shouldRetry = () => false,
     onRetry,
     signal,
@@ -71,7 +83,8 @@ export const withRetry = async <T>(fn: () => Promise<T>, options: RetryOptions):
         break
       }
 
-      const delay = Math.max(calculateRetryDelay(attempt, retryDelay, retryStrategy), minDelay)
+      const backoff = waitFor?.(error) ?? calculateRetryDelay(attempt, retryDelay, retryStrategy)
+      const delay = Math.max(backoff, minDelay)
 
       if (onRetry) {
         onRetry(error, attempt + 1, delay)

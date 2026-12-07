@@ -729,6 +729,31 @@ describe('REST transport: what it sends again', () => {
       expect(result.data[0].imageURL).toBe('x.jpg')
     })
 
+    it('waits the retryAfter a refusal names before sending again', async () => {
+      const mockFetch = vi.fn()
+        .mockResolvedValueOnce(respond(429, {errors: [{ code: 'serviceOverloaded', message: 'busy', retryAfter: 0.05 }]}))
+        .mockResolvedValue(respond(200, { data: [{ taskUUID: 's1', imageURL: 'x.jpg' }] }))
+      const { transport, retries } = await createTransport(mockFetch)
+
+      await transport.sendRequest([syncTask])
+
+      expect(retries).toEqual(['Retrying after HTTP 429, attempt 1/3 in 50ms'])
+    })
+
+    it('takes the wait from the Retry-After header when the error has none', async () => {
+      const mockFetch = vi.fn().mockResolvedValue({
+        ...respond(429, { errors: [{ code: 'serviceOverloaded', message: 'busy' }] }),
+        headers: new Headers({ 'Retry-After': '0' }),
+      })
+      const { transport } = await createTransport(mockFetch)
+
+      const error = await failureOf(transport.sendRequest([syncTask]))
+
+      expect(mockFetch).toHaveBeenCalledTimes(4)
+      expect(error.apiCode).toBe('serviceOverloaded')
+      expect(error.retryAfter).toBe(0)
+    })
+
     const notSent = [
       ['Bun', bunRefused()],
       ['Node, refused', new TypeError('fetch failed', { cause: Object.assign(new Error('refused'), { code: 'ECONNREFUSED' }) })],

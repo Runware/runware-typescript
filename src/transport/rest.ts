@@ -3,7 +3,7 @@ import type { RestTransport, RequestOptions } from '../types/transport.js'
 
 import { createRunwareError, isRunwareError, parseApiError } from '../errors.js'
 import { userAgent } from '../user-agent.js'
-import { withRetry } from '../utils/retry.js'
+import { parseRetryAfter, withRetry } from '../utils/retry.js'
 import {
   ASYNC_RESEND_MIN_AGE_MS,
   canResend,
@@ -211,6 +211,11 @@ export const createRestTransport = (config: SDKConfig): RestTransport => {
           if (body) {
             const parsed = parseApiError(body, context)
             parsed.statusCode = response.status
+            // A `fetch` passed in `dependencies` may answer without headers.
+            const retryAfter = parseRetryAfter(response.headers?.get('Retry-After') ?? null)
+            if (parsed.retryAfter === undefined && retryAfter !== undefined) {
+              parsed.retryAfter = retryAfter
+            }
             if (parsed.code === 'timeout') { outcomeUnknown.add(parsed) }
             throw parsed
           }
@@ -284,6 +289,10 @@ export const createRestTransport = (config: SDKConfig): RestTransport => {
         retryDelay: config.retryDelay,
         retryStrategy: config.retryStrategy,
         minDelay: hasAsyncSubmission ? ASYNC_RESEND_MIN_AGE_MS : 0,
+        // A refusal that names a wait gets it, since an earlier attempt is refused again.
+        waitFor: (error) => ((isRunwareError(error) && error.retryAfter !== undefined)
+          ? error.retryAfter * 1000
+          : undefined),
         signal: externalSignal,
         shouldRetry: (error: unknown): boolean => {
           if (isRunwareError(error) && error.code === 'aborted') { return false }

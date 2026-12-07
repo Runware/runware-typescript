@@ -9,7 +9,7 @@ import type {
 
 import { createRunwareError, isRunwareError } from './errors.js'
 import { userAgent } from './user-agent.js'
-import { calculateRetryDelay } from './utils/retry.js'
+import { calculateRetryDelay, parseRetryAfter } from './utils/retry.js'
 import { generateUUID } from './utils/uuid.js'
 
 const APP_ID_PATTERN = /^[a-z][a-z0-9-]{4,28}[a-z0-9]$/
@@ -140,15 +140,6 @@ const validateTaskId = (taskId: unknown): string => {
 
 const resolveTaskId = (taskId: unknown): string =>
   ((taskId === undefined || taskId === null) ? generateUUID() : validateTaskId(taskId))
-
-const parseRetryAfter = (value: string | null): number | undefined => {
-  if (!value) { return undefined }
-  const seconds = Number(value)
-  if (Number.isFinite(seconds) && seconds >= 0) { return seconds }
-  const at = Date.parse(value)
-  if (Number.isNaN(at)) { return undefined }
-  return Math.max(0, Math.ceil((at - Date.now()) / 1000))
-}
 
 /**
  * Turns an RFC 9457 problem document into a `RunwareError`. Field-level

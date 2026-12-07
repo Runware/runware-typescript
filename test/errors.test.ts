@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'bun:test'
 
-import { RunwareError, deriveCode, isRetryable } from '../src/errors'
+import {
+  RunwareError, deriveCode, isRetryable, parseApiError, 
+} from '../src/errors'
 
 describe('deriveCode', () => {
   // One representative per category — regression catches bucket drift.
@@ -245,4 +247,89 @@ describe('isRetryable', () => {
     expect(isRetryable('aborted')).toBe(false)
     expect(isRetryable('unknown')).toBe(false)
   })
+})
+
+describe('parseApiError', () => {
+  it('keeps the code of the stable catalog and the rule beside it', () => {
+    const error = parseApiError({
+      errors: [{
+        code: 'invalidValue',
+        message: 'Parameter \'duration\' must be an integer from 2 to 45, or \'auto\'.',
+        parameter: 'duration',
+        expectedType: ['integer'],
+        min: 2,
+        max: 45,
+        allowedValues: ['auto'],
+        taskUUID: 'aa40d8e8-f38a-4578-aaf2-abf978315fe2',
+        taskType: 'videoInference',
+      }],
+    })
+
+    expect(error.code).toBe('validation')
+    expect(error.apiCode).toBe('invalidValue')
+    expect(error.parameter).toBe('duration')
+    expect(error.details).toEqual({
+      expectedType: ['integer'], min: 2, max: 45, allowedValues: ['auto'], 
+    })
+  })
+
+  it('keeps the fields an earlier model sends, without the documentation link', () => {
+    const error = parseApiError({
+      errors: [{
+        code: 'invalidWidth',
+        message: 'Invalid value for \'width\' parameter.',
+        parameter: 'width',
+        type: 'integer',
+        min: 128,
+        max: 2048,
+        multiplier: 64,
+        documentation: 'https://runware.ai/docs/image-inference/api-reference#request-width',
+        taskUUID: 'edeab3f7-c803-4904-934f-de76d1558b33',
+      }],
+    })
+
+    expect(error.apiCode).toBe('invalidWidth')
+    expect(error.details).toEqual({
+      type: 'integer', min: 128, max: 2048, multiplier: 64, 
+    })
+  })
+
+  it('leaves details out when the API sent nothing beside the code', () => {
+    const error = parseApiError({
+      errors: [{
+        code: 'rejectedContent', message: 'Refused.', retryable: false, taskUUID: 't1', 
+      }],
+    })
+
+    expect(error.apiCode).toBe('rejectedContent')
+    expect(error.retryable).toBe(false)
+    expect(error.details).toBeUndefined()
+  })
+
+  it('takes the wait from the error', () => {
+    const error = parseApiError({
+      errors: [{
+        code: 'serviceOverloaded', message: 'Busy.', retryAfter: 5, taskUUID: 't1', 
+      }],
+    })
+
+    expect(error.retryAfter).toBe(5)
+    expect(error.details).toBeUndefined()
+  })
+
+  it.each(['connectionLost',
+    'authFailed',
+    'disconnected',
+    'reconnectionFailed'])(
+    'gives no apiCode to the %s frame the SDK writes itself',
+    (code) => {
+      const error = parseApiError({
+        errors: [{
+          code, message: 'Lost.', taskUUID: 't1', retryable: false, 
+        }], 
+      })
+
+      expect(error.apiCode).toBeUndefined()
+    },
+  )
 })
