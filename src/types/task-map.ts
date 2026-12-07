@@ -1,5 +1,5 @@
 /**
- * AUTO-GENERATED from schema-map@20261207154312 — do not edit manually.
+ * AUTO-GENERATED from schema-map@20261207164538 — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
 
