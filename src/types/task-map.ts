@@ -1,5 +1,5 @@
 /**
- * AUTO-GENERATED from schema-map@20261202155143 — do not edit manually.
+ * AUTO-GENERATED from schema-map@20261207154312 — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
 
@@ -4949,6 +4949,8 @@ export const operationTaskTypes: Record<string, string> = {
 export const models: Record<string, { taskType: string, id: string }> = {
   'alibaba:happyhorse@1.0': { taskType: 'videoInference', id: 'alibaba-happyhorse-1-0' },
   'alibaba:happyhorse@1.1': { taskType: 'videoInference', id: 'alibaba-happyhorse-1-1' },
+  'alibaba:happywan@0': { taskType: 'videoInference', id: 'alibaba-happywan' },
+  'alibaba:happywan@prime': { taskType: 'videoInference', id: 'alibaba-happywan-prime' },
   'alibaba:qwen-image-edit@2511': { taskType: 'imageInference', id: 'alibaba-qwen-image-edit-2511' },
   'alibaba:qwen-image@2.0': { taskType: 'imageInference', id: 'alibaba-qwen-image-2-0' },
   'alibaba:qwen-image@2.0-pro': { taskType: 'imageInference', id: 'alibaba-qwen-image-2-0-pro' },
@@ -4989,6 +4991,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'bfl:flux@3-image-klein': { taskType: 'imageInference', id: 'bfl-flux-3-image-klein' },
   'bfl:flux@3-image-klein-base': { taskType: 'imageInference', id: 'bfl-flux-3-image-klein-base' },
   'bfl:flux@3-video': { taskType: 'videoInference', id: 'bfl-flux-3-video' },
+  'bfl:flux@3.1-image': { taskType: 'imageInference', id: 'bfl-flux-3-1-image' },
   'bfl:flux@erase': { taskType: 'imageInference', id: 'bfl-flux-erase' },
   'bfl:flux@outpainting': { taskType: 'imageInference', id: 'bfl-flux-outpainting' },
   'bfl:flux@video-edit-fast': { taskType: 'videoInference', id: 'bfl-flux-video-edit-fast' },
@@ -5039,6 +5042,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'fishaudio:s2.1@pro': { taskType: 'audioInference', id: 'fish-audio-s2-1-pro' },
   'google:3@2': { taskType: 'videoInference', id: 'google-veo-3-1' },
   'google:3@3': { taskType: 'videoInference', id: 'google-veo-3-1-fast' },
+  'google:4@1': { taskType: 'imageInference', id: 'google-nano-banana' },
   'google:4@2': { taskType: 'imageInference', id: 'google-nano-banana-pro' },
   'google:4@3': { taskType: 'imageInference', id: 'google-nano-banana-2' },
   'google:gemini@3-flash': { taskType: 'textInference', id: 'google-gemini-3-flash' },
@@ -5047,7 +5051,6 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'google:gemini@3.1-pro': { taskType: 'textInference', id: 'google-gemini-3-1-pro' },
   'google:gemini@3.5-flash': { taskType: 'textInference', id: 'google-gemini-3-5-flash' },
   'google:gemini@3.8-flash-tts': { taskType: 'audioInference', id: 'google-gemini-3-8-flash-tts' },
-  'google:gemini@omni-flash-1.1': { taskType: 'videoInference', id: 'google-gemini-omni-flash-1-1' },
   'google:gemini@omni-flash-1.2': { taskType: 'videoInference', id: 'google-gemini-omni-flash-1-2' },
   'google:lyria@3-clip': { taskType: 'audioInference', id: 'google-lyria-3-clip' },
   'google:lyria@3-pro': { taskType: 'audioInference', id: 'google-lyria-3-pro' },
@@ -5170,6 +5173,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'pixverse:1@8': { taskType: 'videoInference', id: 'pixverse-v6' },
   'pixverse:lipsync@1': { taskType: 'videoInference', id: 'pixverse-lipsync' },
   'pixverse:modify@0': { taskType: 'videoInference', id: 'pixverse-modify' },
+  'pixverse:pixverse@6-max': { taskType: 'videoInference', id: 'pixverse-v6-max' },
   'prunaai:1@1': { taskType: 'imageInference', id: 'prunaai-p-image' },
   'prunaai:2@1': { taskType: 'imageInference', id: 'prunaai-p-image-edit' },
   'prunaai:p-image@ideogram': { taskType: 'imageInference', id: 'prunaai-p-image-ideogram' },
@@ -5187,6 +5191,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'prunaai:p-video@replace': { taskType: 'videoInference', id: 'prunaai-p-video-replace' },
   'prunaai:p-video@upscale': { taskType: 'upscale', id: 'prunaai-p-video-upscale' },
   'recraft:1@1': { taskType: 'vectorize', id: 'recraft-vectorize' },
+  'recraft:remove-background@0': { taskType: 'removeBackground', id: 'recraft-remove-background' },
   'recraft:v4-pro@0': { taskType: 'imageInference', id: 'recraft-v4-pro' },
   'recraft:v4-pro@vector': { taskType: 'vectorize', id: 'recraft-v4-pro-vector' },
   'recraft:v4.1-pro@0': { taskType: 'imageInference', id: 'recraft-v4-1-pro' },
@@ -5298,7 +5303,6 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'runway:4@1': { taskType: 'imageInference', id: 'runway-gen-4-image' },
   'runway:4@2': { taskType: 'imageInference', id: 'runway-gen-4-image-turbo' },
   'runway:aleph@2.0': { taskType: 'videoInference', id: 'runway-aleph-2-0' },
-  'sandai:magi@2': { taskType: 'videoInference', id: 'sandai-magi-2' },
   'skywork:skyreels@v4': { taskType: 'videoInference', id: 'skywork-skyreels-v4' },
   'sourceful:riverflow-2.0@fast': { taskType: 'imageInference', id: 'sourceful-riverflow-2-0-fast' },
   'sourceful:riverflow-2.0@pro': { taskType: 'imageInference', id: 'sourceful-riverflow-2-0-pro' },
@@ -5338,6 +5342,8 @@ export const models: Record<string, { taskType: string, id: string }> = {
 export type ModelAIR =
   | 'alibaba:happyhorse@1.0'
   | 'alibaba:happyhorse@1.1'
+  | 'alibaba:happywan@0'
+  | 'alibaba:happywan@prime'
   | 'alibaba:qwen-image-edit@2511'
   | 'alibaba:qwen-image@2.0'
   | 'alibaba:qwen-image@2.0-pro'
@@ -5378,6 +5384,7 @@ export type ModelAIR =
   | 'bfl:flux@3-image-klein'
   | 'bfl:flux@3-image-klein-base'
   | 'bfl:flux@3-video'
+  | 'bfl:flux@3.1-image'
   | 'bfl:flux@erase'
   | 'bfl:flux@outpainting'
   | 'bfl:flux@video-edit-fast'
@@ -5428,6 +5435,7 @@ export type ModelAIR =
   | 'fishaudio:s2.1@pro'
   | 'google:3@2'
   | 'google:3@3'
+  | 'google:4@1'
   | 'google:4@2'
   | 'google:4@3'
   | 'google:gemini@3-flash'
@@ -5436,7 +5444,6 @@ export type ModelAIR =
   | 'google:gemini@3.1-pro'
   | 'google:gemini@3.5-flash'
   | 'google:gemini@3.8-flash-tts'
-  | 'google:gemini@omni-flash-1.1'
   | 'google:gemini@omni-flash-1.2'
   | 'google:lyria@3-clip'
   | 'google:lyria@3-pro'
@@ -5559,6 +5566,7 @@ export type ModelAIR =
   | 'pixverse:1@8'
   | 'pixverse:lipsync@1'
   | 'pixverse:modify@0'
+  | 'pixverse:pixverse@6-max'
   | 'prunaai:1@1'
   | 'prunaai:2@1'
   | 'prunaai:p-image@ideogram'
@@ -5576,6 +5584,7 @@ export type ModelAIR =
   | 'prunaai:p-video@replace'
   | 'prunaai:p-video@upscale'
   | 'recraft:1@1'
+  | 'recraft:remove-background@0'
   | 'recraft:v4-pro@0'
   | 'recraft:v4-pro@vector'
   | 'recraft:v4.1-pro@0'
@@ -5687,7 +5696,6 @@ export type ModelAIR =
   | 'runway:4@1'
   | 'runway:4@2'
   | 'runway:aleph@2.0'
-  | 'sandai:magi@2'
   | 'skywork:skyreels@v4'
   | 'sourceful:riverflow-2.0@fast'
   | 'sourceful:riverflow-2.0@pro'

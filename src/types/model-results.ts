@@ -1,5 +1,5 @@
 /**
- * AUTO-GENERATED from schema-map@20261202155143 — do not edit manually.
+ * AUTO-GENERATED from schema-map@20261207154312 — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
 import type { ModelAIR } from './task-map.js'
@@ -48,6 +48,50 @@ export type AlibabaHappyhorse11Result = {
   videoDataURI?: string
   /** The seed used for generation. If none was provided, shows the randomly generated seed. */
   seed?: number
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
+ * Result of `alibaba:happywan@0`.
+ */
+export type AlibabaHappywanResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
+ * Result of `alibaba:happywan@prime`.
+ */
+export type AlibabaHappywanPrimeResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
   /** Flag indicating if NSFW content was detected. */
   NSFWContent?: boolean
 }
@@ -1138,6 +1182,28 @@ export type BflFlux3VideoResult = {
   /** Download URL for the draft cache bundle, returned when draft mode is enabled. Provide it as `inputs.draftCache` to render the approved preview at full quality. */
   draftCache?: string
 }
+}
+
+/**
+ * Result of `bfl:flux@3.1-image`.
+ */
+export type BflFlux31ImageResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'imageInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output image. */
+  imageUUID: string
+  /** URL of the output image. */
+  imageURL?: string
+  /** Base64-encoded image data. */
+  imageBase64Data?: string
+  /** Data URI of the output image. */
+  imageDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
 }
 
 /**
@@ -2372,6 +2438,28 @@ export type GoogleVeo31FastResult = {
 }
 
 /**
+ * Result of `google:4@1`.
+ */
+export type GoogleNanoBananaResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'imageInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output image. */
+  imageUUID: string
+  /** URL of the output image. */
+  imageURL?: string
+  /** Base64-encoded image data. */
+  imageBase64Data?: string
+  /** Data URI of the output image. */
+  imageDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
  * Result of `google:4@2`.
  */
 export type GoogleNanoBananaProResult = {
@@ -2710,28 +2798,6 @@ export type GoogleGemini38FlashTtsResult = {
   reasoningTokens?: number
 }
 }
-}
-
-/**
- * Result of `google:gemini@omni-flash-1.1`.
- */
-export type GoogleGeminiOmniFlash11Result = {
-  /** Identifier for the type of task this response belongs to. */
-  taskType: 'videoInference'
-  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
-  taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
-  cost?: number
-  /** UUID of the output video. */
-  videoUUID: string
-  /** URL of the output video. */
-  videoURL?: string
-  /** Base64-encoded video data. */
-  videoBase64Data?: string
-  /** Data URI of the output video. */
-  videoDataURI?: string
-  /** Flag indicating if NSFW content was detected. */
-  NSFWContent?: boolean
 }
 
 /**
@@ -6085,6 +6151,30 @@ export type PixverseModifyResult = {
 }
 
 /**
+ * Result of `pixverse:pixverse@6-max`.
+ */
+export type PixverseV6MaxResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** The seed used for generation. If none was provided, shows the randomly generated seed. */
+  seed?: number
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
  * Result of `prunaai:1@1`.
  */
 export type PrunaaiPImageResult = {
@@ -6460,6 +6550,26 @@ export type PrunaaiPVideoUpscaleResult = {
 export type RecraftVectorizeResult = {
   /** Identifier for the type of task this response belongs to. */
   taskType: 'vectorize'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output image. */
+  imageUUID: string
+  /** URL of the output image. */
+  imageURL?: string
+  /** Base64-encoded image data. */
+  imageBase64Data?: string
+  /** Data URI of the output image. */
+  imageDataURI?: string
+}
+
+/**
+ * Result of `recraft:remove-background@0`.
+ */
+export type RecraftRemoveBackgroundResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'removeBackground'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
   /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
@@ -9089,30 +9199,6 @@ export type RunwayAleph20Result = {
 }
 
 /**
- * Result of `sandai:magi@2`.
- */
-export type SandaiMagi2Result = {
-  /** Identifier for the type of task this response belongs to. */
-  taskType: 'videoInference'
-  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
-  taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
-  cost?: number
-  /** UUID of the output video. */
-  videoUUID: string
-  /** URL of the output video. */
-  videoURL?: string
-  /** Base64-encoded video data. */
-  videoBase64Data?: string
-  /** Data URI of the output video. */
-  videoDataURI?: string
-  /** The seed used for generation. If none was provided, shows the randomly generated seed. */
-  seed?: number
-  /** Flag indicating if NSFW content was detected. */
-  NSFWContent?: boolean
-}
-
-/**
  * Result of `skywork:skyreels@v4`.
  */
 export type SkyworkSkyreelsV4Result = {
@@ -9915,6 +10001,8 @@ export type ZaiGlm51Result = {
 export type ModelResultMap = {
   'alibaba:happyhorse@1.0': AlibabaHappyhorse10Result
   'alibaba:happyhorse@1.1': AlibabaHappyhorse11Result
+  'alibaba:happywan@0': AlibabaHappywanResult
+  'alibaba:happywan@prime': AlibabaHappywanPrimeResult
   'alibaba:qwen-image-edit@2511': AlibabaQwenImageEdit2511Result
   'alibaba:qwen-image@2.0': AlibabaQwenImage20Result
   'alibaba:qwen-image@2.0-pro': AlibabaQwenImage20ProResult
@@ -9955,6 +10043,7 @@ export type ModelResultMap = {
   'bfl:flux@3-image-klein': BflFlux3ImageKleinResult
   'bfl:flux@3-image-klein-base': BflFlux3ImageKleinBaseResult
   'bfl:flux@3-video': BflFlux3VideoResult
+  'bfl:flux@3.1-image': BflFlux31ImageResult
   'bfl:flux@erase': BflFluxEraseResult
   'bfl:flux@outpainting': BflFluxOutpaintingResult
   'bfl:flux@video-edit-fast': BflFluxVideoEditFastResult
@@ -10005,6 +10094,7 @@ export type ModelResultMap = {
   'fishaudio:s2.1@pro': FishAudioS21ProResult
   'google:3@2': GoogleVeo31Result
   'google:3@3': GoogleVeo31FastResult
+  'google:4@1': GoogleNanoBananaResult
   'google:4@2': GoogleNanoBananaProResult
   'google:4@3': GoogleNanoBanana2Result
   'google:gemini@3-flash': GoogleGemini3FlashResult
@@ -10013,7 +10103,6 @@ export type ModelResultMap = {
   'google:gemini@3.1-pro': GoogleGemini31ProResult
   'google:gemini@3.5-flash': GoogleGemini35FlashResult
   'google:gemini@3.8-flash-tts': GoogleGemini38FlashTtsResult
-  'google:gemini@omni-flash-1.1': GoogleGeminiOmniFlash11Result
   'google:gemini@omni-flash-1.2': GoogleGeminiOmniFlash12Result
   'google:lyria@3-clip': GoogleLyria3ClipResult
   'google:lyria@3-pro': GoogleLyria3ProResult
@@ -10136,6 +10225,7 @@ export type ModelResultMap = {
   'pixverse:1@8': PixverseV6Result
   'pixverse:lipsync@1': PixverseLipsyncResult
   'pixverse:modify@0': PixverseModifyResult
+  'pixverse:pixverse@6-max': PixverseV6MaxResult
   'prunaai:1@1': PrunaaiPImageResult
   'prunaai:2@1': PrunaaiPImageEditResult
   'prunaai:p-image@ideogram': PrunaaiPImageIdeogramResult
@@ -10153,6 +10243,7 @@ export type ModelResultMap = {
   'prunaai:p-video@replace': PrunaaiPVideoReplaceResult
   'prunaai:p-video@upscale': PrunaaiPVideoUpscaleResult
   'recraft:1@1': RecraftVectorizeResult
+  'recraft:remove-background@0': RecraftRemoveBackgroundResult
   'recraft:v4-pro@0': RecraftV4ProResult
   'recraft:v4-pro@vector': RecraftV4ProVectorResult
   'recraft:v4.1-pro@0': RecraftV41ProResult
@@ -10264,7 +10355,6 @@ export type ModelResultMap = {
   'runway:4@1': RunwayGen4ImageResult
   'runway:4@2': RunwayGen4ImageTurboResult
   'runway:aleph@2.0': RunwayAleph20Result
-  'sandai:magi@2': SandaiMagi2Result
   'skywork:skyreels@v4': SkyworkSkyreelsV4Result
   'sourceful:riverflow-2.0@fast': SourcefulRiverflow20FastResult
   'sourceful:riverflow-2.0@pro': SourcefulRiverflow20ProResult
