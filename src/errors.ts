@@ -428,7 +428,8 @@ export const parseApiError = (raw: unknown, context?: ErrorContext): RunwareErro
       model: (first.model as string | undefined) ?? context?.model,
     },
   )
-  // Set by the SDK's own frames for a task that may have run, and by the API beside a stable code that cannot be retried.
+  // Set by the SDK's own frames for a task that may have run, and by the API beside a stable
+  // code that cannot be retried.
   if (first.retryable === false) { error.retryable = false }
   return error
 }

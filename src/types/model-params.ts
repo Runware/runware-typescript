@@ -1,5 +1,5 @@
 /**
- * AUTO-GENERATED from schema-map@20261202155143 — do not edit manually.
+ * AUTO-GENERATED from schema-map@20261207154312 — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
 import type { ModelAIR } from './task-map.js'
@@ -138,6 +138,154 @@ export type AlibabaHappyhorse11Params = {
 }
 
 /**
+ * Params for `alibaba:happywan@0`.
+ */
+export type AlibabaHappywanParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'alibaba:happywan@0'
+  /** Input assets for the task. */
+  inputs?: {
+  /** List of reference images (UUID, URL, Data URI, or Base64). */
+  referenceImages?: readonly string[] | undefined
+  /** List of frame-specific image inputs. Each item can be either a plain image input (UUID, URL, Data URI, or Base64) or an object with an image and a target position in the video. */
+  frameImages?: readonly (string | {
+  /** Image input (UUID, URL, Data URI, or Base64). */
+  image: string
+  /** Target frame position for the image. Supports first and last frame. */
+  frame?: 'first' | 'last' | 0 | -1 | undefined
+})[] | undefined
+  /** Video input (UUID or URL). The source clip to edit or extend. */
+  video?: string | undefined
+  /** List of reference videos (UUID or URL). */
+  referenceVideos?: readonly string[] | undefined
+  /** List of reference audios (UUID or URL). */
+  referenceAudios?: readonly string[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. Reference assets in array order as `Image 1`, `Video 1`, and `Audio 1`, numbered from one. */
+  positivePrompt: string
+  /** Width of the generated media in pixels. */
+  width?: number | undefined
+  /** Height of the generated media in pixels. */
+  height?: number | undefined
+  /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
+  resolution?: '480p' | '720p' | '1080p' | undefined
+  /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
+  duration?: number | 'auto' | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Generate native audio aligned with visual content. */
+  audio?: boolean | undefined
+  /** Task to run. When omitted, the prompt decides which one runs. */
+  operation?: 'edit' | 'extend' | 'reference' | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'videoInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Video output type. */
+  outputType?: 'URL' | undefined
+  /** File format for the generated video. */
+  outputFormat?: 'MP4' | 'WEBM' | 'MOV' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for video generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Safety checking mode for video generation. */
+  mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+}
+
+/**
+ * Params for `alibaba:happywan@prime`.
+ */
+export type AlibabaHappywanPrimeParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'alibaba:happywan@prime'
+  /** Input assets for the task. */
+  inputs?: {
+  /** List of reference images (UUID, URL, Data URI, or Base64). */
+  referenceImages?: readonly string[] | undefined
+  /** List of frame-specific image inputs. Each item can be either a plain image input (UUID, URL, Data URI, or Base64) or an object with an image and a target position in the video. */
+  frameImages?: readonly (string | {
+  /** Image input (UUID, URL, Data URI, or Base64). */
+  image: string
+  /** Target frame position for the image. Supports first and last frame. */
+  frame?: 'first' | 'last' | 0 | -1 | undefined
+})[] | undefined
+  /** Video input (UUID or URL). The source clip to edit or extend. */
+  video?: string | undefined
+  /** List of reference videos (UUID or URL). */
+  referenceVideos?: readonly string[] | undefined
+  /** List of reference audios (UUID or URL). */
+  referenceAudios?: readonly string[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. Reference assets in array order as `Image 1`, `Video 1`, and `Audio 1`, numbered from one. */
+  positivePrompt: string
+  /** Width of the generated media in pixels. */
+  width?: number | undefined
+  /** Height of the generated media in pixels. */
+  height?: number | undefined
+  /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
+  resolution?: '480p' | '720p' | '1080p' | undefined
+  /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
+  duration?: number | 'auto' | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Generate native audio aligned with visual content. */
+  audio?: boolean | undefined
+  /** Task to run. When omitted, the prompt decides which one runs. */
+  operation?: 'edit' | 'extend' | 'reference' | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'videoInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Video output type. */
+  outputType?: 'URL' | undefined
+  /** File format for the generated video. */
+  outputFormat?: 'MP4' | 'WEBM' | 'MOV' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for video generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Safety checking mode for video generation. */
+  mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+}
+
+/**
  * Params for `alibaba:qwen-image-edit@2511`.
  */
 export type AlibabaQwenImageEdit2511Params = {
@@ -153,9 +301,9 @@ export type AlibabaQwenImageEdit2511Params = {
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
   /** Width of the generated media in pixels. */
-  width?: number | undefined
+  width: number
   /** Height of the generated media in pixels. */
-  height?: number | undefined
+  height: number
   /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
@@ -3433,6 +3581,98 @@ export type BflFlux3VideoParams = {
   mode?: 'fast' | 'full' | undefined
   /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean | undefined
+} | undefined
+}
+
+/**
+ * Params for `bfl:flux@3.1-image`.
+ */
+export type BflFlux31ImageParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'bfl:flux@3.1-image'
+  /** Input assets for the task. */
+  inputs?: {
+  /** Image used to specify which areas of the input image should be edited (UUID, URL, Data URI, or Base64). White marks the area to edit, black is preserved. Applies to the first reference image and must be within 3% of its aspect ratio. The output keeps that image's aspect ratio, so `width` and `height` must be within 3% of it too. */
+  maskImage?: string | undefined
+  /** List of reference images (UUID, URL, Data URI, or Base64). */
+  referenceImages?: readonly string[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. At most 32,768 bytes in UTF-8, and must satisfy `E / 32768 + N / 10922 <= 1`, where `N` counts the non-ASCII characters and `E` the rest. */
+  positivePrompt: string
+  /** Width of the generated media in pixels. */
+  width?: number | undefined
+  /** Height of the generated media in pixels. */
+  height?: number | undefined
+  /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. With reference images, the first one sets it and must have an aspect ratio within 8:1. Without reference images, the model picks the aspect ratio from the prompt. */
+  resolution?: '1K' | '1.5K' | '2K' | '2.5K' | '3.5K' | '4K' | 'auto' | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Regions that place, move, resize or remove elements. */
+  boundingBoxes?: readonly ({
+  /** What the region holds. */
+  description?: string | undefined
+  /** Region identifier, unique within the request. Referenced from `positivePrompt` as `<id>`. */
+  id: string
+  /** Index into `inputs.referenceImages` the element is taken from. Must be less than the number of reference images. Null for a new element. */
+  referenceIndex?: number | null | undefined
+  /** Position of the element inside the reference as [top, left, bottom, right] on a 0 to 1000 scale. Matching `sourceBox` and `targetBox` keep the element in place, different values move or resize it. Null for a new element. */
+  sourceBox?: unknown | null | undefined
+  /** Position in the output as [top, left, bottom, right] on a 0 to 1000 scale, whatever the output size. Top must be lower than bottom and left lower than right. Null removes the element, which requires reference images. */
+  targetBox?: unknown | null | undefined
+})[] | undefined
+  /** Web and image search before generating. */
+  grounding?: 'auto' | 'force' | 'off' | undefined
+  /** Speed and quality trade-off. */
+  mode?: 'quality' | 'fast' | undefined
+  /** Tolerance level for content moderation. Lower values are stricter, higher values more permissive. */
+  safetyTolerance?: number | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'imageInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Image output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated image. */
+  outputFormat?: 'JPG' | 'PNG' | 'WEBP' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for image generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+  /** Model-specific advanced configuration options. */
+  advancedFeatures?: {
+  /** Watermark configuration. */
+  watermark?: {
+  /** Watermark text. */
+  text?: string | undefined
+  /** Watermark image (UUID, URL, Data URI, or Base64). */
+  image?: string | undefined
+  /** Watermark position. */
+  displayPosition?: 'top-left' | 'top-center' | 'top-right' | 'center-left' | 'center-center' | 'center-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' | 'tiled' | undefined
+  /** Watermark opacity. */
+  opacity?: number | undefined
+  /** Text color in hex format. */
+  fontColor?: string | undefined
+  /** Background color in hex format. */
+  bgColor?: string | undefined
+} | undefined
 } | undefined
 }
 
@@ -6880,6 +7120,89 @@ export type GoogleVeo31FastParams = {
 }
 
 /**
+ * Params for `google:4@1`.
+ */
+export type GoogleNanoBananaParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'google:4@1'
+  /** Input assets for the task. */
+  inputs?: {
+  /** List of reference images (UUID, URL, Data URI, or Base64). */
+  referenceImages?: readonly string[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. */
+  positivePrompt: string
+  /** Width of the generated media in pixels. */
+  width?: number | undefined
+  /** Height of the generated media in pixels. */
+  height?: number | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** System-level instruction that guides the model's behavior and output style across the entire generation. */
+  systemPrompt?: string | undefined
+  /** Controls randomness in generation. Lower values produce more deterministic outputs, higher values increase variation and creativity. */
+  temperature?: number | undefined
+  /** Nucleus sampling parameter that controls diversity by limiting the probability mass. Lower values make outputs more focused, higher values increase diversity. */
+  topP?: number | undefined
+} | undefined
+  /** Provider-specific configuration settings. */
+  providerSettings?: {
+  /** Provider-specific settings for Google models. */
+  google?: {
+  /** Safety filter tolerance level. Use `off` to use Google's defaults. */
+  safetyTolerance?: 'high' | 'medium' | 'low' | 'none' | 'off' | undefined
+} | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'imageInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Image output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated image. */
+  outputFormat?: 'JPG' | 'PNG' | 'WEBP' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for image generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+  /** Model-specific advanced configuration options. */
+  advancedFeatures?: {
+  /** Watermark configuration. */
+  watermark?: {
+  /** Watermark text. */
+  text?: string | undefined
+  /** Watermark image (UUID, URL, Data URI, or Base64). */
+  image?: string | undefined
+  /** Watermark position. */
+  displayPosition?: 'top-left' | 'top-center' | 'top-right' | 'center-left' | 'center-center' | 'center-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' | 'tiled' | undefined
+  /** Watermark opacity. */
+  opacity?: number | undefined
+  /** Text color in hex format. */
+  fontColor?: string | undefined
+  /** Background color in hex format. */
+  bgColor?: string | undefined
+} | undefined
+} | undefined
+}
+
+/**
  * Params for `google:4@2`.
  */
 export type GoogleNanoBananaProParams = {
@@ -7512,78 +7835,6 @@ export type GoogleGemini38FlashTtsParams = {
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
   sampleRate?: number | undefined
-} | undefined
-}
-
-/**
- * Params for `google:gemini@omni-flash-1.1`.
- */
-export type GoogleGeminiOmniFlash11Params = {
-  /** Identifier of the model to use for generation. */
-  model: 'google:gemini@omni-flash-1.1'
-  /** Input assets for the task. */
-  inputs?: {
-  /** List of reference images (UUID, URL, Data URI, or Base64). */
-  referenceImages?: readonly string[] | undefined
-  /** List of frame-specific image inputs. Each item can be either a plain image input (UUID, URL, Data URI, or Base64) or an object with an image and a target position in the video. */
-  frameImages?: readonly (string | {
-  /** Image input (UUID, URL, Data URI, or Base64). */
-  image: string
-  /** Target frame position for the image. Supports first and last frame. */
-  frame?: 'first' | 'last' | 0 | -1 | undefined
-})[] | undefined
-  /** Video input (UUID or URL). Source video to edit or extend. */
-  video?: string | undefined
-  /** List of reference videos (UUID or URL). */
-  referenceVideos?: readonly string[] | undefined
-} | undefined
-  /** Text prompt describing elements to include in the generated output. */
-  positivePrompt: string
-  /** Width of the generated media in pixels. */
-  width?: number | undefined
-  /** Height of the generated media in pixels. */
-  height?: number | undefined
-  /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
-  resolution?: '360p' | '720p' | '1080p' | '4K' | undefined
-  /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
-  duration?: number | undefined
-  /** Global inference settings. */
-  settings?: {
-  /** Controls randomness in generation. Lower values produce more deterministic outputs, higher values increase variation and creativity. */
-  temperature?: number | undefined
-  /** Nucleus sampling parameter that controls diversity by limiting the probability mass. Lower values make outputs more focused, higher values increase diversity. */
-  topP?: number | undefined
-} | undefined
-  /** Identifier for the type of task being performed. */
-  taskType?: 'videoInference' | undefined
-  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
-  taskUUID?: string | undefined
-  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
-  webhookURL?: string | undefined
-  /** Include task cost in the response. */
-  includeCost?: boolean | undefined
-  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
-  numberResults?: number | undefined
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
-  uploadEndpoint?: string | undefined
-  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
-  ttl?: number | undefined
-  /** Video output type. */
-  outputType?: 'URL' | undefined
-  /** File format for the generated video. */
-  outputFormat?: 'MP4' | 'WEBM' | 'MOV' | undefined
-  /** Compression quality of the output. Higher values preserve quality but increase file size. */
-  outputQuality?: number | undefined
-  /** Determines how the API delivers task results. */
-  deliveryMethod?: 'sync' | 'async' | undefined
-  /** Content safety checking configuration for video generation. */
-  safety?: {
-  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
-  checkContent?: boolean | undefined
-  /** Safety checking mode for video generation. */
-  mode?: 'fast' | 'full' | undefined
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
-  blockContent?: boolean | undefined
 } | undefined
 }
 
@@ -16499,6 +16750,74 @@ export type PixverseModifyParams = {
 }
 
 /**
+ * Params for `pixverse:pixverse@6-max`.
+ */
+export type PixverseV6MaxParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'pixverse:pixverse@6-max'
+  /** Input assets for the task. */
+  inputs?: {
+  /** List of frame-specific image inputs. Each item can be either a plain image input (UUID, URL, Data URI, or Base64) or an object with an image and a target position in the video. */
+  frameImages?: readonly (string | {
+  /** Image input (UUID, URL, Data URI, or Base64). */
+  image: string
+  /** Target frame position for the image. This model only supports the first frame. */
+  frame?: 'first' | 0 | undefined
+})[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. */
+  positivePrompt: string
+  /** Width of the generated media in pixels. */
+  width?: number | undefined
+  /** Height of the generated media in pixels. */
+  height?: number | undefined
+  /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
+  resolution?: '360p' | '540p' | '720p' | '1080p' | undefined
+  /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
+  duration?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
+  seed?: number | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Enable audio generation. */
+  audio?: boolean | undefined
+  /** Enable multi-shot generation with varying camera angles. */
+  multiClip?: boolean | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'videoInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Video output type. */
+  outputType?: 'URL' | undefined
+  /** File format for the generated video. */
+  outputFormat?: 'MP4' | 'WEBM' | 'MOV' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for video generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Safety checking mode for video generation. */
+  mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+}
+
+/**
  * Params for `prunaai:1@1`.
  */
 export type PrunaaiPImageParams = {
@@ -17556,6 +17875,39 @@ export type RecraftVectorizeParams = {
   outputFormat?: 'SVG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
+}
+
+/**
+ * Params for `recraft:remove-background@0`.
+ */
+export type RecraftRemoveBackgroundParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'recraft:remove-background@0'
+  /** Identifier for the type of task being performed. */
+  taskType?: 'removeBackground' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Image output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated image. PNG and WEBP preserve the alpha channel left by the cut-out. */
+  outputFormat?: 'JPG' | 'PNG' | 'WEBP' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Input assets for the task. */
+  inputs: {
+  /** Image input (UUID, URL, Data URI, or Base64). */
+  image: string
+}
 }
 
 /**
@@ -20433,9 +20785,9 @@ export type AlibabaQwenImageEditParams = {
   /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
   negativePrompt?: string | undefined
   /** Width of the generated media in pixels. */
-  width?: number | undefined
+  width: number
   /** Height of the generated media in pixels. */
-  height?: number | undefined
+  height: number
   /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
@@ -25616,76 +25968,6 @@ export type RunwayAleph20Params = {
 }
 
 /**
- * Params for `sandai:magi@2`.
- */
-export type SandaiMagi2Params = {
-  /** Identifier of the model to use for generation. */
-  model: 'sandai:magi@2'
-  /** Input assets for the task. */
-  inputs?: {
-  /** List of reference images (UUID, URL, Data URI, or Base64). */
-  referenceImages?: readonly string[] | undefined
-  /** List of frame-specific image inputs. Each item can be either a plain image input (UUID, URL, Data URI, or Base64) or an object with an image and a target position in the video. */
-  frameImages?: readonly (string | {
-  /** Image input (UUID, URL, Data URI, or Base64). */
-  image: string
-  /** Target frame position for the image. Supports first and last frame. */
-  frame?: 'first' | 'last' | 0 | -1 | undefined
-})[] | undefined
-  /** List of reference videos (UUID or URL). */
-  referenceVideos?: readonly string[] | undefined
-  /** List of reference audios (UUID or URL). */
-  referenceAudios?: readonly string[] | undefined
-} | undefined
-  /** Text prompt describing elements to include in the generated output. Reference assets in array order as `Image 1`, `Video 1` and `Audio 1`, numbered from one. */
-  positivePrompt: string
-  /** Width of the generated media in pixels. */
-  width?: number | undefined
-  /** Height of the generated media in pixels. */
-  height?: number | undefined
-  /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
-  duration?: number | undefined
-  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
-  seed?: number | undefined
-  /** Global inference settings. */
-  settings?: {
-  /** Generate synchronized audio. */
-  audio?: boolean | undefined
-} | undefined
-  /** Identifier for the type of task being performed. */
-  taskType?: 'videoInference' | undefined
-  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
-  taskUUID?: string | undefined
-  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
-  webhookURL?: string | undefined
-  /** Include task cost in the response. */
-  includeCost?: boolean | undefined
-  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
-  numberResults?: number | undefined
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
-  uploadEndpoint?: string | undefined
-  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
-  ttl?: number | undefined
-  /** Video output type. */
-  outputType?: 'URL' | undefined
-  /** File format for the generated video. */
-  outputFormat?: 'MP4' | 'WEBM' | 'MOV' | undefined
-  /** Compression quality of the output. Higher values preserve quality but increase file size. */
-  outputQuality?: number | undefined
-  /** Determines how the API delivers task results. */
-  deliveryMethod?: 'sync' | 'async' | undefined
-  /** Content safety checking configuration for video generation. */
-  safety?: {
-  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
-  checkContent?: boolean | undefined
-  /** Safety checking mode for video generation. */
-  mode?: 'fast' | 'full' | undefined
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
-  blockContent?: boolean | undefined
-} | undefined
-}
-
-/**
  * Params for `skywork:skyreels@v4`.
  */
 export type SkyworkSkyreelsV4Params = {
@@ -27942,6 +28224,8 @@ export type ZaiGlm51Params = {
 export type ModelParamsMap = {
   'alibaba:happyhorse@1.0': AlibabaHappyhorse10Params
   'alibaba:happyhorse@1.1': AlibabaHappyhorse11Params
+  'alibaba:happywan@0': AlibabaHappywanParams
+  'alibaba:happywan@prime': AlibabaHappywanPrimeParams
   'alibaba:qwen-image-edit@2511': AlibabaQwenImageEdit2511Params
   'alibaba:qwen-image@2.0': AlibabaQwenImage20Params
   'alibaba:qwen-image@2.0-pro': AlibabaQwenImage20ProParams
@@ -27982,6 +28266,7 @@ export type ModelParamsMap = {
   'bfl:flux@3-image-klein': BflFlux3ImageKleinParams
   'bfl:flux@3-image-klein-base': BflFlux3ImageKleinBaseParams
   'bfl:flux@3-video': BflFlux3VideoParams
+  'bfl:flux@3.1-image': BflFlux31ImageParams
   'bfl:flux@erase': BflFluxEraseParams
   'bfl:flux@outpainting': BflFluxOutpaintingParams
   'bfl:flux@video-edit-fast': BflFluxVideoEditFastParams
@@ -28032,6 +28317,7 @@ export type ModelParamsMap = {
   'fishaudio:s2.1@pro': FishAudioS21ProParams
   'google:3@2': GoogleVeo31Params
   'google:3@3': GoogleVeo31FastParams
+  'google:4@1': GoogleNanoBananaParams
   'google:4@2': GoogleNanoBananaProParams
   'google:4@3': GoogleNanoBanana2Params
   'google:gemini@3-flash': GoogleGemini3FlashParams
@@ -28040,7 +28326,6 @@ export type ModelParamsMap = {
   'google:gemini@3.1-pro': GoogleGemini31ProParams
   'google:gemini@3.5-flash': GoogleGemini35FlashParams
   'google:gemini@3.8-flash-tts': GoogleGemini38FlashTtsParams
-  'google:gemini@omni-flash-1.1': GoogleGeminiOmniFlash11Params
   'google:gemini@omni-flash-1.2': GoogleGeminiOmniFlash12Params
   'google:lyria@3-clip': GoogleLyria3ClipParams
   'google:lyria@3-pro': GoogleLyria3ProParams
@@ -28163,6 +28448,7 @@ export type ModelParamsMap = {
   'pixverse:1@8': PixverseV6Params
   'pixverse:lipsync@1': PixverseLipsyncParams
   'pixverse:modify@0': PixverseModifyParams
+  'pixverse:pixverse@6-max': PixverseV6MaxParams
   'prunaai:1@1': PrunaaiPImageParams
   'prunaai:2@1': PrunaaiPImageEditParams
   'prunaai:p-image@ideogram': PrunaaiPImageIdeogramParams
@@ -28180,6 +28466,7 @@ export type ModelParamsMap = {
   'prunaai:p-video@replace': PrunaaiPVideoReplaceParams
   'prunaai:p-video@upscale': PrunaaiPVideoUpscaleParams
   'recraft:1@1': RecraftVectorizeParams
+  'recraft:remove-background@0': RecraftRemoveBackgroundParams
   'recraft:v4-pro@0': RecraftV4ProParams
   'recraft:v4-pro@vector': RecraftV4ProVectorParams
   'recraft:v4.1-pro@0': RecraftV41ProParams
@@ -28291,7 +28578,6 @@ export type ModelParamsMap = {
   'runway:4@1': RunwayGen4ImageParams
   'runway:4@2': RunwayGen4ImageTurboParams
   'runway:aleph@2.0': RunwayAleph20Params
-  'sandai:magi@2': SandaiMagi2Params
   'skywork:skyreels@v4': SkyworkSkyreelsV4Params
   'sourceful:riverflow-2.0@fast': SourcefulRiverflow20FastParams
   'sourceful:riverflow-2.0@pro': SourcefulRiverflow20ProParams
