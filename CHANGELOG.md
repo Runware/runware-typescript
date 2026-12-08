@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.3.0
+
+### Added
+
+- `ErrorDetails` types the rest of the rule fields the API sends: `exclusiveMin`, `multipleOf`, `maxLengthNonAscii`, `pattern`, `groups`, `position`, `actual` and `fps`.
+
+### Fixed
+
+- `apiCode` and `details` are set only for the codes of the API's error catalog. A model outside the catalog leaves both unset, so read its `message` instead.
+
 ## 3.2.0
 
 ### Added
