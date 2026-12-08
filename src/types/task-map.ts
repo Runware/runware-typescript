@@ -1,5 +1,5 @@
 /**
- * AUTO-GENERATED from schema-map@20261207164538 — do not edit manually.
+ * AUTO-GENERATED from schema-map@20261208221546 — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
 
@@ -735,172 +735,6 @@ export type IllustriousParams = {
   /** Refinement strength. Lower values preserve more of the original, higher values allow more aggressive reconstruction. */
   strength?: number
 }
-  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
-  webhookURL?: string
-  /** Include task cost in the response. */
-  includeCost?: boolean
-  /** Identifier of the model to use for generation. */
-  model: string
-  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
-  numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
-  uploadEndpoint?: string
-  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
-  ttl?: number
-  /** Image output type. */
-  outputType?: 'URL' | 'base64Data' | 'dataURI'
-  /** File format for the generated image. */
-  outputFormat?: 'JPG' | 'PNG' | 'WEBP'
-  /** Compression quality of the output. Higher values preserve quality but increase file size. */
-  outputQuality?: number
-  /** Determines how the API delivers task results. */
-  deliveryMethod?: 'sync' | 'async'
-  /** Content safety checking configuration for image generation. */
-  safety?: {
-  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
-  checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
-  blockContent?: boolean
-}
-  /** Model-specific advanced configuration options. */
-  advancedFeatures?: {
-  /** Watermark configuration. */
-  watermark?: {
-  /** Watermark text. */
-  text?: string
-  /** Watermark image (UUID, URL, Data URI, or Base64). */
-  image?: string
-  /** Watermark position. */
-  displayPosition?: 'top-left' | 'top-center' | 'top-right' | 'center-left' | 'center-center' | 'center-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' | 'tiled'
-  /** Watermark opacity. */
-  opacity?: number
-  /** Text color in hex format. */
-  fontColor?: string
-  /** Background color in hex format. */
-  bgColor?: string
-}
-}
-  [key: string]: unknown
-}
-
-/**
- * krea-2-raw-oss architecture params.
- */
-export type Krea2RawOssParams = {
-  /** Input assets for the task. */
-  inputs?: {
-  /** Style reference images for guiding generation. Each item can be a plain image input (UUID, URL, Data URI, or Base64) or an object with an image and a per-image strength. */
-  referenceImages?: (string | {
-  /** Image input (UUID, URL, Data URI, or Base64). */
-  image: string
-  /** Influence strength of the reference image on the generated output. */
-  strength?: number
-})[]
-}
-  /** Text prompt describing elements to include in the generated output. */
-  positivePrompt: string
-  /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
-  negativePrompt?: string
-  /** Width of the generated media in pixels. */
-  width?: number
-  /** Height of the generated media in pixels. */
-  height?: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
-  seed?: number
-  /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
-  steps?: number
-  /** Guidance scale representing how closely the output will resemble the prompt. Higher values produce results more aligned with the prompt. */
-  CFGScale?: number
-  /** Optimization level. */
-  acceleration?: 'none' | 'low' | 'medium' | 'high'
-  /** Configuration for Low-Rank Adaptation models. */
-  lora?: {
-  /** LoRA model identifier. */
-  model: string
-  /** Strength of the LoRA influence. A value of 0 means no influence. Higher values increase the influence, and negative values can be used to steer away from the LoRA's style. */
-  weight?: number
-}[]
-  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
-  webhookURL?: string
-  /** Include task cost in the response. */
-  includeCost?: boolean
-  /** Identifier of the model to use for generation. */
-  model: string
-  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
-  numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
-  uploadEndpoint?: string
-  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
-  ttl?: number
-  /** Image output type. */
-  outputType?: 'URL' | 'base64Data' | 'dataURI'
-  /** File format for the generated image. */
-  outputFormat?: 'JPG' | 'PNG' | 'WEBP'
-  /** Compression quality of the output. Higher values preserve quality but increase file size. */
-  outputQuality?: number
-  /** Determines how the API delivers task results. */
-  deliveryMethod?: 'sync' | 'async'
-  /** Content safety checking configuration for image generation. */
-  safety?: {
-  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
-  checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
-  blockContent?: boolean
-}
-  /** Model-specific advanced configuration options. */
-  advancedFeatures?: {
-  /** Watermark configuration. */
-  watermark?: {
-  /** Watermark text. */
-  text?: string
-  /** Watermark image (UUID, URL, Data URI, or Base64). */
-  image?: string
-  /** Watermark position. */
-  displayPosition?: 'top-left' | 'top-center' | 'top-right' | 'center-left' | 'center-center' | 'center-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' | 'tiled'
-  /** Watermark opacity. */
-  opacity?: number
-  /** Text color in hex format. */
-  fontColor?: string
-  /** Background color in hex format. */
-  bgColor?: string
-}
-}
-  [key: string]: unknown
-}
-
-/**
- * krea-2-turbo-oss architecture params.
- */
-export type Krea2TurboOssParams = {
-  /** Input assets for the task. */
-  inputs?: {
-  /** Style reference images for guiding generation. Each item can be a plain image input (UUID, URL, Data URI, or Base64) or an object with an image and a per-image strength. */
-  referenceImages?: (string | {
-  /** Image input (UUID, URL, Data URI, or Base64). */
-  image: string
-  /** Influence strength of the reference image on the generated output. */
-  strength?: number
-})[]
-}
-  /** Text prompt describing elements to include in the generated output. */
-  positivePrompt: string
-  /** Width of the generated media in pixels. */
-  width?: number
-  /** Height of the generated media in pixels. */
-  height?: number
-  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
-  seed?: number
-  /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
-  steps?: number
-  /** Optimization level. */
-  acceleration?: 'none' | 'low' | 'medium' | 'high'
-  /** Configuration for Low-Rank Adaptation models. */
-  lora?: {
-  /** LoRA model identifier. */
-  model: string
-  /** Strength of the LoRA influence. A value of 0 means no influence. Higher values increase the influence, and negative values can be used to steer away from the LoRA's style. */
-  weight?: number
-}[]
   /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
   webhookURL?: string
   /** Include task cost in the response. */
@@ -3804,6 +3638,8 @@ export type ThreeDInferenceResult = {
   outputs: {
   /** Generated output files. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -4042,6 +3878,8 @@ export type RemoveBackgroundResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image the background was removed from. */
+  inputImageUUID?: string
   /** UUID of the output video. */
   videoUUID?: string
   /** URL of the output video. */
@@ -4119,6 +3957,8 @@ export type ToolsResult = {
   outputs: {
   /** Generated output files. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -4143,6 +3983,8 @@ export type TrainingResult = {
   outputs: {
   /** The file or files that make up the trained model. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -4169,6 +4011,8 @@ export type UpscaleResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image that was upscaled. */
+  inputImageUUID?: string
   /** UUID of the output video. */
   videoUUID?: string
   /** URL of the output video. */
@@ -4820,8 +4664,6 @@ export type SchemaMap = {
   'flux-1-kontext-dev': { params: Flux1KontextDevParams, result: ImageInferenceResult }
   'flux-1-schnell': { params: Flux1SchnellParams, result: ImageInferenceResult }
   illustrious: { params: IllustriousParams, result: ImageInferenceResult }
-  'krea-2-raw-oss': { params: Krea2RawOssParams, result: ImageInferenceResult }
-  'krea-2-turbo-oss': { params: Krea2TurboOssParams, result: ImageInferenceResult }
   noobai: { params: NoobaiParams, result: ImageInferenceResult }
   pony: { params: PonyParams, result: ImageInferenceResult }
   'sd-1-5': { params: Sd15Params, result: ImageInferenceResult }
@@ -4894,8 +4736,6 @@ export const architectureTaskTypes: Record<string, string> = {
   'flux-1-kontext-dev': 'imageInference',
   'flux-1-schnell': 'imageInference',
   illustrious: 'imageInference',
-  'krea-2-raw-oss': 'imageInference',
-  'krea-2-turbo-oss': 'imageInference',
   noobai: 'imageInference',
   pony: 'imageInference',
   'sd-1-5': 'imageInference',
@@ -5045,6 +4885,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'google:4@1': { taskType: 'imageInference', id: 'google-nano-banana' },
   'google:4@2': { taskType: 'imageInference', id: 'google-nano-banana-pro' },
   'google:4@3': { taskType: 'imageInference', id: 'google-nano-banana-2' },
+  'google:gemini-nano-banana@3': { taskType: 'imageInference', id: 'google-gemini-nano-banana-3' },
   'google:gemini@3-flash': { taskType: 'textInference', id: 'google-gemini-3-flash' },
   'google:gemini@3.1-flash-lite': { taskType: 'textInference', id: 'google-gemini-3-1-flash-lite' },
   'google:gemini@3.1-flash-tts': { taskType: 'audioInference', id: 'google-gemini-3-1-flash-tts' },
@@ -5124,10 +4965,13 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'lightricks:ltx@2.3-fast': { taskType: 'videoInference', id: 'lightricks-ltx-2-3-fast' },
   'lightricks:ltx@2.5-fast': { taskType: 'videoInference', id: 'lightricks-ltx-2-5-fast' },
   'lightricks:ltx@2.5-pro': { taskType: 'videoInference', id: 'lightricks-ltx-2-5-pro' },
+  'lightricks:ltx@compositing': { taskType: 'videoInference', id: 'lightricks-ltx-compositing' },
+  'lightricks:ltx@shot-edit': { taskType: 'videoInference', id: 'lightricks-ltx-shot-edit' },
   'luma:ray@3.2': { taskType: 'videoInference', id: 'luma-ray3-2' },
   'luma:uni@1': { taskType: 'imageInference', id: 'luma-uni-1' },
   'luma:uni@1-max': { taskType: 'imageInference', id: 'luma-uni-1-max' },
   'meshy:meshy@6': { taskType: '3dInference', id: 'meshy-6' },
+  'meshy:meshy@7.5': { taskType: '3dInference', id: 'meshy-7-5' },
   'meta:muse@image': { taskType: 'imageInference', id: 'meta-muse-image' },
   'meta:sam@3d': { taskType: '3dInference', id: 'meta-sam-3d-objects' },
   'microsoft:trellis-2@4b': { taskType: '3dInference', id: 'microsoft-trellis-2' },
@@ -5319,6 +5163,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'topazlabs:wonder@3.5': { taskType: 'upscale', id: 'topazlabs-wonder-3-5' },
   'topazlabs:wonder@4': { taskType: 'upscale', id: 'topazlabs-wonder-4' },
   'tripo:v3.1@0': { taskType: '3dInference', id: 'tripo-v3-1' },
+  'tripo:v3.5@0': { taskType: '3dInference', id: 'tripo-v3-5' },
   'veed:fabric@1.0-hosted': { taskType: 'videoInference', id: 'veed-fabric-1-0-hosted' },
   'vidu:1@0': { taskType: 'videoInference', id: 'vidu-q1-classic' },
   'vidu:1@1': { taskType: 'videoInference', id: 'vidu-q1' },
@@ -5438,6 +5283,7 @@ export type ModelAIR =
   | 'google:4@1'
   | 'google:4@2'
   | 'google:4@3'
+  | 'google:gemini-nano-banana@3'
   | 'google:gemini@3-flash'
   | 'google:gemini@3.1-flash-lite'
   | 'google:gemini@3.1-flash-tts'
@@ -5517,10 +5363,13 @@ export type ModelAIR =
   | 'lightricks:ltx@2.3-fast'
   | 'lightricks:ltx@2.5-fast'
   | 'lightricks:ltx@2.5-pro'
+  | 'lightricks:ltx@compositing'
+  | 'lightricks:ltx@shot-edit'
   | 'luma:ray@3.2'
   | 'luma:uni@1'
   | 'luma:uni@1-max'
   | 'meshy:meshy@6'
+  | 'meshy:meshy@7.5'
   | 'meta:muse@image'
   | 'meta:sam@3d'
   | 'microsoft:trellis-2@4b'
@@ -5712,6 +5561,7 @@ export type ModelAIR =
   | 'topazlabs:wonder@3.5'
   | 'topazlabs:wonder@4'
   | 'tripo:v3.1@0'
+  | 'tripo:v3.5@0'
   | 'veed:fabric@1.0-hosted'
   | 'vidu:1@0'
   | 'vidu:1@1'

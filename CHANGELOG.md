@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.4.0
+
+### Added
+
+- Parameter and result types for these models. The SDK runs any Runware model, including ones released after the version you have installed, and looks each one up when you call it.
+  - Gemini Nano Banana 3 (`google:gemini-nano-banana@3`)
+  - LTX Compositing (`lightricks:ltx@compositing`)
+  - LTX Shot Edit (`lightricks:ltx@shot-edit`)
+  - Meshy-7.5 (`meshy:meshy@7.5`)
+  - Tripo H3.5 (`tripo:v3.5@0`)
+- `volume`, `speed`, `pitch` and `emotion` in the `speech` params of MiniMax Speech 2.8 (`minimax:speech@2.8`).
+- `inputImageUUID` on background removal and upscale results, the UUID of the image the task took as input.
+- `role` on the output files of 3D, tool and training results. It names an extra file, such as `lowPoly` for the low-poly version of a 3D model. The main file has no role.
+
+### Removed
+
+- Types for the `krea-2-raw-oss` and `krea-2-turbo-oss` architectures: `Krea2RawOssParams`, `Krea2TurboOssParams` and their `SchemaMap` entries.
+
 ## 3.3.0
 
 ### Added
