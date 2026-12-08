@@ -1,5 +1,5 @@
 /**
- * AUTO-GENERATED from schema-map@20261207164538 — do not edit manually.
+ * AUTO-GENERATED from schema-map@20261208221546 — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
 import type { ModelAIR } from './task-map.js'
@@ -7387,6 +7387,97 @@ export type GoogleNanoBanana2Params = {
 }
 
 /**
+ * Params for `google:gemini-nano-banana@3`.
+ */
+export type GoogleGeminiNanoBanana3Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'google:gemini-nano-banana@3'
+  /** File format for the generated image. */
+  outputFormat?: 'JPG' | 'PNG' | 'WEBP' | 'SVG' | undefined
+  /** Include token usage statistics in the response. */
+  includeUsage?: boolean | undefined
+  /** Input assets for the task. */
+  inputs?: {
+  /** Image used to specify which areas of the input image should be edited (UUID, URL, Data URI, or Base64). White marks the area to edit, black is preserved. Applies to the first reference image and must match its dimensions, which the edited image keeps. The mask is read from its red channel: a pixel with red at 128 or more counts as white, the rest and any transparent pixel as black, so a feathered edge gives a hard cut. It has to mark some area to edit. */
+  maskImage?: string | undefined
+  /** List of reference images (UUID, URL, Data URI, or Base64). */
+  referenceImages?: readonly string[] | undefined
+  /** List of reference videos (UUID, URL, or public YouTube URL). */
+  referenceVideos?: readonly string[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. */
+  positivePrompt?: string | undefined
+  /** Width of the generated media in pixels. */
+  width?: number | undefined
+  /** Height of the generated media in pixels. */
+  height?: number | undefined
+  /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. Without reference images, the model picks the aspect ratio from the prompt. */
+  resolution?: '1K' | '2K' | '4K' | '8K' | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** System-level instruction that guides the model's behavior and output style across the entire generation. */
+  systemPrompt?: string | undefined
+  /** Background handling in generated images. */
+  background?: 'auto' | 'opaque' | 'transparent' | undefined
+  /** Enable image search grounding to incorporate visual references from the web into image generation. */
+  imageSearch?: boolean | undefined
+  /** Safety filter tolerance level. Use `off` to use Google's defaults. */
+  safetyTolerance?: 'high' | 'medium' | 'low' | 'none' | 'off' | undefined
+  /** Image task to run instead of letting the model infer it from the prompt and the inputs. */
+  task?: 'upscale' | undefined
+  /** Controls the depth of internal reasoning the model performs before generating a response. */
+  thinkingLevel?: 'minimal' | 'medium' | 'high' | undefined
+  /** Enable live web search grounding to incorporate real-world, up-to-date information into image generation. */
+  webSearch?: boolean | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'imageInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Image output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for image generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+  /** Model-specific advanced configuration options. */
+  advancedFeatures?: {
+  /** Watermark configuration. */
+  watermark?: {
+  /** Watermark text. */
+  text?: string | undefined
+  /** Watermark image (UUID, URL, Data URI, or Base64). */
+  image?: string | undefined
+  /** Watermark position. */
+  displayPosition?: 'top-left' | 'top-center' | 'top-right' | 'center-left' | 'center-center' | 'center-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' | 'tiled' | undefined
+  /** Watermark opacity. */
+  opacity?: number | undefined
+  /** Text color in hex format. */
+  fontColor?: string | undefined
+  /** Background color in hex format. */
+  bgColor?: string | undefined
+} | undefined
+} | undefined
+}
+
+/**
  * Params for `google:gemini@3-flash`.
  */
 export type GoogleGemini3FlashParams = {
@@ -12647,10 +12738,6 @@ export type Krea2MediumTurboParams = {
 export type Krea2RawParams = {
   /** Identifier of the model to use for generation. */
   model: 'krea:krea@2-raw'
-  /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
-  steps?: number | undefined
-  /** Guidance scale representing how closely the output will resemble the prompt. Higher values produce results more aligned with the prompt. */
-  CFGScale?: number | undefined
   /** Input assets for the task. */
   inputs?: {
   /** Style reference images for guiding generation. Each item can be a plain image input (UUID, URL, Data URI, or Base64) or an object with an image and a per-image strength. */
@@ -12671,6 +12758,10 @@ export type Krea2RawParams = {
   height?: number | undefined
   /** Random seed for reproducible generation. When not provided, a random seed is generated. */
   seed?: number | undefined
+  /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
+  steps?: number | undefined
+  /** Guidance scale representing how closely the output will resemble the prompt. Higher values produce results more aligned with the prompt. */
+  CFGScale?: number | undefined
   /** Optimization level. */
   acceleration?: 'none' | 'low' | 'medium' | 'high' | undefined
   /** Configuration for Low-Rank Adaptation models. */
@@ -13301,6 +13392,107 @@ export type LightricksLtx25ProParams = {
 }
 
 /**
+ * Params for `lightricks:ltx@compositing`.
+ */
+export type LightricksLtxCompositingParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'lightricks:ltx@compositing'
+  /** Input assets for the task. */
+  inputs: {
+  /** Video input (UUID or URL). Rough composite with the added element already placed in the shot, at a constant frame rate. Its frame count is capped by its pixel count: 1689 frames up to 1280x720, 761 up to 1920x1080, 417 up to 2560x1440 and 185 above that, in either orientation. The output keeps its size, frame rate, frame count and audio, with an odd side padded by one pixel. */
+  video: string
+}
+  /** Text prompt describing elements to include in the generated output. Describes the added element and how it blends into the shot. */
+  positivePrompt?: string | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'videoInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Video output type. */
+  outputType?: 'URL' | undefined
+  /** File format for the generated video. */
+  outputFormat?: 'MP4' | 'WEBM' | 'MOV' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for video generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Safety checking mode for video generation. */
+  mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+}
+
+/**
+ * Params for `lightricks:ltx@shot-edit`.
+ */
+export type LightricksLtxShotEditParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'lightricks:ltx@shot-edit'
+  /** Input assets for the task. */
+  inputs: {
+  /** List of frame-specific image inputs. Each item can be either a plain image input (UUID, URL, Data URI, or Base64) or an object with an image and a target position in the video, the last frame included even when it is the only one. Each image is an edited still of the `inputs.video` frame at its position. Images without a `frame` are placed by their order in the list: the first on the first frame, the last on the last frame, and the ones between spread evenly. Images targeting the first or the last frame go to the start or the end of that order. Each image's aspect ratio must be within 1% of the video's, a frame index must fall inside the video, and two images cannot target the same frame. */
+  frameImages: readonly (string | {
+  /** Image input (UUID, URL, Data URI, or Base64). */
+  image: string
+  /** Target frame position for the image. Accepts a named position like `first` or `last`, or a zero-based frame index (-1 for the last frame). */
+  frame?: 'first' | 'last' | number | undefined
+})[]
+  /** Video input (UUID or URL). Source shot to edit, at a constant frame rate. The output keeps its size, frame rate, frame count and audio, with an odd side padded by one pixel. */
+  video: string
+}
+  /** Text prompt describing elements to include in the generated output. Describes the change shown in the edited stills. */
+  positivePrompt: string
+  /** Strength of the transformation. Lower values result in more influence from the original input. Sets how strongly the edit in the stills is applied across the video. */
+  strength?: number | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'videoInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Video output type. */
+  outputType?: 'URL' | undefined
+  /** File format for the generated video. */
+  outputFormat?: 'MP4' | 'WEBM' | 'MOV' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for video generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Safety checking mode for video generation. */
+  mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+}
+
+/**
  * Params for `luma:ray@3.2`.
  */
 export type LumaRay32Params = {
@@ -13572,7 +13764,7 @@ export type Meshy6Params = {
   autoSize?: boolean | undefined
   /** Adaptive decimation level. */
   decimation?: 1 | 2 | 3 | 4 | undefined
-  /** Base colour texture at 4K (4096×4096) resolution. PBR maps are always generated at 2K regardless. */
+  /** Base color texture at 4K (4096×4096) resolution. PBR maps are always generated at 2K regardless. */
   hdTexture?: boolean | undefined
   /** Input image optimization for better generation results. Set to false to preserve the exact appearance of the input. */
   imageEnhancement?: boolean | undefined
@@ -13582,7 +13774,7 @@ export type Meshy6Params = {
   moderation?: boolean | undefined
   /** Origin point position for the generated model. */
   origin?: 'bottom' | 'center' | undefined
-  /** PBR map generation (metallic, roughness, normal) in addition to base colour. Includes an emission map. */
+  /** PBR map generation (metallic, roughness, normal) in addition to base color. Includes an emission map. */
   pbr?: boolean | undefined
   /** Target polygon count. Actual count may deviate based on geometry complexity. */
   polyCount?: number | undefined
@@ -13590,9 +13782,9 @@ export type Meshy6Params = {
   pose?: 'none' | 'a-pose' | 't-pose' | undefined
   /** Remesh phase toggle. When false, returns the highest-precision triangular mesh without decimation. */
   remesh?: boolean | undefined
-  /** Highlight and shadow removal from the base colour texture, producing a cleaner result for custom lighting. */
+  /** Highlight and shadow removal from the base color texture, producing a cleaner result for custom lighting. */
   removeLighting?: boolean | undefined
-  /** Symmetry behaviour during generation. */
+  /** Symmetry behavior during generation. */
   symmetry?: 'off' | 'auto' | 'on' | undefined
   /** Texture generation toggle. When false, returns a mesh only. */
   texture?: boolean | undefined
@@ -13619,6 +13811,80 @@ export type Meshy6Params = {
   outputType?: 'URL' | undefined
   /** File format for the generated 3D model. */
   outputFormat?: 'GLB' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+}
+
+/**
+ * Params for `meshy:meshy@7.5`.
+ */
+export type Meshy75Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'meshy:meshy@7.5'
+  /** File format for the generated 3D model. */
+  outputFormat?: 'GLB' | 'FBX' | undefined
+  /** Input assets for the task. */
+  inputs?: {
+  /** List of reference images (UUID, URL, Data URI, or Base64). Used to guide the texturing process. */
+  referenceImages?: readonly string[] | undefined
+  /** Array of image inputs (UUID, URL, Data URI, or Base64). One image builds the model from a single view. Two to four images of the same object build it from several views, with the front view first. */
+  images?: readonly string[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. */
+  positivePrompt?: string | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** AI-based real-world height estimation to resize the model accordingly. */
+  autoSize?: boolean | undefined
+  /** Adaptive decimation level. */
+  decimation?: 1 | 2 | 3 | 4 | undefined
+  /** Geometry detail level of the generated mesh. */
+  geometryResolution?: 'standard' | '2K' | '4K' | undefined
+  /** Input image optimization for better generation results. Set to false to preserve the exact appearance of the input. */
+  imageEnhancement?: boolean | undefined
+  /** Also returns a low-poly version of the model, in the same format, as a second file in `outputs.files` with the role `lowPoly`. It has UVs and a normal map but no color textures. When Meshy cannot make it, the task returns the main model alone. */
+  lowPoly?: boolean | undefined
+  /** How many faces the low-poly model keeps, `low` when left out. Setting it turns on `lowPoly`. */
+  lowPolyDetail?: 'low' | 'high' | undefined
+  /** Input content screening for potentially harmful material before generation proceeds. */
+  moderation?: boolean | undefined
+  /** Origin point position for the generated model. */
+  origin?: 'bottom' | 'center' | undefined
+  /** PBR map generation (metallic, roughness, normal) in addition to base color. */
+  pbr?: boolean | undefined
+  /** Target polygon count. Actual count may deviate based on geometry complexity. */
+  polyCount?: number | undefined
+  /** Pose preset for the generated model. */
+  pose?: 'none' | 'a-pose' | 't-pose' | undefined
+  /** Remesh phase toggle. When false, returns the highest-precision triangular mesh without decimation. */
+  remesh?: boolean | undefined
+  /** Texture generation toggle. When false, returns a mesh only. */
+  texture?: boolean | undefined
+  /** Model that paints the texture. */
+  textureModel?: 'meshy-7' | 'meshy-n1' | undefined
+  /** Additional text prompt to guide the texturing process. */
+  texturePrompt?: string | undefined
+  /** Base color texture resolution, in pixels per side. */
+  textureSize?: 2048 | 4096 | 8192 | undefined
+  /** Mesh topology for the output model. A GLB stores triangles, so a quad mesh keeps its quads only in FBX. */
+  topology?: 'triangle' | 'quad' | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: '3dInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** 3D output type. */
+  outputType?: 'URL' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
 }
@@ -15024,6 +15290,14 @@ export type MinimaxSpeech28Params = {
   text: string
   /** Voice identifier from the Minimax voice library. */
   voice: 'English_expressive_narrator' | 'English_radiant_girl' | 'English_magnetic_voiced_man' | 'English_compelling_lady1' | 'English_Aussie_Bloke' | 'English_captivating_female1' | 'English_Upbeat_Woman' | 'English_Trustworth_Man' | 'English_CalmWoman' | 'English_UpsetGirl' | 'English_Gentle-voiced_man' | 'English_Whispering_girl' | 'English_Diligent_Man' | 'English_Graceful_Lady' | 'English_ReservedYoungMan' | 'English_PlayfulGirl' | 'English_ManWithDeepVoice' | 'English_MaturePartner' | 'English_FriendlyPerson' | 'English_MatureBoss' | 'English_Debator' | 'English_LovelyGirl' | 'English_Steadymentor' | 'English_Deep-VoicedGentleman' | 'English_Wiselady' | 'English_CaptivatingStoryteller' | 'English_DecentYoungMan' | 'English_SentimentalLady' | 'English_ImposingManner' | 'English_SadTeen' | 'English_PassionateWarrior' | 'English_WiseScholar' | 'English_Soft-spokenGirl' | 'English_SereneWoman' | 'English_ConfidentWoman' | 'English_PatientMan' | 'English_Comedian' | 'English_BossyLeader' | 'English_Strong-WilledBoy' | 'English_StressedLady' | 'English_AssertiveQueen' | 'English_AnimeCharacter' | 'English_Jovialman' | 'English_WhimsicalGirl' | 'English_Kind-heartedGirl' | 'Chinese (Mandarin)_Reliable_Executive' | 'Chinese (Mandarin)_News_Anchor' | 'Chinese (Mandarin)_Unrestrained_Young_Man' | 'Chinese (Mandarin)_Mature_Woman' | 'Arrogant_Miss' | 'Robot_Armor' | 'Chinese (Mandarin)_Kind-hearted_Antie' | 'Chinese (Mandarin)_HK_Flight_Attendant' | 'Chinese (Mandarin)_Humorous_Elder' | 'Chinese (Mandarin)_Gentleman' | 'Chinese (Mandarin)_Warm_Bestie' | 'Chinese (Mandarin)_Stubborn_Friend' | 'Chinese (Mandarin)_Sweet_Lady' | 'Chinese (Mandarin)_Southern_Young_Man' | 'Chinese (Mandarin)_Wise_Women' | 'Chinese (Mandarin)_Gentle_Youth' | 'Chinese (Mandarin)_Warm_Girl' | 'Chinese (Mandarin)_Male_Announcer' | 'Chinese (Mandarin)_Kind-hearted_Elder' | 'Chinese (Mandarin)_Cute_Spirit' | 'Chinese (Mandarin)_Radio_Host' | 'Chinese (Mandarin)_Lyrical_Voice' | 'Chinese (Mandarin)_Straightforward_Boy' | 'Chinese (Mandarin)_Sincere_Adult' | 'Chinese (Mandarin)_Gentle_Senior' | 'Chinese (Mandarin)_Crisp_Girl' | 'Chinese (Mandarin)_Pure-hearted_Boy' | 'Chinese (Mandarin)_Soft_Girl' | 'Chinese (Mandarin)_IntellectualGirl' | 'Chinese (Mandarin)_Warm_HeartedGirl' | 'Chinese (Mandarin)_Laid_BackGirl' | 'Chinese (Mandarin)_ExplorativeGirl' | 'Chinese (Mandarin)_Warm-HeartedAunt' | 'Chinese (Mandarin)_BashfulGirl' | 'Japanese_IntellectualSenior' | 'Japanese_DecisivePrincess' | 'Japanese_LoyalKnight' | 'Japanese_DominantMan' | 'Japanese_SeriousCommander' | 'Japanese_ColdQueen' | 'Japanese_DependableWoman' | 'Japanese_GentleButler' | 'Japanese_KindLady' | 'Japanese_CalmLady' | 'Japanese_OptimisticYouth' | 'Japanese_GenerousIzakayaOwner' | 'Japanese_SportyStudent' | 'Japanese_InnocentBoy' | 'Japanese_GracefulMaiden' | 'Cantonese_ProfessionalHost (F)' | 'Cantonese_GentleLady' | 'Cantonese_ProfessionalHost (M)' | 'Cantonese_PlayfulMan' | 'Cantonese_CuteGirl' | 'Cantonese_KindWoman' | 'Korean_AirheadedGirl' | 'Korean_AthleticGirl' | 'Korean_AthleticStudent' | 'Korean_BraveAdventurer' | 'Korean_BraveFemaleWarrior' | 'Korean_BraveYouth' | 'Korean_CalmGentleman' | 'Korean_CalmLady' | 'Korean_CaringWoman' | 'Korean_CharmingElderSister' | 'Korean_CharmingSister' | 'Korean_CheerfulBoyfriend' | 'Korean_CheerfulCoolJunior' | 'Korean_CheerfulLittleSister' | 'Korean_ChildhoodFriendGirl' | 'Korean_CockyGuy' | 'Korean_ColdGirl' | 'Korean_ColdYoungMan' | 'Korean_ConfidentBoss' | 'Korean_ConsiderateSenior' | 'Korean_DecisiveQueen' | 'Korean_DominantMan' | 'Korean_ElegantPrincess' | 'Korean_EnchantingSister' | 'Korean_EnthusiasticTeen' | 'Korean_FriendlyBigSister' | 'Korean_GentleBoss' | 'Korean_GentleWoman' | 'Korean_HaughtyLady' | 'Korean_InnocentBoy' | 'Korean_IntellectualMan' | 'Korean_IntellectualSenior' | 'Korean_LonelyWarrior' | 'Korean_MatureLady' | 'Korean_MysteriousGirl' | 'Korean_OptimisticYouth' | 'Korean_PlayboyCharmer' | 'Korean_PossessiveMan' | 'Korean_QuirkyGirl' | 'Korean_ReliableSister' | 'Korean_ReliableYouth' | 'Korean_SassyGirl' | 'Korean_ShyGirl' | 'Korean_SoothingLady' | 'Korean_StrictBoss' | 'Korean_SweetGirl' | 'Korean_ThoughtfulWoman' | 'Korean_WiseElf' | 'Korean_WiseTeacher' | 'Spanish_SereneWoman' | 'Spanish_MaturePartner' | 'Spanish_CaptivatingStoryteller' | 'Spanish_Narrator' | 'Spanish_WiseScholar' | 'Spanish_Kind-heartedGirl' | 'Spanish_DeterminedManager' | 'Spanish_BossyLeader' | 'Spanish_ReservedYoungMan' | 'Spanish_ConfidentWoman' | 'Spanish_ThoughtfulMan' | 'Spanish_Strong-WilledBoy' | 'Spanish_SophisticatedLady' | 'Spanish_RationalMan' | 'Spanish_AnimeCharacter' | 'Spanish_Deep-tonedMan' | 'Spanish_Fussyhostess' | 'Spanish_SincereTeen' | 'Spanish_FrankLady' | 'Spanish_Comedian' | 'Spanish_Debator' | 'Spanish_ToughBoss' | 'Spanish_Wiselady' | 'Spanish_Steadymentor' | 'Spanish_Jovialman' | 'Spanish_SantaClaus' | 'Spanish_Rudolph' | 'Spanish_Intonategirl' | 'Spanish_Arnold' | 'Spanish_Ghost' | 'Spanish_HumorousElder' | 'Spanish_EnergeticBoy' | 'Spanish_WhimsicalGirl' | 'Spanish_StrictBoss' | 'Spanish_ReliableMan' | 'Spanish_SereneElder' | 'Spanish_AngryMan' | 'Spanish_AssertiveQueen' | 'Spanish_CaringGirlfriend' | 'Spanish_PowerfulSoldier' | 'Spanish_PassionateWarrior' | 'Spanish_ChattyGirl' | 'Spanish_RomanticHusband' | 'Spanish_CompellingGirl' | 'Spanish_PowerfulVeteran' | 'Spanish_SensibleManager' | 'Spanish_ThoughtfulLady' | 'Portuguese_SentimentalLady' | 'Portuguese_BossyLeader' | 'Portuguese_Wiselady' | 'Portuguese_Strong-WilledBoy' | 'Portuguese_Deep-VoicedGentleman' | 'Portuguese_UpsetGirl' | 'Portuguese_PassionateWarrior' | 'Portuguese_AnimeCharacter' | 'Portuguese_ConfidentWoman' | 'Portuguese_AngryMan' | 'Portuguese_CaptivatingStoryteller' | 'Portuguese_Godfather' | 'Portuguese_ReservedYoungMan' | 'Portuguese_SmartYoungGirl' | 'Portuguese_Kind-heartedGirl' | 'Portuguese_Pompouslady' | 'Portuguese_Grinch' | 'Portuguese_Debator' | 'Portuguese_SweetGirl' | 'Portuguese_AttractiveGirl' | 'Portuguese_ThoughtfulMan' | 'Portuguese_PlayfulGirl' | 'Portuguese_GorgeousLady' | 'Portuguese_LovelyLady' | 'Portuguese_SereneWoman' | 'Portuguese_SadTeen' | 'Portuguese_MaturePartner' | 'Portuguese_Comedian' | 'Portuguese_NaughtySchoolgirl' | 'Portuguese_Narrator' | 'Portuguese_ToughBoss' | 'Portuguese_Fussyhostess' | 'Portuguese_Dramatist' | 'Portuguese_Steadymentor' | 'Portuguese_Jovialman' | 'Portuguese_CharmingQueen' | 'Portuguese_SantaClaus' | 'Portuguese_Rudolph' | 'Portuguese_Arnold' | 'Portuguese_CharmingSanta' | 'Portuguese_CharmingLady' | 'Portuguese_Ghost' | 'Portuguese_HumorousElder' | 'Portuguese_CalmLeader' | 'Portuguese_GentleTeacher' | 'Portuguese_EnergeticBoy' | 'Portuguese_ReliableMan' | 'Portuguese_SereneElder' | 'Portuguese_GrimReaper' | 'Portuguese_AssertiveQueen' | 'Portuguese_WhimsicalGirl' | 'Portuguese_StressedLady' | 'Portuguese_FriendlyNeighbor' | 'Portuguese_CaringGirlfriend' | 'Portuguese_PowerfulSoldier' | 'Portuguese_FascinatingBoy' | 'Portuguese_RomanticHusband' | 'Portuguese_StrictBoss' | 'Portuguese_InspiringLady' | 'Portuguese_PlayfulSpirit' | 'Portuguese_ElegantGirl' | 'Portuguese_CompellingGirl' | 'Portuguese_PowerfulVeteran' | 'Portuguese_SensibleManager' | 'Portuguese_ThoughtfulLady' | 'Portuguese_TheatricalActor' | 'Portuguese_FragileBoy' | 'Portuguese_ChattyGirl' | 'Portuguese_Conscientiousinstructor' | 'Portuguese_RationalMan' | 'Portuguese_WiseScholar' | 'Portuguese_FrankLady' | 'Portuguese_DeterminedManager' | 'French_Male_Speech_New' | 'French_Female_News Anchor' | 'French_CasualMan' | 'French_MovieLeadFemale' | 'French_FemaleAnchor' | 'French_MaleNarrator' | 'Indonesian_SweetGirl' | 'Indonesian_ReservedYoungMan' | 'Indonesian_CharmingGirl' | 'Indonesian_CalmWoman' | 'Indonesian_ConfidentWoman' | 'Indonesian_CaringMan' | 'Indonesian_BossyLeader' | 'Indonesian_DeterminedBoy' | 'Indonesian_GentleGirl' | 'German_FriendlyMan' | 'German_SweetLady' | 'German_PlayfulMan' | 'Russian_HandsomeChildhoodFriend' | 'Russian_BrightHeroine' | 'Russian_AmbitiousWoman' | 'Russian_ReliableMan' | 'Russian_CrazyQueen' | 'Russian_PessimisticGirl' | 'Russian_AttractiveGuy' | 'Russian_Bad-temperedBoy' | 'Italian_BraveHeroine' | 'Italian_Narrator' | 'Italian_WanderingSorcerer' | 'Italian_DiligentLeader' | 'Dutch_kindhearted_girl' | 'Dutch_bossy_leader' | 'Vietnamese_kindhearted_girl' | 'Arabic_CalmWoman' | 'Arabic_FriendlyGuy' | 'Turkish_CalmWoman' | 'Turkish_Trustworthyman' | 'Ukrainian_CalmWoman' | 'Ukrainian_WiseScholar' | 'Thai_male_1_sample8' | 'Thai_male_2_sample2' | 'Thai_female_1_sample1' | 'Thai_female_2_sample2' | 'Polish_male_1_sample4' | 'Polish_male_2_sample3' | 'Polish_female_1_sample1' | 'Polish_female_2_sample3' | 'Romanian_male_1_sample2' | 'Romanian_male_2_sample1' | 'Romanian_female_1_sample4' | 'Romanian_female_2_sample1' | 'greek_male_1a_v1' | 'Greek_female_1_sample1' | 'Greek_female_2_sample3' | 'czech_male_1_v1' | 'czech_female_5_v7' | 'czech_female_2_v2' | 'finnish_male_3_v1' | 'finnish_male_1_v2' | 'finnish_female_4_v1' | 'hindi_male_1_v2' | 'hindi_female_2_v1' | 'hindi_female_1_v2'
+  /** Volume level of the generated speech. */
+  volume?: number | undefined
+  /** Playback speed of the generated speech. */
+  speed?: number | undefined
+  /** Pitch adjustment for the voice. */
+  pitch?: number | undefined
+  /** Emotion of the generated speech. When omitted, the model picks the emotion that fits the text. */
+  emotion?: 'happy' | 'sad' | 'angry' | 'fearful' | 'disgusted' | 'surprised' | 'calm' | undefined
 }
   /** Global inference settings. */
   settings?: {
@@ -17300,7 +17574,7 @@ export type PrunaaiPVideo2ProParams = {
   inputs?: {
   /** List of reference images (UUID, URL, Data URI, or Base64). */
   referenceImages?: readonly string[] | undefined
-  /** List of frame-specific image inputs. Each item can be either a plain image input (UUID, URL, Data URI, or Base64) or an object with an image and a target position in the video. */
+  /** List of frame-specific image inputs. Each item can be either a plain image input (UUID, URL, Data URI, or Base64) or an object with an image and a target position in the video, the last frame included even when it is the only one. */
   frameImages?: readonly (string | {
   /** Image input (UUID, URL, Data URI, or Base64). */
   image: string
@@ -27025,31 +27299,31 @@ export type TripoV31Params = {
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
-  /** Scales the model to real-world dimensions in meters. */
+  /** Scaling of the model to real-world dimensions in meters. */
   autoSize?: boolean | undefined
   /** Compression method for the output mesh. */
   compress?: 'geometry' | 'meshopt' | undefined
-  /** Enables UV unwrapping on the output mesh. */
+  /** UV unwrapping of the output mesh. */
   exportUv?: boolean | undefined
   /** Maximum number of faces (polygons) in the output mesh. If not set, determined adaptively. Range depends on mode: 1000–20000 for low-poly, 500–10000 for quad. */
   faceLimit?: number | undefined
-  /** Generates segmented 3D models with individually editable parts. */
+  /** Segmentation of the model into individually editable parts. */
   generateParts?: boolean | undefined
-  /** Controls the geometric detail level of the output mesh. */
+  /** Geometric detail level of the output mesh. */
   geometryQuality?: 'standard' | 'detailed' | undefined
-  /** Optimizes the input image for better 3D generation results. */
+  /** Optimization of the input image for better 3D generation results. */
   imageAutoFix?: boolean | undefined
-  /** Controls model orientation. */
+  /** Orientation of the generated model. */
   orientation?: 'default' | 'align_image' | undefined
-  /** Enables physically-based rendering materials. */
+  /** Physically-based rendering materials. */
   pbr?: boolean | undefined
   /** Enables quad mesh output. */
   quad?: boolean | undefined
   /** Generates low-poly meshes optimized for simple inputs. May fail on complex models. */
   smartLowPoly?: boolean | undefined
-  /** Enables texturing on the generated model. Set to false for a base model without textures. */
+  /** Texturing of the generated model. When false, returns a base model without textures. */
   texture?: boolean | undefined
-  /** Controls texture alignment priority. */
+  /** Texture alignment priority. */
   textureAlignment?: 'original_image' | 'geometry' | undefined
   /** Resolution quality for generated textures. */
   textureQuality?: 'standard' | 'detailed' | undefined
@@ -27072,6 +27346,82 @@ export type TripoV31Params = {
   ttl?: number | undefined
   /** 3D output type. */
   outputType?: 'URL' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+}
+
+/**
+ * Params for `tripo:v3.5@0`.
+ */
+export type TripoV35Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'tripo:v3.5@0'
+  /** Input assets for the task. */
+  inputs?: {
+  /** Array of image inputs (UUID, URL, Data URI, or Base64). One image builds the model from a single view. Two to four images build it from several views, taken in the order front, left, back and right. */
+  images?: readonly string[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. */
+  positivePrompt?: string | undefined
+  /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
+  negativePrompt?: string | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
+  seed?: number | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Scaling of the model to real-world dimensions in meters. */
+  autoSize?: boolean | undefined
+  /** Meshopt compression of the output mesh, for a smaller file. */
+  compress?: boolean | undefined
+  /** UV unwrapping of the output mesh. */
+  exportUV?: boolean | undefined
+  /** Maximum number of faces (polygons) in the output mesh. If not set, determined adaptively. */
+  faceLimit?: number | undefined
+  /** Axis the front of the exported model faces. */
+  forwardAxis?: '+x' | '-x' | '-y' | '+y' | undefined
+  /** Segmentation of the model into individually editable parts. */
+  generateParts?: boolean | undefined
+  /** Geometric detail level of the output mesh. */
+  geometryQuality?: 'standard' | 'detailed' | undefined
+  /** Optimization of the input image for better 3D generation results. */
+  imageAutoFix?: boolean | undefined
+  /** Seed for the image generated internally from the prompt before 3D generation. */
+  imageSeed?: number | undefined
+  /** Upscaling of the source image before 3D generation. Without image inputs, applies to the image generated internally from the prompt. */
+  imageUpscale?: boolean | undefined
+  /** Orientation of the generated model. */
+  orientation?: 'default' | 'align_image' | undefined
+  /** Physically-based rendering materials. */
+  pbr?: boolean | undefined
+  /** Removal of baked-in lighting from the source image before texturing. */
+  removeLighting?: boolean | undefined
+  /** Texturing of the generated model. When false, returns a base model without textures. */
+  texture?: boolean | undefined
+  /** Texture alignment priority. */
+  textureAlignment?: 'original_image' | 'geometry' | undefined
+  /** Quality level of the generated textures. */
+  textureQuality?: 'fast' | 'standard' | 'detailed' | 'extreme' | undefined
+  /** Seed for texture generation reproducibility. */
+  textureSeed?: number | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: '3dInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** 3D output type. */
+  outputType?: 'URL' | undefined
+  /** File format for the generated 3D model. */
+  outputFormat?: 'GLB' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
 }
@@ -28320,6 +28670,7 @@ export type ModelParamsMap = {
   'google:4@1': GoogleNanoBananaParams
   'google:4@2': GoogleNanoBananaProParams
   'google:4@3': GoogleNanoBanana2Params
+  'google:gemini-nano-banana@3': GoogleGeminiNanoBanana3Params
   'google:gemini@3-flash': GoogleGemini3FlashParams
   'google:gemini@3.1-flash-lite': GoogleGemini31FlashLiteParams
   'google:gemini@3.1-flash-tts': GoogleGemini31FlashTtsParams
@@ -28399,10 +28750,13 @@ export type ModelParamsMap = {
   'lightricks:ltx@2.3-fast': LightricksLtx23FastParams
   'lightricks:ltx@2.5-fast': LightricksLtx25FastParams
   'lightricks:ltx@2.5-pro': LightricksLtx25ProParams
+  'lightricks:ltx@compositing': LightricksLtxCompositingParams
+  'lightricks:ltx@shot-edit': LightricksLtxShotEditParams
   'luma:ray@3.2': LumaRay32Params
   'luma:uni@1': LumaUni1Params
   'luma:uni@1-max': LumaUni1MaxParams
   'meshy:meshy@6': Meshy6Params
+  'meshy:meshy@7.5': Meshy75Params
   'meta:muse@image': MetaMuseImageParams
   'meta:sam@3d': MetaSam3dObjectsParams
   'microsoft:trellis-2@4b': MicrosoftTrellis2Params
@@ -28594,6 +28948,7 @@ export type ModelParamsMap = {
   'topazlabs:wonder@3.5': TopazlabsWonder35Params
   'topazlabs:wonder@4': TopazlabsWonder4Params
   'tripo:v3.1@0': TripoV31Params
+  'tripo:v3.5@0': TripoV35Params
   'veed:fabric@1.0-hosted': VeedFabric10HostedParams
   'vidu:1@0': ViduQ1ClassicParams
   'vidu:1@1': ViduQ1Params

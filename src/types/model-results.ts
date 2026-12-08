@@ -1,5 +1,5 @@
 /**
- * AUTO-GENERATED from schema-map@20261207164538 — do not edit manually.
+ * AUTO-GENERATED from schema-map@20261208221546 — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
 import type { ModelAIR } from './task-map.js'
@@ -1430,6 +1430,8 @@ export type BriaRmbgV20Result = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image the background was removed from. */
+  inputImageUUID?: string
 }
 
 /**
@@ -1584,6 +1586,8 @@ export type BriaImageIncreaseResolutionResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image that was upscaled. */
+  inputImageUUID?: string
 }
 
 /**
@@ -2229,6 +2233,8 @@ export type ExactlyIllustrativeTrainingResult = {
   outputs: {
   /** The file or files that make up the trained model. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -2505,6 +2511,65 @@ export type GoogleNanoBanana2Result = {
   seed?: number
   /** Flag indicating if NSFW content was detected. */
   NSFWContent?: boolean
+}
+
+/**
+ * Result of `google:gemini-nano-banana@3`.
+ */
+export type GoogleGeminiNanoBanana3Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'imageInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output image. */
+  imageUUID: string
+  /** URL of the output image. */
+  imageURL?: string
+  /** Base64-encoded image data. */
+  imageBase64Data?: string
+  /** Data URI of the output image. */
+  imageDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+  /** Token usage statistics for the request. */
+  usage?: {
+  /** Every input token, cached ones included. */
+  promptTokens: number
+  /** Every output token, reasoning included. */
+  completionTokens: number
+  /** The sum of promptTokens and completionTokens. */
+  totalTokens: number
+  /** Deprecated in favor of completionTokensDetails.reasoningTokens. Output tokens spent reasoning, sent by some text models only. */
+  thinkingTokens?: number
+  /** Input tokens by kind. Only the kinds the model reports are present. */
+  promptTokensDetails?: {
+  /** Input tokens from text. */
+  textTokens?: number
+  /** Input tokens from images. */
+  imageTokens?: number
+  /** Input tokens from video. */
+  videoTokens?: number
+  /** Input tokens from audio. */
+  audioTokens?: number
+  /** Input tokens read from the provider's cache. They are part of promptTokens. */
+  cachedTokens?: number
+  /** Input tokens written into the provider's cache. They are part of promptTokens. */
+  cacheCreationTokens?: number
+}
+  /** Output tokens by kind. Only the kinds the model reports are present. */
+  completionTokensDetails?: {
+  /** Output tokens of text. */
+  textTokens?: number
+  /** Output tokens of images. */
+  imageTokens?: number
+  /** Output tokens of audio. */
+  audioTokens?: number
+  /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
+  reasoningTokens?: number
+}
+}
 }
 
 /**
@@ -3268,6 +3333,8 @@ export type Hyper3dRodinGen2Result = {
   outputs: {
   /** Generated output files. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -3746,6 +3813,8 @@ export type IdeogramRemoveBackgroundResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image the background was removed from. */
+  inputImageUUID?: string
 }
 
 /**
@@ -4571,6 +4640,50 @@ export type LightricksLtx25ProResult = {
 }
 
 /**
+ * Result of `lightricks:ltx@compositing`.
+ */
+export type LightricksLtxCompositingResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
+ * Result of `lightricks:ltx@shot-edit`.
+ */
+export type LightricksLtxShotEditResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
  * Result of `luma:ray@3.2`.
  */
 export type LumaRay32Result = {
@@ -4650,6 +4763,32 @@ export type Meshy6Result = {
   outputs: {
   /** Generated output files. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
+  /** UUID of the output file. */
+  uuid: string
+  /** URL of the output file. */
+  url: string
+}[]
+}
+}
+
+/**
+ * Result of `meshy:meshy@7.5`.
+ */
+export type Meshy75Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: '3dInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** Generated output artifacts. */
+  outputs: {
+  /** Generated output files. */
+  files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -4694,6 +4833,8 @@ export type MetaSam3dObjectsResult = {
   outputs: {
   /** Generated output files. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -4718,6 +4859,8 @@ export type MicrosoftTrellis2Result = {
   outputs: {
   /** Generated output files. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -6284,6 +6427,8 @@ export type PrunaaiPImageUpscaleResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image that was upscaled. */
+  inputImageUUID?: string
 }
 
 /**
@@ -6582,6 +6727,8 @@ export type RecraftRemoveBackgroundResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image the background was removed from. */
+  inputImageUUID?: string
 }
 
 /**
@@ -7212,6 +7359,8 @@ export type RembgV14Result = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image the background was removed from. */
+  inputImageUUID?: string
 }
 
 /**
@@ -7256,6 +7405,8 @@ export type BirefnetV1BaseResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image the background was removed from. */
+  inputImageUUID?: string
 }
 
 /**
@@ -7276,6 +7427,8 @@ export type BirefnetPortraitResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image the background was removed from. */
+  inputImageUUID?: string
 }
 
 /**
@@ -7296,6 +7449,8 @@ export type BirefnetV1BaseCodResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image the background was removed from. */
+  inputImageUUID?: string
 }
 
 /**
@@ -7316,6 +7471,8 @@ export type BirefnetDisResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image the background was removed from. */
+  inputImageUUID?: string
 }
 
 /**
@@ -7336,6 +7493,8 @@ export type BirefnetGeneralResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image the background was removed from. */
+  inputImageUUID?: string
 }
 
 /**
@@ -7356,6 +7515,8 @@ export type BirefnetGeneralResolution512x512Fp16Result = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image the background was removed from. */
+  inputImageUUID?: string
 }
 
 /**
@@ -7376,6 +7537,8 @@ export type BirefnetHrsodDhuResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image the background was removed from. */
+  inputImageUUID?: string
 }
 
 /**
@@ -7396,6 +7559,8 @@ export type BirefnetMassiveTrDis5kTrTesResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image the background was removed from. */
+  inputImageUUID?: string
 }
 
 /**
@@ -7416,6 +7581,8 @@ export type BirefnetMattingResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image the background was removed from. */
+  inputImageUUID?: string
 }
 
 /**
@@ -8282,6 +8449,8 @@ export type ClarityResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image that was upscaled. */
+  inputImageUUID?: string
 }
 
 /**
@@ -8302,6 +8471,8 @@ export type CcsrResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image that was upscaled. */
+  inputImageUUID?: string
 }
 
 /**
@@ -8322,6 +8493,8 @@ export type StableDiffusionLatentUpscalerResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image that was upscaled. */
+  inputImageUUID?: string
 }
 
 /**
@@ -8342,6 +8515,8 @@ export type SwinirResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image that was upscaled. */
+  inputImageUUID?: string
 }
 
 /**
@@ -8362,6 +8537,8 @@ export type RealEsrganResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image that was upscaled. */
+  inputImageUUID?: string
 }
 
 /**
@@ -8846,6 +9023,8 @@ export type FfmpegResult = {
   outputs: {
   /** Generated output files. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -8870,6 +9049,8 @@ export type RunwareFlux1DevStyleLoraTrainingResult = {
   outputs: {
   /** The file or files that make up the trained model. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -8894,6 +9075,8 @@ export type RunwareFlux2Klein4bStyleLoraTrainingResult = {
   outputs: {
   /** The file or files that make up the trained model. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -8918,6 +9101,8 @@ export type RunwareFlux2Klein9bStyleLoraTrainingResult = {
   outputs: {
   /** The file or files that make up the trained model. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -8980,6 +9165,8 @@ export type RunwareQwenImageStyleLoraTrainingResult = {
   outputs: {
   /** The file or files that make up the trained model. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -9052,6 +9239,8 @@ export type RunwareZImageStyleLoraTrainingResult = {
   outputs: {
   /** The file or files that make up the trained model. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -9410,6 +9599,8 @@ export type TencentHunyuan3d31ProResult = {
   outputs: {
   /** Generated output files. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -9432,6 +9623,8 @@ export type TencentHunyuan3d31RapidResult = {
   outputs: {
   /** Generated output files. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -9498,6 +9691,8 @@ export type TopazlabsWonder35Result = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image that was upscaled. */
+  inputImageUUID?: string
 }
 
 /**
@@ -9518,6 +9713,8 @@ export type TopazlabsWonder4Result = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** UUID of the input image that was upscaled. */
+  inputImageUUID?: string
 }
 
 /**
@@ -9534,6 +9731,34 @@ export type TripoV31Result = {
   outputs: {
   /** Generated output files. */
   files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
+  /** UUID of the output file. */
+  uuid: string
+  /** URL of the output file. */
+  url: string
+}[]
+}
+  /** The seed used for generation. If none was provided, shows the randomly generated seed. */
+  seed?: number
+}
+
+/**
+ * Result of `tripo:v3.5@0`.
+ */
+export type TripoV35Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: '3dInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** Generated output artifacts. */
+  outputs: {
+  /** Generated output files. */
+  files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
   /** UUID of the output file. */
   uuid: string
   /** URL of the output file. */
@@ -10097,6 +10322,7 @@ export type ModelResultMap = {
   'google:4@1': GoogleNanoBananaResult
   'google:4@2': GoogleNanoBananaProResult
   'google:4@3': GoogleNanoBanana2Result
+  'google:gemini-nano-banana@3': GoogleGeminiNanoBanana3Result
   'google:gemini@3-flash': GoogleGemini3FlashResult
   'google:gemini@3.1-flash-lite': GoogleGemini31FlashLiteResult
   'google:gemini@3.1-flash-tts': GoogleGemini31FlashTtsResult
@@ -10176,10 +10402,13 @@ export type ModelResultMap = {
   'lightricks:ltx@2.3-fast': LightricksLtx23FastResult
   'lightricks:ltx@2.5-fast': LightricksLtx25FastResult
   'lightricks:ltx@2.5-pro': LightricksLtx25ProResult
+  'lightricks:ltx@compositing': LightricksLtxCompositingResult
+  'lightricks:ltx@shot-edit': LightricksLtxShotEditResult
   'luma:ray@3.2': LumaRay32Result
   'luma:uni@1': LumaUni1Result
   'luma:uni@1-max': LumaUni1MaxResult
   'meshy:meshy@6': Meshy6Result
+  'meshy:meshy@7.5': Meshy75Result
   'meta:muse@image': MetaMuseImageResult
   'meta:sam@3d': MetaSam3dObjectsResult
   'microsoft:trellis-2@4b': MicrosoftTrellis2Result
@@ -10371,6 +10600,7 @@ export type ModelResultMap = {
   'topazlabs:wonder@3.5': TopazlabsWonder35Result
   'topazlabs:wonder@4': TopazlabsWonder4Result
   'tripo:v3.1@0': TripoV31Result
+  'tripo:v3.5@0': TripoV35Result
   'veed:fabric@1.0-hosted': VeedFabric10HostedResult
   'vidu:1@0': ViduQ1ClassicResult
   'vidu:1@1': ViduQ1Result
