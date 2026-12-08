@@ -199,8 +199,8 @@ export const isRetryable = (code: ErrorCode): boolean => RETRYABLE_CODES.has(cod
 
 /**
  * Maps the raw server-side or SDK-internal identifier into a small, stable
- * enum users can switch on. The API's own code stays in `apiCode`, since most
- * models answer with codes of their own.
+ * enum users can switch on. A code from the API's error catalog also stays in
+ * `apiCode`.
  */
 export const deriveCode = (raw: string): ErrorCode => {
   if (raw === 'aborted') { return 'aborted' }
@@ -249,23 +249,27 @@ export const deriveCode = (raw: string): ErrorCode => {
   return 'unknown'
 }
 
-/**
- * Fields the API sends beside the code, under the API's names. A model on the
- * stable error catalog sends the rule the request broke. Other models send
- * fields of their own, such as `type` or `multiplier`.
- */
+/** The rule a request broke, as the API sends it beside a code from its error catalog. */
 export type ErrorDetails = {
   expectedType?: string[]
   min?: number
   max?: number
+  exclusiveMin?: number
+  multipleOf?: number
   minLength?: number
   maxLength?: number
+  maxLengthNonAscii?: number
+  pattern?: string
   minItems?: number
   maxItems?: number
   allowedValues?: unknown[]
   parameters?: string[]
+  groups?: string[][]
   condition?: { parameter: string, value?: unknown }
+  position?: string
   property?: string
+  actual?: number
+  fps?: number
   [field: string]: unknown
 }
 
@@ -274,9 +278,9 @@ export class RunwareError extends Error {
   code: ErrorCode
   /** True if retrying the same request might succeed. */
   retryable: boolean
-  /** The code the API answered with, such as `invalidValue`. Absent on the SDK's own errors. */
+  /** The code from the API's error catalog, such as `invalidValue`. Absent for any other code. */
   declare apiCode?: string
-  /** Fields the API sent beside the code, such as the limit the request broke. */
+  /** The rule fields sent beside a catalog code, such as the limit the request broke. */
   declare details?: ErrorDetails
   /** The request parameter related to the error, if applicable. */
   declare parameter?: string
@@ -417,9 +421,22 @@ export type ErrorContext = {
   model?: string | undefined
 }
 
-// The codes of the error frames the WebSocket transport writes for a task it
-// had to fail, which never came from the API.
-const SDK_FRAME_CODES = new Set([...SDK_ONLY_RAW_CODES, 'authFailed', 'disconnected'])
+// The API's error catalog. Models outside it answer with codes of their own,
+// which are being retired, so `apiCode` and `details` never carry them.
+const CATALOG_CODES = new Set([
+  'missingParameter',
+  'unsupportedParameter',
+  'invalidType',
+  'invalidValue',
+  'conflictParameters',
+  'unreachableMedia',
+  'invalidMedia',
+  'rejectedContent',
+  'rejectedRequest',
+  'unavailableProvider',
+  'failedGeneration',
+  'timedOutTask',
+])
 
 // The fields of an API error that `RunwareError` carries under its own names.
 const ITEM_FIELDS = new Set([
@@ -470,9 +487,11 @@ export const parseApiError = (raw: unknown, context?: ErrorContext): RunwareErro
   // Set by the SDK's own frames for a task that may have run, and by the API beside a stable
   // code that cannot be retried.
   if (first.retryable === false) { error.retryable = false }
-  if (typeof first.code === 'string' && !SDK_FRAME_CODES.has(first.code)) { error.apiCode = first.code }
-  const fields = Object.entries(first).filter(([field]) => !ITEM_FIELDS.has(field))
-  if (fields.length > 0) { error.details = Object.fromEntries(fields) }
+  if (typeof first.code === 'string' && CATALOG_CODES.has(first.code)) {
+    error.apiCode = first.code
+    const fields = Object.entries(first).filter(([field]) => !ITEM_FIELDS.has(field))
+    if (fields.length > 0) { error.details = Object.fromEntries(fields) }
+  }
   if (typeof first.retryAfter === 'number' && Number.isFinite(first.retryAfter) && first.retryAfter >= 0) {
     error.retryAfter = first.retryAfter
   }

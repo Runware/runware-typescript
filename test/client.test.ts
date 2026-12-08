@@ -750,7 +750,7 @@ describe('REST transport: what it sends again', () => {
       const error = await failureOf(transport.sendRequest([syncTask]))
 
       expect(mockFetch).toHaveBeenCalledTimes(4)
-      expect(error.apiCode).toBe('serviceOverloaded')
+      expect(error.apiCode).toBeUndefined()
       expect(error.retryAfter).toBe(0)
     })
 
