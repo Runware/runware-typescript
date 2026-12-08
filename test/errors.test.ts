@@ -273,7 +273,7 @@ describe('parseApiError', () => {
     })
   })
 
-  it('keeps the fields an earlier model sends, without the documentation link', () => {
+  it('leaves apiCode and details out for a code outside the catalog', () => {
     const error = parseApiError({
       errors: [{
         code: 'invalidWidth',
@@ -288,10 +288,28 @@ describe('parseApiError', () => {
       }],
     })
 
-    expect(error.apiCode).toBe('invalidWidth')
-    expect(error.details).toEqual({
-      type: 'integer', min: 128, max: 2048, multiplier: 64, 
-    })
+    expect(error.code).toBe('validation')
+    expect(error.apiCode).toBeUndefined()
+    expect(error.details).toBeUndefined()
+  })
+
+  it.each([
+    'missingParameter',
+    'unsupportedParameter',
+    'invalidType',
+    'invalidValue',
+    'conflictParameters',
+    'unreachableMedia',
+    'invalidMedia',
+    'rejectedContent',
+    'rejectedRequest',
+    'unavailableProvider',
+    'failedGeneration',
+    'timedOutTask',
+  ])('keeps %s, a catalog code, in apiCode', (code) => {
+    const error = parseApiError({ errors: [{ code, message: 'Failed.', taskUUID: 't1' }] })
+
+    expect(error.apiCode).toBe(code)
   })
 
   it('leaves details out when the API sent nothing beside the code', () => {
@@ -314,6 +332,7 @@ describe('parseApiError', () => {
     })
 
     expect(error.retryAfter).toBe(5)
+    expect(error.apiCode).toBeUndefined()
     expect(error.details).toBeUndefined()
   })
 
