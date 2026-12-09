@@ -273,6 +273,57 @@ describe('parseApiError', () => {
     })
   })
 
+  it('keeps a condition that several values hold together', () => {
+    const error = parseApiError({
+      errors: [{
+        code: 'conflictParameters',
+        message: 'Parameter \'inputs.maskImage\' cannot be used when \'width\' is 2048 and \'height\' is 8192.',
+        parameter: 'inputs.maskImage',
+        parameters: ['inputs.maskImage', 'width', 'height'],
+        condition: {
+          parameter: 'width', value: 2048, parameters: ['width', 'height'], values: [2048, 8192],
+        },
+        taskUUID: 'b2f1c3d4-5e6f-4a7b-8c9d-0e1f2a3b4c5d',
+        taskType: 'imageInference',
+      }],
+    })
+
+    expect(error.apiCode).toBe('conflictParameters')
+    expect(error.details?.condition?.values).toEqual([2048, 8192])
+    expect(error.details?.condition?.parameters).toEqual(['width', 'height'])
+  })
+
+  it('keeps a condition that holds because a parameter was left out', () => {
+    const error = parseApiError({
+      errors: [{
+        code: 'missingParameter',
+        message: 'Parameter \'positivePrompt\' is required when \'settings.task\' is not provided.',
+        parameter: 'positivePrompt',
+        condition: { parameter: 'settings.task', provided: false },
+        taskUUID: 'c3d4e5f6-7a8b-4c9d-8e0f-1a2b3c4d5e6f',
+        taskType: 'imageInference',
+      }],
+    })
+
+    expect(error.details?.condition).toEqual({ parameter: 'settings.task', provided: false })
+  })
+
+  it('keeps a condition on the number of items sent', () => {
+    const error = parseApiError({
+      errors: [{
+        code: 'invalidValue',
+        message: 'Parameter \'inputs.referenceImages\' must contain exactly 1 item when \'inputs.images\' has 1 item.',
+        parameter: 'inputs.referenceImages',
+        maxItems: 1,
+        condition: { parameter: 'inputs.images', count: 1 },
+        taskUUID: 'd4e5f6a7-8b9c-4d0e-9f1a-2b3c4d5e6f7a',
+        taskType: '3dInference',
+      }],
+    })
+
+    expect(error.details?.condition?.count).toBe(1)
+  })
+
   it('leaves apiCode and details out for a code outside the catalog', () => {
     const error = parseApiError({
       errors: [{
