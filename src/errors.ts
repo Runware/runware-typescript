@@ -265,7 +265,20 @@ export type ErrorDetails = {
   allowedValues?: unknown[]
   parameters?: string[]
   groups?: string[][]
-  condition?: { parameter: string, value?: unknown }
+  /**
+   * What in the request the rule depends on, never the rule's limit: a `parameter` with the
+   * `value` sent, the `count` of items sent, or `provided: false` when it was left out, and for a
+   * rule on several parameters their `values` in the order of `parameters`. The API sends no
+   * other keys.
+   */
+  condition?: {
+    parameter: string
+    value?: unknown
+    parameters?: string[]
+    values?: unknown[]
+    count?: number
+    provided?: false
+  }
   position?: string
   property?: string
   actual?: number
