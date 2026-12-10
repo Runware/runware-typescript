@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.5.0
+
+### Added
+
+- `ErrorDetails.condition` types every key the API sends: `parameters`, `values`, `count` and `provided`.
+
+### Fixed
+
+- Calls made at the same time right after creating the client wait for the registry. Only the first one did, and the others looked the model up in the snapshot bundled with the SDK, so a model released after the installed version failed with `unknownModel`.
+
 ## 3.4.0
 
 ### Added
