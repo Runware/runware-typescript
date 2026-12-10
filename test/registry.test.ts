@@ -259,6 +259,31 @@ describe('createRegistry', () => {
     expect(r3).toBe('imageInference')
   })
 
+  it('lookups made while the first fetch is in flight wait for it', async () => {
+    const fetch = vi.fn().mockImplementation(async () => {
+      await sleep(20)
+      return mockRegistryResponse({
+        version: 'v1',
+        models: { 'remote:1@1': { taskType: 'videoInference', id: 'remote-1' } },
+        architectureTaskTypes: {}, modalityTaskTypes: {},
+      })
+    })
+
+    const registry = createRegistry({
+      url: 'https://example.com/registry.json',
+      ttl: 60_000,
+      fetchImpl: fetch as any,
+      log: createLogger(false),
+      fallback: baseFallback,
+    })
+
+    const results = await Promise.all([
+      registry.getModelTaskType('remote:1@1'), registry.getModelTaskType('remote:1@1'), registry.getModelTaskType('remote-1'),
+    ])
+    expect(results).toEqual(['videoInference', 'videoInference', 'videoInference'])
+    expect(fetch).toHaveBeenCalledTimes(1)
+  })
+
   it('refresh() throws when fetch fails (so day-zero callers can react)', async () => {
     const fetch = vi.fn()
       .mockResolvedValueOnce(mockRegistryResponse({

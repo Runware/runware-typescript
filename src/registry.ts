@@ -68,7 +68,7 @@ export const createRegistry = (options: RegistryOptions): Registry => {
   let etag: string | undefined
   let lastFetchAt = 0
   let inFlightFetch: Promise<void> | null = null
-  let initialFetchAttempted = false
+  let initialFetch: Promise<void> | null = null
 
   // Slug → AIR index, lazily built from cached + fallback. Used so callers
   // can pass either an AIR (e.g. "runware:101@1") or a slug (e.g. "flux-1-dev")
@@ -136,15 +136,7 @@ export const createRegistry = (options: RegistryOptions): Registry => {
     })
   }
 
-  /**
-   * Ensure the registry has been fetched at least once. After the initial
-   * attempt (success or failure), subsequent calls return immediately and rely
-   * on cached + fallback data. A background TTL refresh keeps it fresh.
-   */
-  const ensureInitialized = async (): Promise<void> => {
-    if (initialFetchAttempted) { return }
-    initialFetchAttempted = true
-
+  const fetchInitial = async (): Promise<void> => {
     // Race the fetch against a timeout so first-call latency stays bounded.
     // Errors in the initial fetch fall through to the bundled fallback.
     const fetchPromise = fetchRegistry().catch((error) => {
@@ -160,6 +152,18 @@ export const createRegistry = (options: RegistryOptions): Registry => {
 
     await Promise.race([fetchPromise, timeoutPromise])
     if (timeoutId) { clearTimeout(timeoutId) }
+  }
+
+  /**
+   * Ensure the registry has been fetched at least once. Every call made while
+   * that first fetch is under way waits for it, so parallel first calls all
+   * see the remote models. Once it settles (success, failure or timeout),
+   * calls return immediately and rely on cached + fallback data. A background
+   * TTL refresh keeps it fresh.
+   */
+  const ensureInitialized = async (): Promise<void> => {
+    initialFetch ??= fetchInitial()
+    return initialFetch
   }
 
   const ensureFresh = async (): Promise<void> => {
@@ -207,8 +211,9 @@ export const createRegistry = (options: RegistryOptions): Registry => {
     lookup(key, 'modalityTaskTypes')
 
   const refresh = async (): Promise<void> => {
-    initialFetchAttempted = true
-    await fetchRegistry()
+    const fetching = fetchRegistry()
+    initialFetch ??= fetching.catch(() => {})
+    await fetching
   }
 
   const notifyVersion = (version: string): void => {
