@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.5.1
+
+### Fixed
+
+- If a network or server error interrupts a schema lookup, the next call with `validate: true` retries it. Previously the SDK skipped validation for that model until the cache was cleared.
+
 ## 3.5.0
 
 ### Added
