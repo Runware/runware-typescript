@@ -20,6 +20,9 @@ type ResolveResponse = {
   documentation?: string | null
 }
 
+// null means the model has no schema. An unavailable lookup (undefined) is retried.
+type ValidatorResult = ValidateFunction | null | undefined
+
 // AJV is loaded via dynamic import (optional peer dep). Its type isn't
 // statically known at this scope, so we leave the binding as `any`.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -30,7 +33,7 @@ let ajvLoadPromise: Promise<void> | null = null
 // single fetch + compile — without this, AJV throws "reference resolves to more
 // than one schema" when the same `$id` gets registered into the shared instance
 // twice.
-const validatorCache = new Map<string, Promise<ValidateFunction | null>>()
+const validatorCache = new Map<string, Promise<ValidatorResult>>()
 // Per-model docs URL base, harvested from the same `/resolve` calls used for
 // validation. Used by the error path to enrich `RunwareError.documentation`
 // for non-curated models (where the bundled `models` map can't help).
@@ -70,9 +73,9 @@ const loadAjv = async (): Promise<void> => {
 const fetchModelSchema = async (
   air: string,
   config: SDKConfig,
-): Promise<Record<string, unknown> | null> => {
+): Promise<Record<string, unknown> | null | undefined> => {
   const fetchImpl = config.dependencies?.fetch ?? globalThis.fetch
-  if (!fetchImpl) { return null }
+  if (!fetchImpl) { return undefined }
 
   const url = `${SCHEMAS_BASE_URL}/resolve/${encodeURIComponent(air)}`
 
@@ -83,7 +86,7 @@ const fetchModelSchema = async (
     }
     if (!response.ok) {
       config.log.warn(`Schema resolve failed for ${air}: HTTP ${response.status}`)
-      return null
+      return undefined
     }
     const data = await response.json() as ResolveResponse
     if (data.documentation) {
@@ -92,30 +95,33 @@ const fetchModelSchema = async (
     return data.requestSchema
   } catch (error) {
     config.log.warn(`Schema resolve error for ${air}`, error)
-    return null
+    return undefined
   }
 }
 
 const getValidator = async (
   model: string,
   config: SDKConfig,
-): Promise<ValidateFunction | null> => {
+): Promise<ValidatorResult> => {
   const cached = validatorCache.get(model)
   if (cached) { return cached }
 
   const promise = (async () => {
     await loadAjv()
     const schema = await fetchModelSchema(model, config)
-    if (!schema) { return null }
+    if (!schema) { return schema }
     return ajvInstance.compile(schema) as ValidateFunction
   })()
 
   validatorCache.set(model, promise)
+  let validator: ValidatorResult
   try {
-    return await promise
-  } catch (err) {
-    validatorCache.delete(model)
-    throw err
+    validator = await promise
+    return validator
+  } finally {
+    if (validator === undefined && validatorCache.get(model) === promise) {
+      validatorCache.delete(model)
+    }
   }
 }
 
