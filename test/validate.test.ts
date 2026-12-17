@@ -121,21 +121,28 @@ describe('validateTasks', () => {
     }
 
     await validateTasks([task], baseConfig(fetch))
+    await validateTasks([task], baseConfig(fetch))
     expect(fetch).toHaveBeenCalledTimes(1)
   })
 
-  it('skips validation when the network fails', async () => {
-    const fetch = vi.fn().mockRejectedValue(new Error('network down'))
-
+  it.each(['503', 'network error'])('retries schema resolution after a %s', async (failure) => {
+    const fetch = vi.fn().mockResolvedValue(mockResolveResponse(SDXL_SCHEMA))
+    if (failure === '503') {
+      fetch.mockResolvedValueOnce(mockResolveResponse(null, 503))
+    } else {
+      fetch.mockRejectedValueOnce(new Error('network down'))
+    }
+    const config = baseConfig(fetch)
     const task: TaskPayload = {
       taskType: 'imageInference',
       taskUUID: 'u5',
-      model: 'something:0@0',
-      anything: 'goes',
+      model: 'civitai:retry@1',
     }
 
-    // Should not throw — falls through silently, server still validates
-    await validateTasks([task], baseConfig(fetch))
+    await validateTasks([task], config)
+    await expect(validateTasks([task], config)).rejects.toThrow(/Validation failed/)
+    await expect(validateTasks([task], config)).rejects.toThrow(/Validation failed/)
+    expect(fetch).toHaveBeenCalledTimes(2)
   })
 
   it('skips validation when task has no model field', async () => {
