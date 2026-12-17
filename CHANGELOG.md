@@ -150,7 +150,7 @@
 - Every error of `run()`, `submit()` and `result()` includes the task's `taskUUID`, so `client.result(error.taskUUID)` collects a task whose wait was aborted.
 - Parameter types per model. A misspelled field, a value of the wrong type or a missing required field fails to compile, and the error gives the field. `ModelParams<'runware:400@2'>` is a model's type, for a params object you declare before the call.
 - When the connection drops before the reply of a sync task, `run()` reads the result back with `getTaskDetails`, for a single inference task with one result.
-- `safety.blockContent` moderates the request's text and input images before generation, and rejects a flagged request with no charge.
+- `safety.blockContent` moderates the request's text, input images and input videos before generation, and rejects a flagged request with no charge.
 - `usage.promptTokensDetails` and `usage.completionTokensDetails`.
 - `includeUsage` and `usage` on GPT-Image-2.5 Flare, GPT-Image-2.5 Sunburst, GPT-Image-2.6 Flare, GPT-Image-2.6 Sunburst, MiniMax H3 Image, MiniMax H3 Image Highspeed, Nano Banana 2 Lite and Nano Banana 2.1.
 - Parameter and result types for these models. The SDK runs any Runware model, including ones released after the version you have installed, and looks each one up when you call it.
