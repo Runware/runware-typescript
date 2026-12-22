@@ -119,7 +119,8 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
         const unrouted: Record<string, unknown>[] = []
         for (const error of errors) {
           const taskUUID = error.taskUUID as string | undefined
-          if (taskUUID) {
+          // The API sends "N/A" on an error that belongs to no task.
+          if (taskUUID && taskUUID !== 'N/A') {
             const list = errorsByTask.get(taskUUID) ?? []
             list.push(error)
             errorsByTask.set(taskUUID, list)
@@ -128,13 +129,15 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
           }
         }
 
-        let delivered = false
         for (const [taskUUID, taskErrors] of errorsByTask) {
           const request = inFlight.get(taskUUID)
           inFlight.delete(taskUUID)
-          if (!taskCallbacks.has(taskUUID)) { continue }
+          if (!taskCallbacks.has(taskUUID)) {
+            // A canceled or timed out task keeps running on the API and can fail later.
+            config.log.warn(`Error for a task nobody is waiting for: ${taskUUID}`, taskErrors)
+            continue
+          }
 
-          delivered = true
           const acceptedResend = request?.resent === true
             && request.task.deliveryMethod === 'async'
             && taskErrors.every((error) => error.code === 'conflictTaskUUID')
@@ -144,10 +147,10 @@ export const createWebSocketTransport = (config: SDKConfig): WebSocketTransport 
           notify(taskUUID, frame as WsResponse)
         }
 
-        if (unrouted.length > 0 || !delivered) {
-          config.log.error('Unroutable WebSocket error', errors)
+        if (unrouted.length > 0) {
+          config.log.error('Unroutable WebSocket error', unrouted)
           for (const taskUUID of [...taskCallbacks.keys()]) {
-            notify(taskUUID, { error: errors } as WsResponse)
+            notify(taskUUID, { error: unrouted } as WsResponse)
           }
         }
         return

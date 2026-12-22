@@ -743,6 +743,61 @@ describe('WebSocket handleMessage routing', () => {
     await transport.disconnect()
   })
 
+  it('error with taskUUID "N/A" rejects all in-flight tasks', async () => {
+    const { transport, injectMessage } = await createWsWithMessageInjector()
+
+    const received1: unknown[] = []
+    const received2: unknown[] = []
+    transport.subscribeToTask('t1', (r) => { received1.push(r) })
+    transport.subscribeToTask('t2', (r) => { received2.push(r) })
+
+    // The API sends "N/A" on an error that belongs to no task
+    const error = { code: 'invalidApiKey', message: 'Invalid API key', taskUUID: 'N/A' }
+    injectMessage({ errors: [error] })
+
+    expect(received1).toEqual([{ error: [error] }])
+    expect(received2).toEqual([{ error: [error] }])
+
+    await transport.disconnect()
+  })
+
+  it('error for a task nobody waits for leaves the others alone', async () => {
+    const { transport, injectMessage } = await createWsWithMessageInjector()
+
+    const received: unknown[] = []
+    transport.subscribeToTask('t1', () => {})
+    transport.subscribeToTask('t2', (r) => { received.push(r) })
+    transport.unsubscribeFromTask('t1')
+
+    injectMessage({ errors: [{ code: 'invalidParams', message: 'Late error', taskUUID: 't1' }] })
+    expect(received).toEqual([])
+
+    const item = { taskUUID: 't2', imageURL: 'img2.jpg' }
+    injectMessage({ data: [item] })
+    expect(received).toEqual([{ data: [item] }])
+
+    await transport.disconnect()
+  })
+
+  it('a frame with task errors and a general one sends each task only its own and the general one', async () => {
+    const { transport, injectMessage } = await createWsWithMessageInjector()
+
+    const received1: unknown[] = []
+    const received2: unknown[] = []
+    transport.subscribeToTask('t1', (r) => { received1.push(r) })
+    transport.subscribeToTask('t2', (r) => { received2.push(r) })
+
+    const own = { message: 'Invalid params', taskUUID: 't1' }
+    const late = { message: 'Late error', taskUUID: 'gone' }
+    const general = { message: 'Server overloaded' }
+    injectMessage({ errors: [own, late, general] })
+
+    expect(received1).toEqual([{ error: [own] }, { error: [general] }])
+    expect(received2).toEqual([{ error: [general] }])
+
+    await transport.disconnect()
+  })
+
   it('error with taskUUID routes only to that task', async () => {
     const { transport, injectMessage } = await createWsWithMessageInjector()
 

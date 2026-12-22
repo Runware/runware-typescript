@@ -16,6 +16,8 @@ import { parseApiError, type RunwareError } from '../src/errors'
 import { createWebSocketTransport } from '../src/transport/websocket'
 
 import {
+  type Deliver,
+  type Frame,
   sleep,
   waitFor,
   advance,
@@ -36,6 +38,59 @@ setDefaultTimeout(20_000)
 afterEach(() => {
   jest.restoreAllMocks()
   jest.useRealTimers()
+})
+
+describe('WebSocket late errors', () => {
+  const start = async () => {
+    const server = createServer()
+    const dependencies = { WebSocket: server.WebSocket }
+    const client = await createClient({ apiKey: 'test-key', dependencies })
+    await client.connect()
+    let deliver: Deliver = () => {}
+    server.onTask((_task, send) => { deliver = send })
+    type Options = { signal?: AbortSignal, timeout?: number }
+    const run = async (taskUUID: string, options?: Options) => client
+      .run({ ...imageParams, taskUUID, deliveryMethod: 'sync' }, options)
+      .then((items: unknown) => items, (error: unknown) => (error as RunwareError).code)
+    return {
+      server, client, run, deliver: (frame: Frame) => { deliver(frame) },
+    }
+  }
+  const late = { errors: [{ code: 'invalidParams', message: 'Late error', taskUUID: 'gone' }] }
+
+  it('a canceled run does not fail another one', async () => {
+    const {
+      server, client, run, deliver,
+    } = await start()
+    const controller = new AbortController()
+    const canceled = run('gone', { signal: controller.signal })
+    const other = run('other')
+    await waitFor(() => server.received.length === 2)
+
+    controller.abort()
+    expect(await canceled).toBe('aborted')
+    deliver(late)
+    deliver(success('other'))
+
+    expect(await other).toEqual([successItem('other')])
+    await client.disconnect()
+  })
+
+  it('a run that timed out does not fail another one', async () => {
+    const {
+      server, client, run, deliver,
+    } = await start()
+    const expired = run('gone', { timeout: 20 })
+    const other = run('other')
+    await waitFor(() => server.received.length === 2)
+
+    expect(await expired).toBe('timeout')
+    deliver(late)
+    deliver(success('other'))
+
+    expect(await other).toEqual([successItem('other')])
+    await client.disconnect()
+  })
 })
 
 describe('WebSocket reconnect', () => {
