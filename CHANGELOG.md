@@ -1,6 +1,6 @@
 # Changelog
 
-## 4.0.0
+## 3.6.0
 
 ### Added
 
@@ -43,8 +43,8 @@
 
 ### Removed
 
-- **Breaking:** `inputs.video`, `settings.extend` and `settings.reframe` are gone from the params of LTX-2.3 (`lightricks:ltx@2.3`), and `positivePrompt` is required. To extend a video use LTX-2.3 Pro (`lightricks:ltx@2.3-pro`), and to reframe one use LTX Reframe (`lightricks:ltx@reframe`).
-- **Breaking:** `photoMaker` is gone from the params of the SDXL models (`SdxlParams` and `civitai:101055@128078`), and `acePlusPlus` from FLUX.1 Fill [dev] (`runware:102@1`). [Image editing models](https://runware.ai/docs/models#best-image-editing) replace both.
+- `inputs.video`, `settings.extend` and `settings.reframe` are gone from the params of LTX-2.3 (`lightricks:ltx@2.3`), and `positivePrompt` is required. To extend a video use LTX-2.3 Pro (`lightricks:ltx@2.3-pro`), and to reframe one use LTX Reframe (`lightricks:ltx@reframe`).
+- `photoMaker` is gone from the params of the SDXL models (`SdxlParams` and `civitai:101055@128078`), and `acePlusPlus` from FLUX.1 Fill [dev] (`runware:102@1`). [Image editing models](https://runware.ai/docs/models#best-image-editing) replace both.
 - Types for these models:
   - Dia2 2B (`runware:dia2@2b`), removed on December 22, 2026
   - Gemini 3.1 Flash TTS (`google:gemini@3.1-flash-tts`), removed on December 18, 2026
