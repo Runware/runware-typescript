@@ -323,12 +323,12 @@ describe('invoke — waiting', () => {
   it('gives up on a task that outlives the poll budget, and says it is still running', async () => {
     const pending = task({ status: 'pending', output: null, completedAt: null })
     const { impl } = mockFetch(Array.from({ length: 40 }, () => ({ status: 200, body: pending })))
-    const api = createServerlessApi(config(impl, { pollTimeout: 0 }))
+    const api = createServerlessApi(config(impl, { pollTimeout: -1 }))
 
     await expect(api.invoke(
       { appId: 'my-app', endpointPath: 'generate' },
       { pollInterval: 0 },
-    )).rejects.toThrow(/still running after 0ms. It was not cancelled/)
+    )).rejects.toThrow(/still running after -1ms. It was not cancelled/)
   })
 
   it('stops polling when the signal aborts', async () => {
@@ -553,8 +553,8 @@ describe('environment', () => {
   })
 
   it('names the environment when the poll budget runs out', async () => {
-    const { impl } = mockFetch(Array.from({ length: 40 }, () => ({ status: 200, body: pending() })))
-    const api = createServerlessApi(config(impl, { pollTimeout: 0 }))
+    const { impl } = mockFetch([{ status: 200, body: pending() }])
+    const api = createServerlessApi(config(impl, { pollTimeout: -1 }))
 
     await expect(api.invoke(
       { appId: 'my-app', endpointPath: 'generate', environment: 'staging' },
@@ -624,8 +624,8 @@ describe('environment', () => {
   })
 
   it('names no environment in the hint when none is set', async () => {
-    const { impl } = mockFetch(Array.from({ length: 40 }, () => ({ status: 200, body: pending() })))
-    const api = createServerlessApi(config(impl, { pollTimeout: 0 }))
+    const { impl } = mockFetch([{ status: 200, body: pending() }])
+    const api = createServerlessApi(config(impl, { pollTimeout: -1 }))
 
     await expect(api.invoke(
       { appId: 'my-app', endpointPath: 'generate' },
