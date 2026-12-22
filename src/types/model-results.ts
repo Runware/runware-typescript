@@ -1,5 +1,5 @@
 /**
- * AUTO-GENERATED from schema-map@20261208221546 — do not edit manually.
+ * AUTO-GENERATED from schema-map@20261222162747 — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
 import type { ModelAIR } from './task-map.js'
@@ -94,6 +94,26 @@ export type AlibabaHappywanPrimeResult = {
   videoDataURI?: string
   /** Flag indicating if NSFW content was detected. */
   NSFWContent?: boolean
+}
+
+/**
+ * Result of `alibaba:qwen-audio@3.1-tts-plus`.
+ */
+export type AlibabaQwenAudio31TtsPlusResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'audioInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output audio. */
+  audioUUID: string
+  /** URL of the output audio. */
+  audioURL?: string
+  /** Base64-encoded audio data. */
+  audioBase64Data?: string
+  /** Data URI of the output audio. */
+  audioDataURI?: string
 }
 
 /**
@@ -603,6 +623,8 @@ export type AnthropicClaudeFable5Result = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -658,6 +680,8 @@ export type AnthropicClaudeHaiku45Result = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -711,6 +735,8 @@ export type AnthropicClaudeOpus47Result = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -764,6 +790,8 @@ export type AnthropicClaudeOpus48Result = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -817,6 +845,8 @@ export type AnthropicClaudeSonnet46Result = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -1202,6 +1232,28 @@ export type BflFlux31ImageResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
+ * Result of `bfl:flux@3.1-video`.
+ */
+export type BflFlux31VideoResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
   /** Flag indicating if NSFW content was detected. */
   NSFWContent?: boolean
 }
@@ -1771,6 +1823,71 @@ export type BytedanceSeedAudio10Result = {
 }
 
 /**
+ * Result of `bytedance:seed-audio@1.5`.
+ */
+export type BytedanceSeedAudio15Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'audioInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output audio. */
+  audioUUID: string
+  /** URL of the output audio. */
+  audioURL?: string
+  /** Base64-encoded audio data. */
+  audioBase64Data?: string
+  /** Data URI of the output audio. */
+  audioDataURI?: string
+  /** Generated output artifacts. */
+  outputs?: {
+  /** Generated output files. A request with a video returns it with the new audio, and `settings.subtitles` adds the subtitle files. */
+  files?: ({
+  /** What the file holds. */
+  role: 'video' | 'subtitles' | 'timestamps' | 'sourceSubtitles' | 'sourceTimestamps'
+  /** UUID of the output file. */
+  uuid: string
+  /** URL of the output file. */
+  url: string
+})[]
+  /** Tracks separated from `inputs.audio`. The first one is also the main output. */
+  tracks?: ({
+  /** Sound the track holds. */
+  type: 'speaker' | 'sfx' | 'bgm' | 'composite'
+  /** URL of the output audio. */
+  url: string
+  /** UUID of the output audio. */
+  uuid: string
+})[]
+}
+}
+
+/**
+ * Result of `bytedance:seed3d@3.0`.
+ */
+export type BytedanceSeed3d30Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: '3dInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** Generated output artifacts. */
+  outputs: {
+  /** Generated output files. */
+  files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
+  /** UUID of the output file. */
+  uuid: string
+  /** URL of the output file. */
+  url: string
+}[]
+}
+}
+
+/**
  * Result of `bytedance:seedance@2.0`.
  */
 export type BytedanceSeedance20Result = {
@@ -1869,6 +1986,54 @@ export type BytedanceSeedance25Result = {
  * Result of `bytedance:seedance@2.5-flash`.
  */
 export type BytedanceSeedance25FlashResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** The seed used for generation. If none was provided, shows the randomly generated seed. */
+  seed?: number
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
+ * Result of `bytedance:seedance@2.6`.
+ */
+export type BytedanceSeedance26Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** The seed used for generation. If none was provided, shows the randomly generated seed. */
+  seed?: number
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
+ * Result of `bytedance:seedance@2.6-flash`.
+ */
+export type BytedanceSeedance26FlashResult = {
   /** Identifier for the type of task this response belongs to. */
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
@@ -2396,6 +2561,26 @@ export type FishAudioS21ProResult = {
 }
 
 /**
+ * Result of `fishaudio:s3@pro`.
+ */
+export type FishAudioS3ProResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'audioInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output audio. */
+  audioUUID: string
+  /** URL of the output audio. */
+  audioURL?: string
+  /** Base64-encoded audio data. */
+  audioBase64Data?: string
+  /** Data URI of the output audio. */
+  audioDataURI?: string
+}
+
+/**
  * Result of `google:3@2`.
  */
 export type GoogleVeo31Result = {
@@ -2564,11 +2749,27 @@ export type GoogleGeminiNanoBanana3Result = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
   reasoningTokens?: number
 }
+}
+  /** Generated output artifacts. */
+  outputs?: {
+  /** When your prompt asks for a layer decomposition, the image is the first one the model returns, either the full scene or its background plate, and each other one comes here, back to front. Layers come in `outputFormat`, so use PNG or WEBP to keep their transparency. */
+  layers?: {
+  /** Flag indicating if NSFW content was detected. */
+  nsfwContent?: boolean
+  /** URL of the output image. */
+  url: string
+  /** UUID of the output image. */
+  uuid: string
+  /** Stacking order of the layer, from 1 for the layer right above the image. */
+  zIndex: number
+}[]
 }
 }
 
@@ -2617,6 +2818,8 @@ export type GoogleGemini3FlashResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -2670,34 +2873,14 @@ export type GoogleGemini31FlashLiteResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
   reasoningTokens?: number
 }
 }
-}
-
-/**
- * Result of `google:gemini@3.1-flash-tts`.
- */
-export type GoogleGemini31FlashTtsResult = {
-  /** Identifier for the type of task this response belongs to. */
-  taskType: 'audioInference'
-  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
-  taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
-  cost?: number
-  /** UUID of the output audio. */
-  audioUUID: string
-  /** URL of the output audio. */
-  audioURL?: string
-  /** Base64-encoded audio data. */
-  audioBase64Data?: string
-  /** Data URI of the output audio. */
-  audioDataURI?: string
-  /** The seed used for generation. If none was provided, shows the randomly generated seed. */
-  seed?: number
 }
 
 /**
@@ -2745,6 +2928,8 @@ export type GoogleGemini31ProResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -2798,6 +2983,8 @@ export type GoogleGemini35FlashResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -2857,6 +3044,8 @@ export type GoogleGemini38FlashTtsResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -2885,6 +3074,45 @@ export type GoogleGeminiOmniFlash12Result = {
   videoDataURI?: string
   /** Flag indicating if NSFW content was detected. */
   NSFWContent?: boolean
+  /** Token usage statistics for the request. */
+  usage?: {
+  /** Every input token, cached ones included. */
+  promptTokens: number
+  /** Every output token, reasoning included. */
+  completionTokens: number
+  /** The sum of promptTokens and completionTokens. */
+  totalTokens: number
+  /** Deprecated in favor of completionTokensDetails.reasoningTokens. Output tokens spent reasoning, sent by some text models only. */
+  thinkingTokens?: number
+  /** Input tokens by kind. Only the kinds the model reports are present. */
+  promptTokensDetails?: {
+  /** Input tokens from text. */
+  textTokens?: number
+  /** Input tokens from images. */
+  imageTokens?: number
+  /** Input tokens from video. */
+  videoTokens?: number
+  /** Input tokens from audio. */
+  audioTokens?: number
+  /** Input tokens read from the provider's cache. They are part of promptTokens. */
+  cachedTokens?: number
+  /** Input tokens written into the provider's cache. They are part of promptTokens. */
+  cacheCreationTokens?: number
+}
+  /** Output tokens by kind. Only the kinds the model reports are present. */
+  completionTokensDetails?: {
+  /** Output tokens of text. */
+  textTokens?: number
+  /** Output tokens of images. */
+  imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
+  /** Output tokens of audio. */
+  audioTokens?: number
+  /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
+  reasoningTokens?: number
+}
+}
   /** Generated output artifacts. */
   outputs?: {
   /** ID of the generated video. Provide it as `inputs.videoId` to edit the video in a follow-up request. */
@@ -2995,6 +3223,8 @@ export type GoogleNanoBanana2LiteResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -3056,6 +3286,8 @@ export type GoogleNanoBanana21Result = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -3506,6 +3738,57 @@ export type Ideogram46Result = {
 }
 
 /**
+ * Result of `ideogram:4.6@layerize`.
+ */
+export type Ideogram46LayerizeResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'imageInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output image. */
+  imageUUID: string
+  /** URL of the output image. */
+  imageURL?: string
+  /** Base64-encoded image data. */
+  imageBase64Data?: string
+  /** Data URI of the output image. */
+  imageDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+  /** Generated output artifacts. */
+  outputs?: {
+  /** Objects separated from the input image, back to front. The image is the background without them. Empty when there is nothing to separate. Each layer is a PNG with transparency, or an SVG when it has `text`. */
+  layers?: {
+  /** Position of the layer on the background, as [left, top, right, bottom] in pixels. The layer file has exactly this size. A layer with `text` has a margin around the letters, so it can extend past the background. */
+  boundingBox: number[]
+  /** Flag indicating if NSFW content was detected. Not returned for a layer with `text`. */
+  nsfwContent?: boolean
+  /** Editable text of the layer. Present when `settings.editableText` is enabled and the model rebuilds the layer as text. Any other lettering stays in a PNG layer. */
+  text?: {
+  /** Text color in hexadecimal format. Missing when the text has no single color, such as a gradient. */
+  color?: string
+  /** Words of the layer, as read from the input image. */
+  content: string
+  /** Font family matched to the lettering of the input image. The layer file embeds the characters it uses. */
+  fontFamily: string
+  /** Font size in pixels. */
+  fontSize: number
+  /** Clockwise angle of the text in degrees. The layer file is already turned, and `boundingBox` contains the turned text. */
+  rotation: number
+}
+  /** URL of the output image. */
+  url: string
+  /** UUID of the output image. */
+  uuid: string
+  /** Stacking order of the layer, from 1 for the layer right above the background. */
+  zIndex: number
+}[]
+}
+}
+
+/**
  * Result of `ideogram:4.6@precise-edit`.
  */
 export type Ideogram46PreciseEditResult = {
@@ -3835,46 +4118,6 @@ export type IdeogramVector10Result = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
-}
-
-/**
- * Result of `inworld:tts@1.5-max`.
- */
-export type InworldTts15MaxResult = {
-  /** Identifier for the type of task this response belongs to. */
-  taskType: 'audioInference'
-  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
-  taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
-  cost?: number
-  /** UUID of the output audio. */
-  audioUUID: string
-  /** URL of the output audio. */
-  audioURL?: string
-  /** Base64-encoded audio data. */
-  audioBase64Data?: string
-  /** Data URI of the output audio. */
-  audioDataURI?: string
-}
-
-/**
- * Result of `inworld:tts@1.5-mini`.
- */
-export type InworldTts15MiniResult = {
-  /** Identifier for the type of task this response belongs to. */
-  taskType: 'audioInference'
-  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
-  taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
-  cost?: number
-  /** UUID of the output audio. */
-  audioUUID: string
-  /** URL of the output audio. */
-  audioURL?: string
-  /** Base64-encoded audio data. */
-  audioBase64Data?: string
-  /** Data URI of the output audio. */
-  audioDataURI?: string
 }
 
 /**
@@ -4272,6 +4515,33 @@ export type KlingaiVideo40FlashResult = {
 }
 
 /**
+ * Result of `klingai:kling-video@4.5-preview`.
+ */
+export type KlingaiVideo45PreviewResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+  /** Generated output artifacts. */
+  outputs?: {
+  /** Identifier of the draft, returned for every 480p generation. Provide it as `inputs.draftId` within 14 days to render the draft at 1080p. */
+  draftId?: string
+}
+}
+
+/**
  * Result of `klingai:kling-video@o3-4k`.
  */
 export type KlingaiVideo30Omni4kResult = {
@@ -4596,6 +4866,28 @@ export type LightricksLtx23FastResult = {
 }
 
 /**
+ * Result of `lightricks:ltx@2.3-pro`.
+ */
+export type LightricksLtx23ProResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
  * Result of `lightricks:ltx@2.5-fast`.
  */
 export type LightricksLtx25FastResult = {
@@ -4643,6 +4935,28 @@ export type LightricksLtx25ProResult = {
  * Result of `lightricks:ltx@compositing`.
  */
 export type LightricksLtxCompositingResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
+ * Result of `lightricks:ltx@reframe`.
+ */
+export type LightricksLtxReframeResult = {
   /** Identifier for the type of task this response belongs to. */
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
@@ -4820,6 +5134,50 @@ export type MetaMuseImageResult = {
 }
 
 /**
+ * Result of `meta:muse@image-2`.
+ */
+export type MetaMuseImage2Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'imageInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output image. */
+  imageUUID: string
+  /** URL of the output image. */
+  imageURL?: string
+  /** Base64-encoded image data. */
+  imageBase64Data?: string
+  /** Data URI of the output image. */
+  imageDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
+ * Result of `meta:muse@video-2`.
+ */
+export type MetaMuseVideo2Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
  * Result of `meta:sam@3d`.
  */
 export type MetaSam3dObjectsResult = {
@@ -4843,6 +5201,45 @@ export type MetaSam3dObjectsResult = {
 }
   /** The seed used for generation. If none was provided, shows the randomly generated seed. */
   seed?: number
+}
+
+/**
+ * Result of `microsoft:mai-transcribe@2.5`.
+ */
+export type MicrosoftMaiTranscribe25Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'caption'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** Text generated from the input. */
+  text: string
+  /** Transcript in segments. Present when `settings.timestamps` is `segment` or `word`, or when `settings.diarization` is on. */
+  structuredData?: {
+  /** Parts of the transcript in the order they are spoken. A new one starts when the language changes and, with `settings.diarization` on, when the speaker does. */
+  segments: {
+  /** End of the segment, in seconds from the beginning of the audio. */
+  end: number
+  /** Language detected in the segment. */
+  language?: string
+  /** Speaker of the segment, numbered from 0. Present when `settings.diarization` is on. */
+  speaker?: number
+  /** Start of the segment, in seconds from the beginning of the audio. */
+  start: number
+  /** Transcript of the segment. */
+  text: string
+  /** Words of the segment, each with the punctuation that follows it. In Chinese and Japanese, most entries are a single character and punctuation has its own. Present when `settings.timestamps` is `word`. */
+  words?: {
+  /** End of the word, in seconds from the beginning of the audio. */
+  end: number
+  /** Start of the word, in seconds from the beginning of the audio. */
+  start: number
+  /** Word as transcribed. */
+  text: string
+}[]
+}[]
+}
 }
 
 /**
@@ -5126,6 +5523,8 @@ export type MinimaxH3ImageResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -5185,6 +5584,8 @@ export type MinimaxH3ImageHighspeedResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -5310,6 +5711,8 @@ export type MinimaxM3Result = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -5362,6 +5765,26 @@ export type MinimaxMusicCoverResult = {
   audioDataURI?: string
   /** The seed used for generation. If none was provided, shows the randomly generated seed. */
   seed?: number
+}
+
+/**
+ * Result of `minimax:speech@02`.
+ */
+export type MinimaxSpeech02Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'audioInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output audio. */
+  audioUUID: string
+  /** URL of the output audio. */
+  audioURL?: string
+  /** Base64-encoded audio data. */
+  audioBase64Data?: string
+  /** Data URI of the output audio. */
+  audioDataURI?: string
 }
 
 /**
@@ -5479,6 +5902,8 @@ export type OpenaiGptImage25FlareResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -5538,6 +5963,8 @@ export type OpenaiGptImage25SunburstResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -5597,6 +6024,8 @@ export type OpenaiGptImage26FlareResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -5656,112 +6085,8 @@ export type OpenaiGptImage26SunburstResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
-  /** Output tokens of audio. */
-  audioTokens?: number
-  /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
-  reasoningTokens?: number
-}
-}
-}
-
-/**
- * Result of `openai:gpt@5-mini`.
- */
-export type OpenaiGpt5MiniResult = {
-  /** Identifier for the type of task this response belongs to. */
-  taskType: 'textInference'
-  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
-  taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
-  cost?: number
-  /** Generated text content. */
-  text: string
-  /** The reason why the model stopped generating tokens. */
-  finishReason: 'stop' | 'length' | 'content_filter' | 'unknown'
-  /** Token usage statistics for the request. */
-  usage?: {
-  /** Every input token, cached ones included. */
-  promptTokens: number
-  /** Every output token, reasoning included. */
-  completionTokens: number
-  /** The sum of promptTokens and completionTokens. */
-  totalTokens: number
-  /** Deprecated in favor of completionTokensDetails.reasoningTokens. Output tokens spent reasoning, sent by some text models only. */
-  thinkingTokens?: number
-  /** Input tokens by kind. Only the kinds the model reports are present. */
-  promptTokensDetails?: {
-  /** Input tokens from text. */
-  textTokens?: number
-  /** Input tokens from images. */
-  imageTokens?: number
-  /** Input tokens from video. */
+  /** Output tokens of video. */
   videoTokens?: number
-  /** Input tokens from audio. */
-  audioTokens?: number
-  /** Input tokens read from the provider's cache. They are part of promptTokens. */
-  cachedTokens?: number
-  /** Input tokens written into the provider's cache. They are part of promptTokens. */
-  cacheCreationTokens?: number
-}
-  /** Output tokens by kind. Only the kinds the model reports are present. */
-  completionTokensDetails?: {
-  /** Output tokens of text. */
-  textTokens?: number
-  /** Output tokens of images. */
-  imageTokens?: number
-  /** Output tokens of audio. */
-  audioTokens?: number
-  /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
-  reasoningTokens?: number
-}
-}
-}
-
-/**
- * Result of `openai:gpt@5-nano`.
- */
-export type OpenaiGpt5NanoResult = {
-  /** Identifier for the type of task this response belongs to. */
-  taskType: 'textInference'
-  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
-  taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
-  cost?: number
-  /** Generated text content. */
-  text: string
-  /** The reason why the model stopped generating tokens. */
-  finishReason: 'stop' | 'length' | 'content_filter' | 'unknown'
-  /** Token usage statistics for the request. */
-  usage?: {
-  /** Every input token, cached ones included. */
-  promptTokens: number
-  /** Every output token, reasoning included. */
-  completionTokens: number
-  /** The sum of promptTokens and completionTokens. */
-  totalTokens: number
-  /** Deprecated in favor of completionTokensDetails.reasoningTokens. Output tokens spent reasoning, sent by some text models only. */
-  thinkingTokens?: number
-  /** Input tokens by kind. Only the kinds the model reports are present. */
-  promptTokensDetails?: {
-  /** Input tokens from text. */
-  textTokens?: number
-  /** Input tokens from images. */
-  imageTokens?: number
-  /** Input tokens from video. */
-  videoTokens?: number
-  /** Input tokens from audio. */
-  audioTokens?: number
-  /** Input tokens read from the provider's cache. They are part of promptTokens. */
-  cachedTokens?: number
-  /** Input tokens written into the provider's cache. They are part of promptTokens. */
-  cacheCreationTokens?: number
-}
-  /** Output tokens by kind. Only the kinds the model reports are present. */
-  completionTokensDetails?: {
-  /** Output tokens of text. */
-  textTokens?: number
-  /** Output tokens of images. */
-  imageTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -5815,6 +6140,8 @@ export type OpenaiGpt54Result = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -5868,6 +6195,8 @@ export type OpenaiGpt54MiniResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -5921,6 +6250,8 @@ export type OpenaiGpt54NanoResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -5974,6 +6305,8 @@ export type OpenaiGpt54ProResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -6027,6 +6360,8 @@ export type OpenaiGpt55Result = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -6318,6 +6653,28 @@ export type PixverseV6MaxResult = {
 }
 
 /**
+ * Result of `pixverse:pixverse@7`.
+ */
+export type PixverseV7Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
  * Result of `prunaai:1@1`.
  */
 export type PrunaaiPImageResult = {
@@ -6357,6 +6714,30 @@ export type PrunaaiPImageEditResult = {
   imageBase64Data?: string
   /** Data URI of the output image. */
   imageDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
+ * Result of `prunaai:p-image@2`.
+ */
+export type PrunaaiPImage2Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'imageInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output image. */
+  imageUUID: string
+  /** URL of the output image. */
+  imageURL?: string
+  /** Base64-encoded image data. */
+  imageBase64Data?: string
+  /** Data URI of the output image. */
+  imageDataURI?: string
+  /** The seed used for generation. If none was provided, shows the randomly generated seed. */
+  seed?: number
   /** Flag indicating if NSFW content was detected. */
   NSFWContent?: boolean
 }
@@ -7595,7 +7976,7 @@ export type MetaLlava16Mistral7bResult = {
   taskUUID: string
   /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
   cost?: number
-  /** Generated caption text describing the input. */
+  /** Text generated from the input. */
   text: string
 }
 
@@ -7609,7 +7990,7 @@ export type OpenaiClipVitL14Result = {
   taskUUID: string
   /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
   cost?: number
-  /** Generated caption text describing the input. */
+  /** Text generated from the input. */
   text: string
 }
 
@@ -7623,7 +8004,7 @@ export type AlibabaQwen25Vl3bInstructResult = {
   taskUUID: string
   /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
   cost?: number
-  /** Generated caption text describing the input. */
+  /** Text generated from the input. */
   text: string
 }
 
@@ -7637,7 +8018,7 @@ export type AlibabaQwen25Vl7bInstructResult = {
   taskUUID: string
   /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
   cost?: number
-  /** Generated caption text describing the input. */
+  /** Text generated from the input. */
   text: string
 }
 
@@ -8988,28 +9369,6 @@ export type ControlnetPreprocessTileResult = {
 }
 
 /**
- * Result of `runware:dia2@2b`.
- */
-export type Dia22bResult = {
-  /** Identifier for the type of task this response belongs to. */
-  taskType: 'audioInference'
-  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
-  taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
-  cost?: number
-  /** UUID of the output audio. */
-  audioUUID: string
-  /** URL of the output audio. */
-  audioURL?: string
-  /** Base64-encoded audio data. */
-  audioBase64Data?: string
-  /** Data URI of the output audio. */
-  audioDataURI?: string
-  /** The seed used for generation. If none was provided, shows the randomly generated seed. */
-  seed?: number
-}
-
-/**
  * Result of `runware:ffmpeg@0`.
  */
 export type FfmpegResult = {
@@ -9634,6 +9993,162 @@ export type TencentHunyuan3d31RapidResult = {
 }
 
 /**
+ * Result of `tencent:hunyuan-3d@3.6`.
+ */
+export type TencentHunyuan3d36Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: '3dInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** Generated output artifacts. */
+  outputs: {
+  /** Generated output files. */
+  files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
+  /** UUID of the output file. */
+  uuid: string
+  /** URL of the output file. */
+  url: string
+}[]
+}
+}
+
+/**
+ * Result of `topazlabs:aion@1`.
+ */
+export type TopazlabsAion1Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
+ * Result of `topazlabs:apollo-fast@2`.
+ */
+export type TopazlabsApolloFast2Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
+ * Result of `topazlabs:apollo@8`.
+ */
+export type TopazlabsApollo8Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
+ * Result of `topazlabs:chronos-fast@3`.
+ */
+export type TopazlabsChronosFast3Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
+ * Result of `topazlabs:chronos@2`.
+ */
+export type TopazlabsChronos2Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
+ * Result of `topazlabs:face-recovery@3`.
+ */
+export type TopazlabsFaceRecovery3Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'upscale'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output image. */
+  imageUUID: string
+  /** URL of the output image. */
+  imageURL?: string
+  /** Base64-encoded image data. */
+  imageBase64Data?: string
+  /** Data URI of the output image. */
+  imageDataURI?: string
+  /** UUID of the input image that was upscaled. */
+  inputImageUUID?: string
+}
+
+/**
  * Result of `topazlabs:proteus@4`.
  */
 export type TopazlabsProteus4Result = {
@@ -9657,6 +10172,26 @@ export type TopazlabsProteus4Result = {
  * Result of `topazlabs:starlight-precise@2.5`.
  */
 export type TopazlabsStarlightPrecise25Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'upscale'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  cost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+}
+
+/**
+ * Result of `topazlabs:starlight@2.7`.
+ */
+export type TopazlabsStarlight27Result = {
   /** Identifier for the type of task this response belongs to. */
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
@@ -10138,6 +10673,8 @@ export type XaiGrok43Result = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -10211,6 +10748,8 @@ export type ZaiGlm51Result = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -10228,6 +10767,7 @@ export type ModelResultMap = {
   'alibaba:happyhorse@1.1': AlibabaHappyhorse11Result
   'alibaba:happywan@0': AlibabaHappywanResult
   'alibaba:happywan@prime': AlibabaHappywanPrimeResult
+  'alibaba:qwen-audio@3.1-tts-plus': AlibabaQwenAudio31TtsPlusResult
   'alibaba:qwen-image-edit@2511': AlibabaQwenImageEdit2511Result
   'alibaba:qwen-image@2.0': AlibabaQwenImage20Result
   'alibaba:qwen-image@2.0-pro': AlibabaQwenImage20ProResult
@@ -10269,6 +10809,7 @@ export type ModelResultMap = {
   'bfl:flux@3-image-klein-base': BflFlux3ImageKleinBaseResult
   'bfl:flux@3-video': BflFlux3VideoResult
   'bfl:flux@3.1-image': BflFlux31ImageResult
+  'bfl:flux@3.1-video': BflFlux31VideoResult
   'bfl:flux@erase': BflFluxEraseResult
   'bfl:flux@outpainting': BflFluxOutpaintingResult
   'bfl:flux@video-edit-fast': BflFluxVideoEditFastResult
@@ -10294,11 +10835,15 @@ export type ModelResultMap = {
   'bytedance:5@2': BytedanceOmnihuman15Result
   'bytedance:50@1': BytedanceVideoUpscalerResult
   'bytedance:seed-audio@1.0': BytedanceSeedAudio10Result
+  'bytedance:seed-audio@1.5': BytedanceSeedAudio15Result
+  'bytedance:seed3d@3.0': BytedanceSeed3d30Result
   'bytedance:seedance@2.0': BytedanceSeedance20Result
   'bytedance:seedance@2.0-fast': BytedanceSeedance20FastResult
   'bytedance:seedance@2.0-mini': BytedanceSeedance20MiniResult
   'bytedance:seedance@2.5': BytedanceSeedance25Result
   'bytedance:seedance@2.5-flash': BytedanceSeedance25FlashResult
+  'bytedance:seedance@2.6': BytedanceSeedance26Result
+  'bytedance:seedance@2.6-flash': BytedanceSeedance26FlashResult
   'bytedance:seedream@4.5': BytedanceSeedream45Result
   'bytedance:seedream@5.0-flash': BytedanceSeedream50FlashResult
   'bytedance:seedream@5.0-lite': BytedanceSeedream50LiteResult
@@ -10317,6 +10862,7 @@ export type ModelResultMap = {
   'exactly:photo@journey': ExactlyPhotoJourneyResult
   'exactly:photo@warm-light': ExactlyPhotoWarmLightResult
   'fishaudio:s2.1@pro': FishAudioS21ProResult
+  'fishaudio:s3@pro': FishAudioS3ProResult
   'google:3@2': GoogleVeo31Result
   'google:3@3': GoogleVeo31FastResult
   'google:4@1': GoogleNanoBananaResult
@@ -10325,7 +10871,6 @@ export type ModelResultMap = {
   'google:gemini-nano-banana@3': GoogleGeminiNanoBanana3Result
   'google:gemini@3-flash': GoogleGemini3FlashResult
   'google:gemini@3.1-flash-lite': GoogleGemini31FlashLiteResult
-  'google:gemini@3.1-flash-tts': GoogleGemini31FlashTtsResult
   'google:gemini@3.1-pro': GoogleGemini31ProResult
   'google:gemini@3.5-flash': GoogleGemini35FlashResult
   'google:gemini@3.8-flash-tts': GoogleGemini38FlashTtsResult
@@ -10353,6 +10898,7 @@ export type ModelResultMap = {
   'ideogram:4.5@0': Ideogram45Result
   'ideogram:4.5@precise-edit': Ideogram45PreciseEditResult
   'ideogram:4.6@0': Ideogram46Result
+  'ideogram:4.6@layerize': Ideogram46LayerizeResult
   'ideogram:4.6@precise-edit': Ideogram46PreciseEditResult
   'ideogram:4@0': Ideogram40Result
   'ideogram:4@1': Ideogram30Result
@@ -10366,8 +10912,6 @@ export type ModelResultMap = {
   'ideogram:object-remover@0': IdeogramObjectRemoverResult
   'ideogram:remove-background@0': IdeogramRemoveBackgroundResult
   'ideogram:vector@1.0': IdeogramVector10Result
-  'inworld:tts@1.5-max': InworldTts15MaxResult
-  'inworld:tts@1.5-mini': InworldTts15MiniResult
   'inworld:tts@2': InworldTts2Result
   'klingai:6@0': Klingai25TurboStandardResult
   'klingai:6@1': Klingai25TurboProResult
@@ -10386,6 +10930,7 @@ export type ModelResultMap = {
   'klingai:kling-video@3.0-turbo': KlingaiVideo30TurboResult
   'klingai:kling-video@4.0': KlingaiVideo40Result
   'klingai:kling-video@4.0-flash': KlingaiVideo40FlashResult
+  'klingai:kling-video@4.5-preview': KlingaiVideo45PreviewResult
   'klingai:kling-video@o3-4k': KlingaiVideo30Omni4kResult
   'klingai:kling-video@o3-pro': KlingaiVideo30OmniProResult
   'klingai:kling-video@o3-standard': KlingaiVideo30OmniStandardResult
@@ -10400,9 +10945,11 @@ export type ModelResultMap = {
   'lightricks:ltx@2': LightricksLtx2Result
   'lightricks:ltx@2.3': LightricksLtx23Result
   'lightricks:ltx@2.3-fast': LightricksLtx23FastResult
+  'lightricks:ltx@2.3-pro': LightricksLtx23ProResult
   'lightricks:ltx@2.5-fast': LightricksLtx25FastResult
   'lightricks:ltx@2.5-pro': LightricksLtx25ProResult
   'lightricks:ltx@compositing': LightricksLtxCompositingResult
+  'lightricks:ltx@reframe': LightricksLtxReframeResult
   'lightricks:ltx@shot-edit': LightricksLtxShotEditResult
   'luma:ray@3.2': LumaRay32Result
   'luma:uni@1': LumaUni1Result
@@ -10410,7 +10957,10 @@ export type ModelResultMap = {
   'meshy:meshy@6': Meshy6Result
   'meshy:meshy@7.5': Meshy75Result
   'meta:muse@image': MetaMuseImageResult
+  'meta:muse@image-2': MetaMuseImage2Result
+  'meta:muse@video-2': MetaMuseVideo2Result
   'meta:sam@3d': MetaSam3dObjectsResult
+  'microsoft:mai-transcribe@2.5': MicrosoftMaiTranscribe25Result
   'microsoft:trellis-2@4b': MicrosoftTrellis2Result
   'minimax:1@1': Minimax01Result
   'minimax:2@1': Minimax01DirectorResult
@@ -10429,6 +10979,7 @@ export type ModelResultMap = {
   'minimax:m3@0': MinimaxM3Result
   'minimax:music@2.6': MinimaxMusic26Result
   'minimax:music@cover': MinimaxMusicCoverResult
+  'minimax:speech@02': MinimaxSpeech02Result
   'minimax:speech@2.8': MinimaxSpeech28Result
   'mirelo:1@1': MireloSfx15Result
   'openai:gpt-image@2': OpenaiGptImage2Result
@@ -10436,8 +10987,6 @@ export type ModelResultMap = {
   'openai:gpt-image@2.5-sunburst': OpenaiGptImage25SunburstResult
   'openai:gpt-image@2.6-flare': OpenaiGptImage26FlareResult
   'openai:gpt-image@2.6-sunburst': OpenaiGptImage26SunburstResult
-  'openai:gpt@5-mini': OpenaiGpt5MiniResult
-  'openai:gpt@5-nano': OpenaiGpt5NanoResult
   'openai:gpt@5.4': OpenaiGpt54Result
   'openai:gpt@5.4-mini': OpenaiGpt54MiniResult
   'openai:gpt@5.4-nano': OpenaiGpt54NanoResult
@@ -10455,8 +11004,10 @@ export type ModelResultMap = {
   'pixverse:lipsync@1': PixverseLipsyncResult
   'pixverse:modify@0': PixverseModifyResult
   'pixverse:pixverse@6-max': PixverseV6MaxResult
+  'pixverse:pixverse@7': PixverseV7Result
   'prunaai:1@1': PrunaaiPImageResult
   'prunaai:2@1': PrunaaiPImageEditResult
+  'prunaai:p-image@2': PrunaaiPImage2Result
   'prunaai:p-image@ideogram': PrunaaiPImageIdeogramResult
   'prunaai:p-image@try-on': PrunaaiPImageTryOnResult
   'prunaai:p-image@upscale': PrunaaiPImageUpscaleResult
@@ -10567,7 +11118,6 @@ export type ModelResultMap = {
   'runware:controlnet-preprocess@shuffle': ControlnetPreprocessShuffleResult
   'runware:controlnet-preprocess@softedge': ControlnetPreprocessSoftedgeResult
   'runware:controlnet-preprocess@tile': ControlnetPreprocessTileResult
-  'runware:dia2@2b': Dia22bResult
   'runware:ffmpeg@0': FfmpegResult
   'runware:flux-1-dev@style-lora-training': RunwareFlux1DevStyleLoraTrainingResult
   'runware:flux-2-klein-4b@style-lora-training': RunwareFlux2Klein4bStyleLoraTrainingResult
@@ -10595,8 +11145,16 @@ export type ModelResultMap = {
   'sync:react-1@1': SyncReact1Result
   'tencent:hunyuan-3d@3.1-pro': TencentHunyuan3d31ProResult
   'tencent:hunyuan-3d@3.1-rapid': TencentHunyuan3d31RapidResult
+  'tencent:hunyuan-3d@3.6': TencentHunyuan3d36Result
+  'topazlabs:aion@1': TopazlabsAion1Result
+  'topazlabs:apollo-fast@2': TopazlabsApolloFast2Result
+  'topazlabs:apollo@8': TopazlabsApollo8Result
+  'topazlabs:chronos-fast@3': TopazlabsChronosFast3Result
+  'topazlabs:chronos@2': TopazlabsChronos2Result
+  'topazlabs:face-recovery@3': TopazlabsFaceRecovery3Result
   'topazlabs:proteus@4': TopazlabsProteus4Result
   'topazlabs:starlight-precise@2.5': TopazlabsStarlightPrecise25Result
+  'topazlabs:starlight@2.7': TopazlabsStarlight27Result
   'topazlabs:wonder@3.5': TopazlabsWonder35Result
   'topazlabs:wonder@4': TopazlabsWonder4Result
   'tripo:v3.1@0': TripoV31Result

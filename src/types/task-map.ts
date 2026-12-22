@@ -1,5 +1,5 @@
 /**
- * AUTO-GENERATED from schema-map@20261208221546 — do not edit manually.
+ * AUTO-GENERATED from schema-map@20261222162747 — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
 
@@ -34,11 +34,13 @@ export type ExactlyIllustrativeParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -54,12 +56,12 @@ export type ExactlyIllustrativeParams = {
   safety?: {
   /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
-  /** Watermark configuration. */
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
   watermark?: {
   /** Watermark text. */
   text?: string
@@ -186,7 +188,7 @@ export type Flux1DevParams = {
   advancedFeatures?: {
   /** LayerDiffuse for transparent image generation. */
   layerDiffuse?: boolean
-  /** Watermark configuration. */
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
   watermark?: {
   /** Watermark text. */
   text?: string
@@ -253,11 +255,13 @@ export type Flux1DevParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -273,7 +277,7 @@ export type Flux1DevParams = {
   safety?: {
   /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   [key: string]: unknown
@@ -365,11 +369,13 @@ export type Flux1KontextDevParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -385,12 +391,12 @@ export type Flux1KontextDevParams = {
   safety?: {
   /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
-  /** Watermark configuration. */
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
   watermark?: {
   /** Watermark text. */
   text?: string
@@ -527,11 +533,13 @@ export type Flux1SchnellParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -547,12 +555,12 @@ export type Flux1SchnellParams = {
   safety?: {
   /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
-  /** Watermark configuration. */
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
   watermark?: {
   /** Watermark text. */
   text?: string
@@ -739,11 +747,13 @@ export type IllustriousParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -759,12 +769,12 @@ export type IllustriousParams = {
   safety?: {
   /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
-  /** Watermark configuration. */
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
   watermark?: {
   /** Watermark text. */
   text?: string
@@ -951,11 +961,13 @@ export type NoobaiParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -971,12 +983,12 @@ export type NoobaiParams = {
   safety?: {
   /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
-  /** Watermark configuration. */
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
   watermark?: {
   /** Watermark text. */
   text?: string
@@ -1163,11 +1175,13 @@ export type PonyParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -1183,12 +1197,12 @@ export type PonyParams = {
   safety?: {
   /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
-  /** Watermark configuration. */
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
   watermark?: {
   /** Watermark text. */
   text?: string
@@ -1366,11 +1380,13 @@ export type Sd15Params = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -1386,12 +1402,12 @@ export type Sd15Params = {
   safety?: {
   /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
-  /** Watermark configuration. */
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
   watermark?: {
   /** Watermark text. */
   text?: string
@@ -1553,15 +1569,6 @@ export type SdxlParams = {
   /** Factor by which to upscale the generated image. A value of 2 doubles width and height. */
   upscaleFactor?: 4
 }
-  /** Personalized image generation with subject identity preservation. */
-  photoMaker?: {
-  /** Reference images for subject identity preservation. Each image must contain a single, clear face of the subject (UUID, URL, Data URI, or Base64). */
-  images: string[]
-  /** Controls the balance between preserving the subject's original features and the creative transformation specified in the prompt. Lower values provide stronger subject fidelity, higher values allow more creative freedom. */
-  strength?: number
-  /** Artistic style applied to the generated images. */
-  style?: 'No style' | 'Cinematic' | 'Disney Character' | 'Digital Art' | 'Photographic' | 'Fantasy art' | 'Neonpunk' | 'Enhance' | 'Comic book' | 'Lowpoly' | 'Line art'
-}
   /** Configuration for Ultralytics face enhancement. */
   ultralytics?: {
   /** Face refinement guidance scale. */
@@ -1587,11 +1594,13 @@ export type SdxlParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -1607,12 +1616,12 @@ export type SdxlParams = {
   safety?: {
   /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
-  /** Watermark configuration. */
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
   watermark?: {
   /** Watermark text. */
   text?: string
@@ -1799,11 +1808,13 @@ export type SdxlLightningParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -1819,12 +1830,12 @@ export type SdxlLightningParams = {
   safety?: {
   /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
-  /** Watermark configuration. */
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
   watermark?: {
   /** Watermark text. */
   text?: string
@@ -2011,11 +2022,13 @@ export type SdxlTurboParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -2031,12 +2044,12 @@ export type SdxlTurboParams = {
   safety?: {
   /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
-  /** Watermark configuration. */
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
   watermark?: {
   /** Watermark text. */
   text?: string
@@ -2079,7 +2092,7 @@ export type ZImageParams = {
   /** Total number of denoising steps. Higher values generally produce more detailed results but take longer. */
   steps?: number
   /** Scheduler to use for the diffusion process. */
-  scheduler?: 'DDIM' | 'DDIMScheduler' | 'DDPMScheduler' | 'DEISMultistepScheduler' | 'Default' | 'DPM++' | 'DPM++ 2M' | 'DPM++ 2M Beta' | 'DPM++ 2M Exponential' | 'DPM++ 2M Karras' | 'DPM++ 2M SDE' | 'DPM++ 2M SDE Beta' | 'DPM++ 2M SDE Exponential' | 'DPM++ 2M SDE Karras' | 'DPM++ 2M SDE Uniform' | 'DPM++ 2M Uniform' | 'DPM++ 3M' | 'DPM++ 3M Beta' | 'DPM++ 3M Exponential' | 'DPM++ 3M Karras' | 'DPM++ 3M SDE Uniform' | 'DPM++ 3M Uniform' | 'DPM++ Beta' | 'DPM++ Exponential' | 'DPM++ Karras' | 'DPM++ SDE' | 'DPM++ SDE Beta' | 'DPM++ SDE Exponential' | 'DPM++ SDE Karras' | 'DPM++ Uniform' | 'DPM++ Uniform Beta' | 'DPM++ Uniform Exponential' | 'DPM++ Uniform Karras' | 'DPMSolverMultistepInverse' | 'DPMSolverMultistepScheduler' | 'DPMSolverSinglestepScheduler' | 'EDMDPMSolverMultistepScheduler' | 'EDMEulerScheduler' | 'Euler' | 'Euler a' | 'Euler Beta' | 'Euler Exponential' | 'Euler Karras' | 'EulerAncestralDiscreteScheduler' | 'EulerDiscreteScheduler' | 'FlowMatchEulerDiscreteScheduler' | 'Heun' | 'HeunDiscreteScheduler' | 'Heun Karras' | 'IPNDMScheduler' | 'IPNDM Uniform' | 'IPNDM Uniform Beta' | 'IPNDM Uniform Exponential' | 'IPNDM Uniform Karras' | 'KDPM2AncestralDiscreteScheduler' | 'KDPM2DiscreteScheduler' | 'LCM' | 'LCMScheduler' | 'LMS' | 'LMSDiscreteScheduler' | 'LMS Karras' | 'PNDMScheduler' | 'TCDScheduler' | 'UniPC' | 'UniPC 2M' | 'UniPC 2M Karras' | 'UniPC 2M Uniform' | 'UniPC 3M' | 'UniPC 3M Karras' | 'UniPC 3M Uniform' | 'UniPC Karras' | 'UniPC Uniform' | 'UniPC Uniform Beta' | 'UniPC Uniform Exponential' | 'UniPC Uniform Karras'
+  scheduler?: 'DDIM' | 'DDIMScheduler' | 'DDPMScheduler' | 'DEISMultistepScheduler' | 'Default' | 'DPM++' | 'DPM++ 2M' | 'DPM++ 2M Beta' | 'DPM++ 2M Exponential' | 'DPM++ 2M Karras' | 'DPM++ 2M SDE' | 'DPM++ 2M SDE Beta' | 'DPM++ 2M SDE Exponential' | 'DPM++ 2M SDE Karras' | 'DPM++ 2M SDE Uniform' | 'DPM++ 2M Uniform' | 'DPM++ 3M' | 'DPM++ 3M Beta' | 'DPM++ 3M Exponential' | 'DPM++ 3M Karras' | 'DPM++ 3M SDE Uniform' | 'DPM++ 3M Uniform' | 'DPM++ Beta' | 'DPM++ Exponential' | 'DPM++ Karras' | 'DPM++ SDE' | 'DPM++ SDE Beta' | 'DPM++ SDE Exponential' | 'DPM++ SDE Karras' | 'DPM++ Uniform' | 'DPM++ Uniform Beta' | 'DPM++ Uniform Exponential' | 'DPM++ Uniform Karras' | 'DPMSolverMultistepInverse' | 'DPMSolverMultistepScheduler' | 'DPMSolverSinglestepScheduler' | 'EDMDPMSolverMultistepScheduler' | 'EDMEulerScheduler' | 'Euler' | 'Euler a' | 'Euler Beta' | 'Euler Karras' | 'EulerAncestralDiscreteScheduler' | 'EulerDiscreteScheduler' | 'FlowMatchEulerDiscreteScheduler' | 'Heun' | 'HeunDiscreteScheduler' | 'Heun Karras' | 'IPNDMScheduler' | 'IPNDM Uniform' | 'IPNDM Uniform Beta' | 'IPNDM Uniform Exponential' | 'IPNDM Uniform Karras' | 'KDPM2AncestralDiscreteScheduler' | 'KDPM2DiscreteScheduler' | 'LCM' | 'LCMScheduler' | 'LMS' | 'LMSDiscreteScheduler' | 'LMS Karras' | 'PNDMScheduler' | 'TCDScheduler' | 'UniPC' | 'UniPC 2M' | 'UniPC 2M Karras' | 'UniPC 2M Uniform' | 'UniPC 3M' | 'UniPC 3M Karras' | 'UniPC 3M Uniform' | 'UniPC Karras' | 'UniPC Uniform' | 'UniPC Uniform Beta' | 'UniPC Uniform Exponential' | 'UniPC Uniform Karras'
   /** Guidance scale representing how closely the output will resemble the prompt. Higher values produce results more aligned with the prompt. */
   CFGScale?: number
   /** Strength of the transformation. Lower values result in more influence from the original input. */
@@ -2158,11 +2171,13 @@ export type ZImageParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -2178,12 +2193,12 @@ export type ZImageParams = {
   safety?: {
   /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
-  /** Watermark configuration. */
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
   watermark?: {
   /** Watermark text. */
   text?: string
@@ -2324,11 +2339,13 @@ export type ZImageTurboParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -2344,12 +2361,12 @@ export type ZImageTurboParams = {
   safety?: {
   /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
-  /** Watermark configuration. */
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
   watermark?: {
   /** Watermark text. */
   text?: string
@@ -2380,7 +2397,7 @@ export type ThreeDInferenceParams = {
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -2401,11 +2418,13 @@ export type AudioInferenceParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -2435,11 +2454,13 @@ export type ImageInferenceParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -2455,12 +2476,12 @@ export type ImageInferenceParams = {
   safety?: {
   /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
-  /** Watermark configuration. */
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
   watermark?: {
   /** Watermark text. */
   text?: string
@@ -2517,11 +2538,13 @@ export type VideoInferenceParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -2539,7 +2562,7 @@ export type VideoInferenceParams = {
   checkContent?: boolean
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full'
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   [key: string]: unknown
@@ -2555,6 +2578,26 @@ export type CaptionParams = {
   includeCost?: boolean
   /** Identifier of the model to use for generation. */
   model: string
+  [key: string]: unknown
+}
+
+/**
+ * caption-audio operation params.
+ */
+export type CaptionAudioParams = {
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string
+  /** Include task cost in the response. */
+  includeCost?: boolean
+  /** Identifier of the model to use for generation. */
+  model: string
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async'
+  /** Input assets for the task. */
+  inputs: {
+  /** Audio input (UUID or URL). */
+  audio: string
+}
   [key: string]: unknown
 }
 
@@ -2614,7 +2657,7 @@ export type ControlnetPreprocessParams = {
   outputFormat?: 'JPG' | 'PNG' | 'WEBP'
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async'
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -2642,7 +2685,7 @@ export type MaskingParams = {
   outputFormat?: 'JPG' | 'PNG' | 'WEBP'
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async'
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -2696,7 +2739,7 @@ export type RemoveBackgroundParams = {
   includeCost?: boolean
   /** Identifier of the model to use for generation. */
   model: string
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -2715,7 +2758,7 @@ export type RemoveBackgroundImageParams = {
   includeCost?: boolean
   /** Identifier of the model to use for generation. */
   model: string
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -2745,7 +2788,7 @@ export type RemoveBackgroundVideoParams = {
   includeCost?: boolean
   /** Identifier of the model to use for generation. */
   model: string
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -2803,9 +2846,11 @@ export type UpscaleParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -2822,9 +2867,11 @@ export type UpscaleImageParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -2852,9 +2899,11 @@ export type UpscaleVideoParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Identifier of the model to use for generation. */
   model: string
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -2884,10 +2933,12 @@ export type VectorizeParams = {
   includeCost?: boolean
   /** Identifier of the model to use for generation. */
   model: string
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
+  /** Runware content marking for this SVG. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'full'
   /** Image output type. */
   outputType?: 'URL' | 'base64Data' | 'dataURI'
   /** File format for the vectorized output. */
@@ -2931,7 +2982,7 @@ export type RoutedThreeDInferenceParams = {
   includeCost?: boolean
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -2976,9 +3027,11 @@ export type RoutedAudioInferenceParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -3073,7 +3126,7 @@ export type RoutedControlNetPreprocessParams = {
   outputFormat?: 'JPG' | 'PNG' | 'WEBP'
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async'
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -3117,9 +3170,11 @@ export type RoutedImageInferenceParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -3135,12 +3190,12 @@ export type RoutedImageInferenceParams = {
   safety?: {
   /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
   checkContent?: boolean
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   /** Model-specific advanced configuration options. */
   advancedFeatures?: {
-  /** Watermark configuration. */
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
   watermark?: {
   /** Watermark text. */
   text?: string
@@ -3197,7 +3252,7 @@ export type RoutedImageMaskingParams = {
   outputFormat?: 'JPG' | 'PNG' | 'WEBP'
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async'
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -3295,7 +3350,7 @@ export type RoutedRemoveBackgroundParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -3388,7 +3443,9 @@ export type RoutedUpscaleParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -3429,10 +3486,12 @@ export type RoutedVectorizeParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
+  /** Runware content marking for this SVG. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'full'
   /** Image output type. */
   outputType?: 'URL' | 'base64Data' | 'dataURI'
   /** File format for the vectorized output. */
@@ -3474,9 +3533,11 @@ export type RoutedVideoInferenceParams = {
   webhookURL?: string
   /** Include task cost in the response. */
   includeCost?: boolean
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
   numberResults?: number
-  /** URL to upload content via HTTP PUT. The request body will contain the raw binary data. */
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
   uploadEndpoint?: string
   /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
   ttl?: number
@@ -3494,7 +3555,7 @@ export type RoutedVideoInferenceParams = {
   checkContent?: boolean
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full'
-  /** Content blocking before generation. Moderates the request's text and input images, and rejects the request when they are flagged, so nothing is generated or charged. Input videos, audio and documents are not moderated. Adds a short delay before generation starts. */
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean
 }
   [key: string]: unknown
@@ -3701,6 +3762,8 @@ export type AudioInferenceResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -3726,7 +3789,7 @@ export type CaptionResult = {
   /** Confidence score as a percentage. */
   confidence: number
 }
-  /** Generated caption text describing the input. */
+  /** Text generated from the input. */
   text?: string
 }
 
@@ -3805,6 +3868,8 @@ export type ImageInferenceResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -3935,6 +4000,8 @@ export type TextInferenceResult = {
   textTokens?: number
   /** Output tokens of images. */
   imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
   /** Output tokens of audio. */
   audioTokens?: number
   /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
@@ -4065,20 +4132,45 @@ export type VideoInferenceResult = {
   seed?: number
   /** Flag indicating if NSFW content was detected. */
   NSFWContent?: boolean
+  /** Token usage statistics for the request. */
+  usage?: {
+  /** Every input token, cached ones included. */
+  promptTokens: number
+  /** Every output token, reasoning included. */
+  completionTokens: number
+  /** The sum of promptTokens and completionTokens. */
+  totalTokens: number
+  /** Deprecated in favor of completionTokensDetails.reasoningTokens. Output tokens spent reasoning, sent by some text models only. */
+  thinkingTokens?: number
+  /** Input tokens by kind. Only the kinds the model reports are present. */
+  promptTokensDetails?: {
+  /** Input tokens from text. */
+  textTokens?: number
+  /** Input tokens from images. */
+  imageTokens?: number
+  /** Input tokens from video. */
+  videoTokens?: number
+  /** Input tokens from audio. */
+  audioTokens?: number
+  /** Input tokens read from the provider's cache. They are part of promptTokens. */
+  cachedTokens?: number
+  /** Input tokens written into the provider's cache. They are part of promptTokens. */
+  cacheCreationTokens?: number
 }
-
-/**
- * Image Upload Response
- */
-export type ImageUploadResult = {
-  /** Identifier for the type of task this response belongs to. */
-  taskType: 'imageUpload'
-  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
-  taskUUID: string
-  /** UUID of the output image. */
-  imageUUID: string
-  /** URL of the output image. */
-  imageURL: string
+  /** Output tokens by kind. Only the kinds the model reports are present. */
+  completionTokensDetails?: {
+  /** Output tokens of text. */
+  textTokens?: number
+  /** Output tokens of images. */
+  imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
+  /** Output tokens of audio. */
+  audioTokens?: number
+  /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
+  reasoningTokens?: number
+}
+}
 }
 
 /**
@@ -4101,6 +4193,47 @@ export type GetResponseResult = {
   message?: string
 }
   [key: string]: unknown
+}
+
+/**
+ * Media Storage Response
+ */
+export type MediaStorageResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'mediaStorage'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** The media storage operation that produced this response. */
+  operation: 'upload'
+  /** UUID of the stored media. */
+  mediaUUID: string
+  /** URL where the stored media is accessible. */
+  mediaURL: string
+} | {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'mediaStorage'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** The media storage operation that produced this response. */
+  operation: 'delete'
+  /** UUID of the stored media. */
+  mediaUUID: string
+}
+
+/**
+ * Model Upload Response
+ */
+export type ModelUploadResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType?: 'modelUpload'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Status of the upload operation phase. */
+  status: 'validated' | 'downloaded' | 'optimized' | 'stored' | 'ready' | 'failed'
+  /** Status message or error details. */
+  message: string
+  /** The AIR identifier of the uploaded model. */
+  air?: string
 }
 
 /**
@@ -4498,47 +4631,6 @@ export type AccountManagementResult = {
 }
 
 /**
- * Model Upload Response
- */
-export type ModelUploadResult = {
-  /** Identifier for the type of task this response belongs to. */
-  taskType?: 'modelUpload'
-  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
-  taskUUID: string
-  /** Status of the upload operation phase. */
-  status: 'validated' | 'downloaded' | 'optimized' | 'stored' | 'ready' | 'failed'
-  /** Status message or error details. */
-  message: string
-  /** The AIR identifier of the uploaded model. */
-  air?: string
-}
-
-/**
- * Media Storage Response
- */
-export type MediaStorageResult = {
-  /** Identifier for the type of task this response belongs to. */
-  taskType: 'mediaStorage'
-  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
-  taskUUID: string
-  /** The media storage operation that produced this response. */
-  operation: 'upload'
-  /** UUID of the stored media. */
-  mediaUUID: string
-  /** URL where the stored media is accessible. */
-  mediaURL: string
-} | {
-  /** Identifier for the type of task this response belongs to. */
-  taskType: 'mediaStorage'
-  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
-  taskUUID: string
-  /** The media storage operation that produced this response. */
-  operation: 'delete'
-  /** UUID of the stored media. */
-  mediaUUID: string
-}
-
-/**
  * Get Task Details Response
  */
 export type GetTaskDetailsResult = {
@@ -4550,6 +4642,20 @@ export type GetTaskDetailsResult = {
   request: Record<string, unknown>[]
   /** The original API response for this task. Contains a `data` array when the task completed successfully, or an `errors` array when the task failed. */
   response: Record<string, unknown>
+}
+
+/**
+ * Image Upload Response
+ */
+export type ImageUploadResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'imageUpload'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** UUID of the output image. */
+  imageUUID: string
+  /** URL of the output image. */
+  imageURL: string
 }
 
 /**
@@ -4678,6 +4784,7 @@ export type SchemaMap = {
   text: { params: TextInferenceParams, result: TextInferenceResult }
   video: { params: VideoInferenceParams, result: VideoInferenceResult }
   caption: { params: CaptionParams, result: CaptionResult }
+  'caption-audio': { params: CaptionAudioParams, result: CaptionResult }
   'caption-image': { params: CaptionImageParams, result: CaptionResult }
   'caption-video': { params: CaptionVideoParams, result: CaptionResult }
   'controlnet-preprocess': { params: ControlnetPreprocessParams, result: ControlNetPreprocessResult }
@@ -4765,6 +4872,7 @@ export const modalityTaskTypes: Record<string, string> = {
  */
 export const operationTaskTypes: Record<string, string> = {
   caption: 'caption',
+  'caption-audio': 'caption',
   'caption-image': 'caption',
   'caption-video': 'caption',
   'controlnet-preprocess': 'controlNetPreprocess',
@@ -4791,6 +4899,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'alibaba:happyhorse@1.1': { taskType: 'videoInference', id: 'alibaba-happyhorse-1-1' },
   'alibaba:happywan@0': { taskType: 'videoInference', id: 'alibaba-happywan' },
   'alibaba:happywan@prime': { taskType: 'videoInference', id: 'alibaba-happywan-prime' },
+  'alibaba:qwen-audio@3.1-tts-plus': { taskType: 'audioInference', id: 'alibaba-qwen-audio-3-1-tts-plus' },
   'alibaba:qwen-image-edit@2511': { taskType: 'imageInference', id: 'alibaba-qwen-image-edit-2511' },
   'alibaba:qwen-image@2.0': { taskType: 'imageInference', id: 'alibaba-qwen-image-2-0' },
   'alibaba:qwen-image@2.0-pro': { taskType: 'imageInference', id: 'alibaba-qwen-image-2-0-pro' },
@@ -4832,6 +4941,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'bfl:flux@3-image-klein-base': { taskType: 'imageInference', id: 'bfl-flux-3-image-klein-base' },
   'bfl:flux@3-video': { taskType: 'videoInference', id: 'bfl-flux-3-video' },
   'bfl:flux@3.1-image': { taskType: 'imageInference', id: 'bfl-flux-3-1-image' },
+  'bfl:flux@3.1-video': { taskType: 'videoInference', id: 'bfl-flux-3-1-video' },
   'bfl:flux@erase': { taskType: 'imageInference', id: 'bfl-flux-erase' },
   'bfl:flux@outpainting': { taskType: 'imageInference', id: 'bfl-flux-outpainting' },
   'bfl:flux@video-edit-fast': { taskType: 'videoInference', id: 'bfl-flux-video-edit-fast' },
@@ -4857,11 +4967,15 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'bytedance:5@2': { taskType: 'videoInference', id: 'bytedance-omnihuman-1-5' },
   'bytedance:50@1': { taskType: 'upscale', id: 'bytedance-video-upscaler' },
   'bytedance:seed-audio@1.0': { taskType: 'audioInference', id: 'bytedance-seed-audio-1-0' },
+  'bytedance:seed-audio@1.5': { taskType: 'audioInference', id: 'bytedance-seed-audio-1-5' },
+  'bytedance:seed3d@3.0': { taskType: '3dInference', id: 'bytedance-seed3d-3-0' },
   'bytedance:seedance@2.0': { taskType: 'videoInference', id: 'bytedance-seedance-2-0' },
   'bytedance:seedance@2.0-fast': { taskType: 'videoInference', id: 'bytedance-seedance-2-0-fast' },
   'bytedance:seedance@2.0-mini': { taskType: 'videoInference', id: 'bytedance-seedance-2-0-mini' },
   'bytedance:seedance@2.5': { taskType: 'videoInference', id: 'bytedance-seedance-2-5' },
   'bytedance:seedance@2.5-flash': { taskType: 'videoInference', id: 'bytedance-seedance-2-5-flash' },
+  'bytedance:seedance@2.6': { taskType: 'videoInference', id: 'bytedance-seedance-2-6' },
+  'bytedance:seedance@2.6-flash': { taskType: 'videoInference', id: 'bytedance-seedance-2-6-flash' },
   'bytedance:seedream@4.5': { taskType: 'imageInference', id: 'bytedance-seedream-4-5' },
   'bytedance:seedream@5.0-flash': { taskType: 'imageInference', id: 'bytedance-seedream-5-0-flash' },
   'bytedance:seedream@5.0-lite': { taskType: 'imageInference', id: 'bytedance-seedream-5-0-lite' },
@@ -4880,6 +4994,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'exactly:photo@journey': { taskType: 'imageInference', id: 'exactly-photo-journey' },
   'exactly:photo@warm-light': { taskType: 'imageInference', id: 'exactly-photo-warm-light' },
   'fishaudio:s2.1@pro': { taskType: 'audioInference', id: 'fish-audio-s2-1-pro' },
+  'fishaudio:s3@pro': { taskType: 'audioInference', id: 'fish-audio-s3-pro' },
   'google:3@2': { taskType: 'videoInference', id: 'google-veo-3-1' },
   'google:3@3': { taskType: 'videoInference', id: 'google-veo-3-1-fast' },
   'google:4@1': { taskType: 'imageInference', id: 'google-nano-banana' },
@@ -4888,7 +5003,6 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'google:gemini-nano-banana@3': { taskType: 'imageInference', id: 'google-gemini-nano-banana-3' },
   'google:gemini@3-flash': { taskType: 'textInference', id: 'google-gemini-3-flash' },
   'google:gemini@3.1-flash-lite': { taskType: 'textInference', id: 'google-gemini-3-1-flash-lite' },
-  'google:gemini@3.1-flash-tts': { taskType: 'audioInference', id: 'google-gemini-3-1-flash-tts' },
   'google:gemini@3.1-pro': { taskType: 'textInference', id: 'google-gemini-3-1-pro' },
   'google:gemini@3.5-flash': { taskType: 'textInference', id: 'google-gemini-3-5-flash' },
   'google:gemini@3.8-flash-tts': { taskType: 'audioInference', id: 'google-gemini-3-8-flash-tts' },
@@ -4916,6 +5030,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'ideogram:4.5@0': { taskType: 'imageInference', id: 'ideogram-4-5' },
   'ideogram:4.5@precise-edit': { taskType: 'imageInference', id: 'ideogram-4-5-precise-edit' },
   'ideogram:4.6@0': { taskType: 'imageInference', id: 'ideogram-4-6' },
+  'ideogram:4.6@layerize': { taskType: 'imageInference', id: 'ideogram-4-6-layerize' },
   'ideogram:4.6@precise-edit': { taskType: 'imageInference', id: 'ideogram-4-6-precise-edit' },
   'ideogram:4@0': { taskType: 'imageInference', id: 'ideogram-4-0' },
   'ideogram:4@1': { taskType: 'imageInference', id: 'ideogram-3-0' },
@@ -4929,8 +5044,6 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'ideogram:object-remover@0': { taskType: 'imageInference', id: 'ideogram-object-remover' },
   'ideogram:remove-background@0': { taskType: 'removeBackground', id: 'ideogram-remove-background' },
   'ideogram:vector@1.0': { taskType: 'vectorize', id: 'ideogram-vector-1-0' },
-  'inworld:tts@1.5-max': { taskType: 'audioInference', id: 'inworld-tts-1-5-max' },
-  'inworld:tts@1.5-mini': { taskType: 'audioInference', id: 'inworld-tts-1-5-mini' },
   'inworld:tts@2': { taskType: 'audioInference', id: 'inworld-tts-2' },
   'klingai:6@0': { taskType: 'videoInference', id: 'klingai-2-5-turbo-standard' },
   'klingai:6@1': { taskType: 'videoInference', id: 'klingai-2-5-turbo-pro' },
@@ -4949,6 +5062,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'klingai:kling-video@3.0-turbo': { taskType: 'videoInference', id: 'klingai-video-3-0-turbo' },
   'klingai:kling-video@4.0': { taskType: 'videoInference', id: 'klingai-video-4-0' },
   'klingai:kling-video@4.0-flash': { taskType: 'videoInference', id: 'klingai-video-4-0-flash' },
+  'klingai:kling-video@4.5-preview': { taskType: 'videoInference', id: 'klingai-video-4-5-preview' },
   'klingai:kling-video@o3-4k': { taskType: 'videoInference', id: 'klingai-video-3-0-omni-4k' },
   'klingai:kling-video@o3-pro': { taskType: 'videoInference', id: 'klingai-video-3-0-omni-pro' },
   'klingai:kling-video@o3-standard': { taskType: 'videoInference', id: 'klingai-video-3-0-omni-standard' },
@@ -4963,9 +5077,11 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'lightricks:ltx@2': { taskType: 'videoInference', id: 'lightricks-ltx-2' },
   'lightricks:ltx@2.3': { taskType: 'videoInference', id: 'lightricks-ltx-2-3' },
   'lightricks:ltx@2.3-fast': { taskType: 'videoInference', id: 'lightricks-ltx-2-3-fast' },
+  'lightricks:ltx@2.3-pro': { taskType: 'videoInference', id: 'lightricks-ltx-2-3-pro' },
   'lightricks:ltx@2.5-fast': { taskType: 'videoInference', id: 'lightricks-ltx-2-5-fast' },
   'lightricks:ltx@2.5-pro': { taskType: 'videoInference', id: 'lightricks-ltx-2-5-pro' },
   'lightricks:ltx@compositing': { taskType: 'videoInference', id: 'lightricks-ltx-compositing' },
+  'lightricks:ltx@reframe': { taskType: 'videoInference', id: 'lightricks-ltx-reframe' },
   'lightricks:ltx@shot-edit': { taskType: 'videoInference', id: 'lightricks-ltx-shot-edit' },
   'luma:ray@3.2': { taskType: 'videoInference', id: 'luma-ray3-2' },
   'luma:uni@1': { taskType: 'imageInference', id: 'luma-uni-1' },
@@ -4973,7 +5089,10 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'meshy:meshy@6': { taskType: '3dInference', id: 'meshy-6' },
   'meshy:meshy@7.5': { taskType: '3dInference', id: 'meshy-7-5' },
   'meta:muse@image': { taskType: 'imageInference', id: 'meta-muse-image' },
+  'meta:muse@image-2': { taskType: 'imageInference', id: 'meta-muse-image-2' },
+  'meta:muse@video-2': { taskType: 'videoInference', id: 'meta-muse-video-2' },
   'meta:sam@3d': { taskType: '3dInference', id: 'meta-sam-3d-objects' },
+  'microsoft:mai-transcribe@2.5': { taskType: 'caption', id: 'microsoft-mai-transcribe-2-5' },
   'microsoft:trellis-2@4b': { taskType: '3dInference', id: 'microsoft-trellis-2' },
   'minimax:1@1': { taskType: 'videoInference', id: 'minimax-01' },
   'minimax:2@1': { taskType: 'videoInference', id: 'minimax-01-director' },
@@ -4992,6 +5111,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'minimax:m3@0': { taskType: 'textInference', id: 'minimax-m3' },
   'minimax:music@2.6': { taskType: 'audioInference', id: 'minimax-music-2-6' },
   'minimax:music@cover': { taskType: 'audioInference', id: 'minimax-music-cover' },
+  'minimax:speech@02': { taskType: 'audioInference', id: 'minimax-speech-02' },
   'minimax:speech@2.8': { taskType: 'audioInference', id: 'minimax-speech-2-8' },
   'mirelo:1@1': { taskType: 'audioInference', id: 'mirelo-sfx-1-5' },
   'openai:gpt-image@2': { taskType: 'imageInference', id: 'openai-gpt-image-2' },
@@ -4999,8 +5119,6 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'openai:gpt-image@2.5-sunburst': { taskType: 'imageInference', id: 'openai-gpt-image-2-5-sunburst' },
   'openai:gpt-image@2.6-flare': { taskType: 'imageInference', id: 'openai-gpt-image-2-6-flare' },
   'openai:gpt-image@2.6-sunburst': { taskType: 'imageInference', id: 'openai-gpt-image-2-6-sunburst' },
-  'openai:gpt@5-mini': { taskType: 'textInference', id: 'openai-gpt-5-mini' },
-  'openai:gpt@5-nano': { taskType: 'textInference', id: 'openai-gpt-5-nano' },
   'openai:gpt@5.4': { taskType: 'textInference', id: 'openai-gpt-5-4' },
   'openai:gpt@5.4-mini': { taskType: 'textInference', id: 'openai-gpt-5-4-mini' },
   'openai:gpt@5.4-nano': { taskType: 'textInference', id: 'openai-gpt-5-4-nano' },
@@ -5018,8 +5136,10 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'pixverse:lipsync@1': { taskType: 'videoInference', id: 'pixverse-lipsync' },
   'pixverse:modify@0': { taskType: 'videoInference', id: 'pixverse-modify' },
   'pixverse:pixverse@6-max': { taskType: 'videoInference', id: 'pixverse-v6-max' },
+  'pixverse:pixverse@7': { taskType: 'videoInference', id: 'pixverse-v7' },
   'prunaai:1@1': { taskType: 'imageInference', id: 'prunaai-p-image' },
   'prunaai:2@1': { taskType: 'imageInference', id: 'prunaai-p-image-edit' },
+  'prunaai:p-image@2': { taskType: 'imageInference', id: 'prunaai-p-image-2' },
   'prunaai:p-image@ideogram': { taskType: 'imageInference', id: 'prunaai-p-image-ideogram' },
   'prunaai:p-image@try-on': { taskType: 'imageInference', id: 'prunaai-p-image-try-on' },
   'prunaai:p-image@upscale': { taskType: 'upscale', id: 'prunaai-p-image-upscale' },
@@ -5130,7 +5250,6 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'runware:controlnet-preprocess@shuffle': { taskType: 'controlNetPreprocess', id: 'controlnet-preprocess-shuffle' },
   'runware:controlnet-preprocess@softedge': { taskType: 'controlNetPreprocess', id: 'controlnet-preprocess-softedge' },
   'runware:controlnet-preprocess@tile': { taskType: 'controlNetPreprocess', id: 'controlnet-preprocess-tile' },
-  'runware:dia2@2b': { taskType: 'audioInference', id: 'dia2-2b' },
   'runware:ffmpeg@0': { taskType: 'tools', id: 'ffmpeg' },
   'runware:flux-1-dev@style-lora-training': { taskType: 'training', id: 'runware-flux-1-dev-style-lora-training' },
   'runware:flux-2-klein-4b@style-lora-training': { taskType: 'training', id: 'runware-flux-2-klein-4b-style-lora-training' },
@@ -5158,8 +5277,16 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'sync:react-1@1': { taskType: 'videoInference', id: 'sync-react-1' },
   'tencent:hunyuan-3d@3.1-pro': { taskType: '3dInference', id: 'tencent-hunyuan-3d-3-1-pro' },
   'tencent:hunyuan-3d@3.1-rapid': { taskType: '3dInference', id: 'tencent-hunyuan-3d-3-1-rapid' },
+  'tencent:hunyuan-3d@3.6': { taskType: '3dInference', id: 'tencent-hunyuan-3d-3-6' },
+  'topazlabs:aion@1': { taskType: 'videoInference', id: 'topazlabs-aion-1' },
+  'topazlabs:apollo-fast@2': { taskType: 'videoInference', id: 'topazlabs-apollo-fast-2' },
+  'topazlabs:apollo@8': { taskType: 'videoInference', id: 'topazlabs-apollo-8' },
+  'topazlabs:chronos-fast@3': { taskType: 'videoInference', id: 'topazlabs-chronos-fast-3' },
+  'topazlabs:chronos@2': { taskType: 'videoInference', id: 'topazlabs-chronos-2' },
+  'topazlabs:face-recovery@3': { taskType: 'upscale', id: 'topazlabs-face-recovery-3' },
   'topazlabs:proteus@4': { taskType: 'upscale', id: 'topazlabs-proteus-4' },
   'topazlabs:starlight-precise@2.5': { taskType: 'upscale', id: 'topazlabs-starlight-precise-2-5' },
+  'topazlabs:starlight@2.7': { taskType: 'upscale', id: 'topazlabs-starlight-2-7' },
   'topazlabs:wonder@3.5': { taskType: 'upscale', id: 'topazlabs-wonder-3-5' },
   'topazlabs:wonder@4': { taskType: 'upscale', id: 'topazlabs-wonder-4' },
   'tripo:v3.1@0': { taskType: '3dInference', id: 'tripo-v3-1' },
@@ -5189,6 +5316,7 @@ export type ModelAIR =
   | 'alibaba:happyhorse@1.1'
   | 'alibaba:happywan@0'
   | 'alibaba:happywan@prime'
+  | 'alibaba:qwen-audio@3.1-tts-plus'
   | 'alibaba:qwen-image-edit@2511'
   | 'alibaba:qwen-image@2.0'
   | 'alibaba:qwen-image@2.0-pro'
@@ -5230,6 +5358,7 @@ export type ModelAIR =
   | 'bfl:flux@3-image-klein-base'
   | 'bfl:flux@3-video'
   | 'bfl:flux@3.1-image'
+  | 'bfl:flux@3.1-video'
   | 'bfl:flux@erase'
   | 'bfl:flux@outpainting'
   | 'bfl:flux@video-edit-fast'
@@ -5255,11 +5384,15 @@ export type ModelAIR =
   | 'bytedance:5@2'
   | 'bytedance:50@1'
   | 'bytedance:seed-audio@1.0'
+  | 'bytedance:seed-audio@1.5'
+  | 'bytedance:seed3d@3.0'
   | 'bytedance:seedance@2.0'
   | 'bytedance:seedance@2.0-fast'
   | 'bytedance:seedance@2.0-mini'
   | 'bytedance:seedance@2.5'
   | 'bytedance:seedance@2.5-flash'
+  | 'bytedance:seedance@2.6'
+  | 'bytedance:seedance@2.6-flash'
   | 'bytedance:seedream@4.5'
   | 'bytedance:seedream@5.0-flash'
   | 'bytedance:seedream@5.0-lite'
@@ -5278,6 +5411,7 @@ export type ModelAIR =
   | 'exactly:photo@journey'
   | 'exactly:photo@warm-light'
   | 'fishaudio:s2.1@pro'
+  | 'fishaudio:s3@pro'
   | 'google:3@2'
   | 'google:3@3'
   | 'google:4@1'
@@ -5286,7 +5420,6 @@ export type ModelAIR =
   | 'google:gemini-nano-banana@3'
   | 'google:gemini@3-flash'
   | 'google:gemini@3.1-flash-lite'
-  | 'google:gemini@3.1-flash-tts'
   | 'google:gemini@3.1-pro'
   | 'google:gemini@3.5-flash'
   | 'google:gemini@3.8-flash-tts'
@@ -5314,6 +5447,7 @@ export type ModelAIR =
   | 'ideogram:4.5@0'
   | 'ideogram:4.5@precise-edit'
   | 'ideogram:4.6@0'
+  | 'ideogram:4.6@layerize'
   | 'ideogram:4.6@precise-edit'
   | 'ideogram:4@0'
   | 'ideogram:4@1'
@@ -5327,8 +5461,6 @@ export type ModelAIR =
   | 'ideogram:object-remover@0'
   | 'ideogram:remove-background@0'
   | 'ideogram:vector@1.0'
-  | 'inworld:tts@1.5-max'
-  | 'inworld:tts@1.5-mini'
   | 'inworld:tts@2'
   | 'klingai:6@0'
   | 'klingai:6@1'
@@ -5347,6 +5479,7 @@ export type ModelAIR =
   | 'klingai:kling-video@3.0-turbo'
   | 'klingai:kling-video@4.0'
   | 'klingai:kling-video@4.0-flash'
+  | 'klingai:kling-video@4.5-preview'
   | 'klingai:kling-video@o3-4k'
   | 'klingai:kling-video@o3-pro'
   | 'klingai:kling-video@o3-standard'
@@ -5361,9 +5494,11 @@ export type ModelAIR =
   | 'lightricks:ltx@2'
   | 'lightricks:ltx@2.3'
   | 'lightricks:ltx@2.3-fast'
+  | 'lightricks:ltx@2.3-pro'
   | 'lightricks:ltx@2.5-fast'
   | 'lightricks:ltx@2.5-pro'
   | 'lightricks:ltx@compositing'
+  | 'lightricks:ltx@reframe'
   | 'lightricks:ltx@shot-edit'
   | 'luma:ray@3.2'
   | 'luma:uni@1'
@@ -5371,7 +5506,10 @@ export type ModelAIR =
   | 'meshy:meshy@6'
   | 'meshy:meshy@7.5'
   | 'meta:muse@image'
+  | 'meta:muse@image-2'
+  | 'meta:muse@video-2'
   | 'meta:sam@3d'
+  | 'microsoft:mai-transcribe@2.5'
   | 'microsoft:trellis-2@4b'
   | 'minimax:1@1'
   | 'minimax:2@1'
@@ -5390,6 +5528,7 @@ export type ModelAIR =
   | 'minimax:m3@0'
   | 'minimax:music@2.6'
   | 'minimax:music@cover'
+  | 'minimax:speech@02'
   | 'minimax:speech@2.8'
   | 'mirelo:1@1'
   | 'openai:gpt-image@2'
@@ -5397,8 +5536,6 @@ export type ModelAIR =
   | 'openai:gpt-image@2.5-sunburst'
   | 'openai:gpt-image@2.6-flare'
   | 'openai:gpt-image@2.6-sunburst'
-  | 'openai:gpt@5-mini'
-  | 'openai:gpt@5-nano'
   | 'openai:gpt@5.4'
   | 'openai:gpt@5.4-mini'
   | 'openai:gpt@5.4-nano'
@@ -5416,8 +5553,10 @@ export type ModelAIR =
   | 'pixverse:lipsync@1'
   | 'pixverse:modify@0'
   | 'pixverse:pixverse@6-max'
+  | 'pixverse:pixverse@7'
   | 'prunaai:1@1'
   | 'prunaai:2@1'
+  | 'prunaai:p-image@2'
   | 'prunaai:p-image@ideogram'
   | 'prunaai:p-image@try-on'
   | 'prunaai:p-image@upscale'
@@ -5528,7 +5667,6 @@ export type ModelAIR =
   | 'runware:controlnet-preprocess@shuffle'
   | 'runware:controlnet-preprocess@softedge'
   | 'runware:controlnet-preprocess@tile'
-  | 'runware:dia2@2b'
   | 'runware:ffmpeg@0'
   | 'runware:flux-1-dev@style-lora-training'
   | 'runware:flux-2-klein-4b@style-lora-training'
@@ -5556,8 +5694,16 @@ export type ModelAIR =
   | 'sync:react-1@1'
   | 'tencent:hunyuan-3d@3.1-pro'
   | 'tencent:hunyuan-3d@3.1-rapid'
+  | 'tencent:hunyuan-3d@3.6'
+  | 'topazlabs:aion@1'
+  | 'topazlabs:apollo-fast@2'
+  | 'topazlabs:apollo@8'
+  | 'topazlabs:chronos-fast@3'
+  | 'topazlabs:chronos@2'
+  | 'topazlabs:face-recovery@3'
   | 'topazlabs:proteus@4'
   | 'topazlabs:starlight-precise@2.5'
+  | 'topazlabs:starlight@2.7'
   | 'topazlabs:wonder@3.5'
   | 'topazlabs:wonder@4'
   | 'tripo:v3.1@0'
