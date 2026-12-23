@@ -48,6 +48,7 @@ export const parseSseLine = (line: string): TextStreamChunk | null => {
     finishReason: json.finishReason ?? null,
     usage: json.usage ?? undefined,
     cost: json.cost ?? undefined,
+    listCost: json.listCost ?? undefined,
     resultIndex: json.resultIndex ?? undefined,
     taskUUID: json.taskUUID,
   }
@@ -276,6 +277,7 @@ export const createTextStream = (
       let finishReason: string | null = null
       let usage: TextStreamChunk['usage'] | undefined
       let cost: number | undefined
+      let listCost: number | undefined
       let taskUUID = ''
 
       for (const chunk of chunks) {
@@ -284,6 +286,7 @@ export const createTextStream = (
         if (chunk.finishReason) { finishReason = chunk.finishReason }
         if (chunk.usage) { usage = chunk.usage }
         if (chunk.cost !== undefined) { cost = chunk.cost }
+        if (chunk.listCost !== undefined) { listCost = chunk.listCost }
         if (chunk.taskUUID) { taskUUID = chunk.taskUUID }
       }
 
@@ -293,6 +296,7 @@ export const createTextStream = (
         finishReason,
         usage,
         cost,
+        listCost,
         taskUUID,
       }
     })()

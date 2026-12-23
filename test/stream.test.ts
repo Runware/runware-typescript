@@ -42,6 +42,15 @@ describe('parseSseLine', () => {
       totalTokens: 15,
     })
     expect(chunk!.cost).toBe(0.001)
+    expect(chunk!.listCost).toBeUndefined()
+  })
+
+  it('parses the list cost of a discounted request', () => {
+    const line = 'data: {"taskUUID":"abc-123","taskType":"textInference","delta":{},"finishReason":"stop","cost":0.00075,"listCost":0.001}'
+    const chunk = parseSseLine(line)
+
+    expect(chunk!.cost).toBe(0.00075)
+    expect(chunk!.listCost).toBe(0.001)
   })
 
   it('parses a multi-result chunk with resultIndex', () => {

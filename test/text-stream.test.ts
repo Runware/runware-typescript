@@ -94,7 +94,19 @@ describe('createTextStream', () => {
     expect(result.finishReason).toBe('stop')
     expect(result.usage).toEqual({ promptTokens: 3, completionTokens: 1, totalTokens: 4 })
     expect(result.cost).toBe(0.001)
+    expect(result.listCost).toBeUndefined()
     expect(result.taskUUID).toBe('t1')
+  })
+
+  it('result() returns the list cost of a discounted request', async () => {
+    const fetch = mockFetch([
+      'data: {"delta":{"text":"x"},"taskUUID":"t1"}\n', 'data: {"finishReason":"stop","cost":0.00075,"listCost":0.001,"taskUUID":"t1"}\n', 'data: [DONE]\n',
+    ])
+
+    const result = await createTextStream(tasks, baseConfig(fetch)).result()
+
+    expect(result.cost).toBe(0.00075)
+    expect(result.listCost).toBe(0.001)
   })
 
   it('reasoningStream yields reasoning deltas separately from text', async () => {
