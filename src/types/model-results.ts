@@ -1,5 +1,5 @@
 /**
- * AUTO-GENERATED from schema-map@20261222162747 — do not edit manually.
+ * AUTO-GENERATED from schema-map@20261223155217 — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
 import type { ModelAIR } from './task-map.js'
@@ -12,8 +12,10 @@ export type AlibabaHappyhorse10Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -36,8 +38,10 @@ export type AlibabaHappyhorse11Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -53,6 +57,42 @@ export type AlibabaHappyhorse11Result = {
 }
 
 /**
+ * Result of `alibaba:happyoyster@1.5-adventure`.
+ */
+export type AlibabaHappyoyster15AdventureResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'worldInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** UUID of the session recording. */
+  videoUUID?: string
+  /** URL of the session recording. Returned once the session ends. */
+  videoURL?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+  /** Generated output artifacts. */
+  outputs?: {
+  /** Access data for the live session. The client passes it to the `@happy-oyster/js-sdk` package, which plays the video and sends the controls. Read it with `getResponse` while the task is processing, since the webhook only brings the final result. */
+  session?: {
+  /** Host that the client connects to. */
+  APIHost: string
+  /** Date and time by which the client must open the session. */
+  expiresAt: string
+  /** Single-use pass that opens the session. */
+  ticket: string
+  /** Temporary credential for the client. */
+  token: string
+}
+  /** ID of the generated world. Provide it as `inputs.worldId` to open a session in it. */
+  worldId?: string
+}
+}
+
+/**
  * Result of `alibaba:happywan@0`.
  */
 export type AlibabaHappywanResult = {
@@ -60,8 +100,10 @@ export type AlibabaHappywanResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -82,8 +124,10 @@ export type AlibabaHappywanPrimeResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -104,8 +148,10 @@ export type AlibabaQwenAudio31TtsPlusResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -124,8 +170,10 @@ export type AlibabaQwenImageEdit2511Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -148,8 +196,10 @@ export type AlibabaQwenImage20Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -170,8 +220,10 @@ export type AlibabaQwenImage20ProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -192,8 +244,10 @@ export type AlibabaQwenImage21ProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -216,8 +270,10 @@ export type AlibabaQwenImage21TurboResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -240,8 +296,10 @@ export type AlibabaQwenImage2512Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -264,8 +322,10 @@ export type AlibabaQwenImage30Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -288,8 +348,10 @@ export type AlibabaQwenImage30ProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -312,8 +374,10 @@ export type AlibabaQwenImageLayeredResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -336,8 +400,10 @@ export type AlibabaQwen3Tts17bBaseResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -356,8 +422,10 @@ export type AlibabaQwen3Tts17bCustomvoiceResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -376,8 +444,10 @@ export type AlibabaQwen3Tts17bVoicedesignResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -396,8 +466,10 @@ export type AlibabaWan26Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -420,8 +492,10 @@ export type AlibabaWan26FlashResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -444,8 +518,10 @@ export type AlibabaWan26ImageResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -466,8 +542,10 @@ export type AlibabaWan27Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -490,8 +568,10 @@ export type AlibabaWan27ImageResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -514,8 +594,10 @@ export type AlibabaWan27ImageProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -538,8 +620,10 @@ export type AlibabaWan30Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -562,8 +646,10 @@ export type AlibabaWan30PrimeResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -586,8 +672,10 @@ export type AnthropicClaudeFable5Result = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -643,8 +731,10 @@ export type AnthropicClaudeHaiku45Result = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -698,8 +788,10 @@ export type AnthropicClaudeOpus47Result = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -753,8 +845,10 @@ export type AnthropicClaudeOpus48Result = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -808,8 +902,10 @@ export type AnthropicClaudeSonnet46Result = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -863,8 +959,10 @@ export type BaiduErnieImageResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -887,8 +985,10 @@ export type BaiduErnieImageTurboResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -911,8 +1011,10 @@ export type BflFlux1FillProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -935,8 +1037,10 @@ export type BflFlux1ExpandProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -957,8 +1061,10 @@ export type BflFlux11ProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -981,8 +1087,10 @@ export type BflFlux11ProUltraResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1005,8 +1113,10 @@ export type BflFlux1KontextProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1029,8 +1139,10 @@ export type BflFlux1KontextMaxResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1053,8 +1165,10 @@ export type BflFlux2ProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1077,8 +1191,10 @@ export type BflFlux2FlexResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1101,8 +1217,10 @@ export type BflFlux2MaxResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1125,8 +1243,10 @@ export type BflFlux3ImageResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1147,8 +1267,10 @@ export type BflFlux3ImageKleinResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1171,8 +1293,10 @@ export type BflFlux3ImageKleinBaseResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1195,8 +1319,10 @@ export type BflFlux3VideoResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -1222,8 +1348,10 @@ export type BflFlux31ImageResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1244,8 +1372,10 @@ export type BflFlux31VideoResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -1266,8 +1396,10 @@ export type BflFluxEraseResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1288,8 +1420,10 @@ export type BflFluxOutpaintingResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1310,8 +1444,10 @@ export type BflFluxVideoEditFastResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -1332,8 +1468,10 @@ export type BflFlux3UpscalerResult = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -1352,8 +1490,10 @@ export type BflFluxVirtualTryOnResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1376,8 +1516,10 @@ export type BooguImage01EditResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1400,8 +1542,10 @@ export type BooguImage01EditTurboResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1424,8 +1568,10 @@ export type Bria32Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1448,8 +1594,10 @@ export type BriaImageReplaceBackgroundResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1472,8 +1620,10 @@ export type BriaRmbgV20Result = {
   taskType: 'removeBackground'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1494,8 +1644,10 @@ export type BriaFibo20Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1518,8 +1670,10 @@ export type BriaFiboLiteResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1542,8 +1696,10 @@ export type BriaFibo20EditResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1566,8 +1722,10 @@ export type BriaFiboEditToolsResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1588,8 +1746,10 @@ export type BriaVideoIncreaseResolutionResult = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -1608,8 +1768,10 @@ export type BriaVideoBackgroundRemovalResult = {
   taskType: 'removeBackground'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -1628,8 +1790,10 @@ export type BriaImageIncreaseResolutionResult = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1650,8 +1814,10 @@ export type BriaVideoEraserResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -1672,8 +1838,10 @@ export type BytedanceSeedance10ProResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -1696,8 +1864,10 @@ export type BytedanceSeedance10ProFastResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -1720,8 +1890,10 @@ export type BytedanceSeedream40Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -1744,8 +1916,10 @@ export type BytedanceOmnihuman1Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -1766,8 +1940,10 @@ export type BytedanceOmnihuman15Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -1790,8 +1966,10 @@ export type BytedanceVideoUpscalerResult = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -1810,8 +1988,10 @@ export type BytedanceSeedAudio10Result = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -1830,8 +2010,10 @@ export type BytedanceSeedAudio15Result = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -1871,8 +2053,10 @@ export type BytedanceSeed3d30Result = {
   taskType: '3dInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated output artifacts. */
   outputs: {
   /** Generated output files. */
@@ -1895,8 +2079,10 @@ export type BytedanceSeedance20Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -1917,8 +2103,10 @@ export type BytedanceSeedance20FastResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -1939,8 +2127,10 @@ export type BytedanceSeedance20MiniResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -1961,8 +2151,10 @@ export type BytedanceSeedance25Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -1990,8 +2182,10 @@ export type BytedanceSeedance25FlashResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -2014,8 +2208,10 @@ export type BytedanceSeedance26Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -2038,8 +2234,10 @@ export type BytedanceSeedance26FlashResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -2062,8 +2260,10 @@ export type BytedanceSeedream45Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -2086,8 +2286,10 @@ export type BytedanceSeedream50FlashResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -2131,8 +2333,10 @@ export type BytedanceSeedream50LiteResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -2153,8 +2357,10 @@ export type BytedanceSeedream50ProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -2198,8 +2404,10 @@ export type BytedanceSeedream55Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -2282,8 +2490,10 @@ export type BytedanceVideoEnhancementProResult = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -2302,8 +2512,10 @@ export type BytedanceVideoEnhancementStandardResult = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -2322,8 +2534,10 @@ export type StabilityaiStableDiffusionXlV10VaeFixResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -2346,8 +2560,10 @@ export type CreatifyAuroraV1Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -2368,8 +2584,10 @@ export type CreatifyAuroraV1FastResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -2390,8 +2608,10 @@ export type ExactlyIllustrativeTrainingResult = {
   taskType: 'training'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** AIR of the trained model produced by this run. Use it to run inference with the trained model. */
   air: string
   /** The trained model produced by the training run. */
@@ -2416,8 +2636,10 @@ export type ExactlyPhotoBrightPulseResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -2438,8 +2660,10 @@ export type ExactlyPhotoDistantRealityResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -2460,8 +2684,10 @@ export type ExactlyPhotoExtremeContrastResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -2482,8 +2708,10 @@ export type ExactlyPhotoGrainFilmLookResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -2504,8 +2732,10 @@ export type ExactlyPhotoJourneyResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -2526,8 +2756,10 @@ export type ExactlyPhotoWarmLightResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -2548,8 +2780,10 @@ export type FishAudioS21ProResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -2568,8 +2802,10 @@ export type FishAudioS3ProResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -2588,8 +2824,10 @@ export type GoogleVeo31Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -2612,8 +2850,10 @@ export type GoogleVeo31FastResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -2636,8 +2876,10 @@ export type GoogleNanoBananaResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -2658,8 +2900,10 @@ export type GoogleNanoBananaProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -2682,8 +2926,10 @@ export type GoogleNanoBanana2Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -2706,8 +2952,10 @@ export type GoogleGeminiNanoBanana3Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -2781,8 +3029,10 @@ export type GoogleGemini3FlashResult = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -2836,8 +3086,10 @@ export type GoogleGemini31FlashLiteResult = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -2891,8 +3143,10 @@ export type GoogleGemini31ProResult = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -2946,8 +3200,10 @@ export type GoogleGemini35FlashResult = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -3003,8 +3259,10 @@ export type GoogleGemini38FlashTtsResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -3062,8 +3320,10 @@ export type GoogleGeminiOmniFlash12Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -3128,8 +3388,10 @@ export type GoogleLyria3ClipResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -3153,8 +3415,10 @@ export type GoogleLyria3ProResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -3178,8 +3442,10 @@ export type GoogleNanoBanana2LiteResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3241,8 +3507,10 @@ export type GoogleNanoBanana21Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3304,8 +3572,10 @@ export type GoogleVeo31LiteResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -3328,8 +3598,10 @@ export type HeygenAvatarIvResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -3350,8 +3622,10 @@ export type HeygenAvatarVResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -3372,8 +3646,10 @@ export type HeygenAvatar6Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -3394,8 +3670,10 @@ export type HeygenAvatar6TurboResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -3416,8 +3694,10 @@ export type HeygenVideoAgentResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -3438,8 +3718,10 @@ export type HeygenVideoTranslate10Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -3460,8 +3742,10 @@ export type HeygenVideo10Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -3484,8 +3768,10 @@ export type HeygenVoice10Result = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -3509,8 +3795,10 @@ export type HeygenVoice10TurboResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -3534,8 +3822,10 @@ export type HeygenVoice10TurboFreeResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -3559,8 +3849,10 @@ export type Hyper3dRodinGen2Result = {
   taskType: '3dInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated output artifacts. */
   outputs: {
   /** Generated output files. */
@@ -3585,8 +3877,10 @@ export type Ideogram2aResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3607,8 +3901,10 @@ export type Ideogram2aRemixResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3629,8 +3925,10 @@ export type Ideogram20Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3651,8 +3949,10 @@ export type Ideogram20RemixResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3673,8 +3973,10 @@ export type Ideogram45Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3697,8 +3999,10 @@ export type Ideogram45PreciseEditResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3721,8 +4025,10 @@ export type Ideogram46Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3745,8 +4051,10 @@ export type Ideogram46LayerizeResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3796,8 +4104,10 @@ export type Ideogram46PreciseEditResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3820,8 +4130,10 @@ export type Ideogram40Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3844,8 +4156,10 @@ export type Ideogram30Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3868,8 +4182,10 @@ export type Ideogram30RemixResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3890,8 +4206,10 @@ export type Ideogram30EditResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3912,8 +4230,10 @@ export type Ideogram30ReframeResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3934,8 +4254,10 @@ export type Ideogram30ReplaceBackgroundResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3956,8 +4278,10 @@ export type Ideogram40qResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -3980,8 +4304,10 @@ export type Ideogram40RemixResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -4004,8 +4330,10 @@ export type IdeogramLayerizeTextResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -4062,8 +4390,10 @@ export type IdeogramObjectRemoverResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -4086,8 +4416,10 @@ export type IdeogramRemoveBackgroundResult = {
   taskType: 'removeBackground'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -4108,8 +4440,10 @@ export type IdeogramVector10Result = {
   taskType: 'vectorize'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -4128,8 +4462,10 @@ export type InworldTts2Result = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -4148,8 +4484,10 @@ export type Klingai25TurboStandardResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4170,8 +4508,10 @@ export type Klingai25TurboProResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4192,8 +4532,10 @@ export type KlingaiLipSyncResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4214,8 +4556,10 @@ export type KlingaiAvatar20ProResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4236,8 +4580,10 @@ export type KlingaiAvatar20StandardResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4258,8 +4604,10 @@ export type KlingaiImage30Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -4280,8 +4628,10 @@ export type KlingaiImage40Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -4302,8 +4652,10 @@ export type KlingaiImageO1Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -4324,8 +4676,10 @@ export type KlingaiImageO3Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -4346,8 +4700,10 @@ export type KlingaiVideo26ProResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4368,8 +4724,10 @@ export type KlingaiVideo26StandardResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4390,8 +4748,10 @@ export type KlingaiVideo304kResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4412,8 +4772,10 @@ export type KlingaiVideo30ProResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4434,8 +4796,10 @@ export type KlingaiVideo30StandardResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4456,8 +4820,10 @@ export type KlingaiVideo30TurboResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4478,8 +4844,10 @@ export type KlingaiVideo40Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4500,8 +4868,10 @@ export type KlingaiVideo40FlashResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4522,8 +4892,10 @@ export type KlingaiVideo45PreviewResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4549,8 +4921,10 @@ export type KlingaiVideo30Omni4kResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4571,8 +4945,10 @@ export type KlingaiVideo30OmniProResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4593,8 +4969,10 @@ export type KlingaiVideo30OmniStandardResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4615,8 +4993,10 @@ export type KlingaiVideoO1ProResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4637,8 +5017,10 @@ export type KlingaiVideoO1StandardResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4659,8 +5041,10 @@ export type Krea2LargeResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -4683,8 +5067,10 @@ export type Krea2MediumResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -4707,8 +5093,10 @@ export type Krea2MediumTurboResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -4731,8 +5119,10 @@ export type Krea2RawResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -4755,8 +5145,10 @@ export type Krea2TurboResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -4779,8 +5171,10 @@ export type Krea3Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -4803,8 +5197,10 @@ export type LightricksLtx2Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4825,8 +5221,10 @@ export type LightricksLtx23Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4849,8 +5247,10 @@ export type LightricksLtx23FastResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4873,8 +5273,10 @@ export type LightricksLtx23ProResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4895,8 +5297,10 @@ export type LightricksLtx25FastResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4917,8 +5321,10 @@ export type LightricksLtx25ProResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4939,8 +5345,10 @@ export type LightricksLtxCompositingResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4961,8 +5369,10 @@ export type LightricksLtxReframeResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -4983,8 +5393,10 @@ export type LightricksLtxShotEditResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -5005,8 +5417,10 @@ export type LumaRay32Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -5027,8 +5441,10 @@ export type LumaUni1Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -5049,8 +5465,10 @@ export type LumaUni1MaxResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -5071,8 +5489,10 @@ export type Meshy6Result = {
   taskType: '3dInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated output artifacts. */
   outputs: {
   /** Generated output files. */
@@ -5095,8 +5515,10 @@ export type Meshy75Result = {
   taskType: '3dInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated output artifacts. */
   outputs: {
   /** Generated output files. */
@@ -5119,8 +5541,10 @@ export type MetaMuseImageResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -5141,8 +5565,10 @@ export type MetaMuseImage2Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -5163,8 +5589,10 @@ export type MetaMuseVideo2Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -5185,8 +5613,10 @@ export type MetaSam3dObjectsResult = {
   taskType: '3dInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated output artifacts. */
   outputs: {
   /** Generated output files. */
@@ -5211,8 +5641,10 @@ export type MicrosoftMaiTranscribe25Result = {
   taskType: 'caption'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Text generated from the input. */
   text: string
   /** Transcript in segments. Present when `settings.timestamps` is `segment` or `word`, or when `settings.diarization` is on. */
@@ -5250,8 +5682,10 @@ export type MicrosoftTrellis2Result = {
   taskType: '3dInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated output artifacts. */
   outputs: {
   /** Generated output files. */
@@ -5276,8 +5710,10 @@ export type Minimax01Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -5298,8 +5734,10 @@ export type Minimax01DirectorResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -5320,8 +5758,10 @@ export type Minimax01LiveResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -5342,8 +5782,10 @@ export type MinimaxHailuo02Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -5364,8 +5806,10 @@ export type MinimaxHailuo23Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -5386,8 +5830,10 @@ export type MinimaxHailuo23FastResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -5408,8 +5854,10 @@ export type MinimaxH3Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -5432,8 +5880,10 @@ export type MinimaxH3FastResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -5456,8 +5906,10 @@ export type MinimaxH3HighspeedResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -5480,8 +5932,10 @@ export type MinimaxH3ImageResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -5541,8 +5995,10 @@ export type MinimaxH3ImageHighspeedResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -5602,8 +6058,10 @@ export type MinimaxH3LiteResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -5626,8 +6084,10 @@ export type MinimaxH3MaxResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -5650,8 +6110,10 @@ export type MinimaxH3MaxTurboResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -5674,8 +6136,10 @@ export type MinimaxM3Result = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -5731,8 +6195,10 @@ export type MinimaxMusic26Result = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -5753,8 +6219,10 @@ export type MinimaxMusicCoverResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -5775,8 +6243,10 @@ export type MinimaxSpeech02Result = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -5795,8 +6265,10 @@ export type MinimaxSpeech28Result = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -5815,8 +6287,10 @@ export type MireloSfx15Result = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -5837,8 +6311,10 @@ export type OpenaiGptImage2Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -5859,8 +6335,10 @@ export type OpenaiGptImage25FlareResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -5920,8 +6398,10 @@ export type OpenaiGptImage25SunburstResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -5981,8 +6461,10 @@ export type OpenaiGptImage26FlareResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -6042,8 +6524,10 @@ export type OpenaiGptImage26SunburstResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -6103,8 +6587,10 @@ export type OpenaiGpt54Result = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -6158,8 +6644,10 @@ export type OpenaiGpt54MiniResult = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -6213,8 +6701,10 @@ export type OpenaiGpt54NanoResult = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -6268,8 +6758,10 @@ export type OpenaiGpt54ProResult = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -6323,8 +6815,10 @@ export type OpenaiGpt55Result = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -6378,8 +6872,10 @@ export type PicsartImageVectorizerResult = {
   taskType: 'vectorize'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -6398,8 +6894,10 @@ export type PixverseV35Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6422,8 +6920,10 @@ export type PixverseV4Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6446,8 +6946,10 @@ export type PixverseV45Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6470,8 +6972,10 @@ export type PixverseV5Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6494,8 +6998,10 @@ export type PixverseV5FastResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6518,8 +7024,10 @@ export type PixverseV55Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6542,8 +7050,10 @@ export type PixverseV56Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6566,8 +7076,10 @@ export type PixverseV6Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6590,8 +7102,10 @@ export type PixverseLipsyncResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6612,8 +7126,10 @@ export type PixverseModifyResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6636,8 +7152,10 @@ export type PixverseV6MaxResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6660,8 +7178,10 @@ export type PixverseV7Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6682,8 +7202,10 @@ export type PrunaaiPImageResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -6704,8 +7226,10 @@ export type PrunaaiPImageEditResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -6726,8 +7250,10 @@ export type PrunaaiPImage2Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -6750,8 +7276,10 @@ export type PrunaaiPImageIdeogramResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -6774,8 +7302,10 @@ export type PrunaaiPImageTryOnResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -6798,8 +7328,10 @@ export type PrunaaiPImageUpscaleResult = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -6820,8 +7352,10 @@ export type PrunaaiPVideoResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6844,8 +7378,10 @@ export type PrunaaiPVideo2Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6868,8 +7404,10 @@ export type PrunaaiPVideo2ProResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6892,8 +7430,10 @@ export type PrunaaiPVideo2ProAvatarResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6916,8 +7456,10 @@ export type PrunaaiPVideo2ProLipsyncResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6940,8 +7482,10 @@ export type PrunaaiPVideo2ProReplaceResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6962,8 +7506,10 @@ export type PrunaaiPVideoAnimateResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -6986,8 +7532,10 @@ export type PrunaaiPVideoAvatarResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -7010,8 +7558,10 @@ export type PrunaaiPVideoEditResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -7034,8 +7584,10 @@ export type PrunaaiPVideoReplaceResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -7058,8 +7610,10 @@ export type PrunaaiPVideoUpscaleResult = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -7078,8 +7632,10 @@ export type RecraftVectorizeResult = {
   taskType: 'vectorize'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7098,8 +7654,10 @@ export type RecraftRemoveBackgroundResult = {
   taskType: 'removeBackground'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7120,8 +7678,10 @@ export type RecraftV4ProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7142,8 +7702,10 @@ export type RecraftV4ProVectorResult = {
   taskType: 'vectorize'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7162,8 +7724,10 @@ export type RecraftV41ProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7184,8 +7748,10 @@ export type RecraftV41UtilityProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7206,8 +7772,10 @@ export type RecraftV41UtilityResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7228,8 +7796,10 @@ export type RecraftV41Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7250,8 +7820,10 @@ export type RecraftV41FlashResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7272,8 +7844,10 @@ export type RecraftV4Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7294,8 +7868,10 @@ export type RecraftV4StylesResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7321,8 +7897,10 @@ export type RecraftV4StylesProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7348,8 +7926,10 @@ export type RecraftV4StylesProVectorResult = {
   taskType: 'vectorize'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7373,8 +7953,10 @@ export type RecraftV4StylesVectorResult = {
   taskType: 'vectorize'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7398,8 +7980,10 @@ export type RecraftV4VectorResult = {
   taskType: 'vectorize'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7418,8 +8002,10 @@ export type RundiffusionJuggernautLightningFluxResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7442,8 +8028,10 @@ export type RundiffusionJuggernautBaseFluxResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7466,8 +8054,10 @@ export type RundiffusionJuggernautProFluxResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7490,8 +8080,10 @@ export type RundiffusionJuggernautZResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7514,8 +8106,10 @@ export type RundiffusionJuggernautZFastResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7538,8 +8132,10 @@ export type BflFlux1SchnellResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7562,8 +8158,10 @@ export type BflFlux1DevResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7586,8 +8184,10 @@ export type BflFlux1FillDevResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7610,8 +8210,10 @@ export type BflFlux1KontextDevResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7634,8 +8236,10 @@ export type KreaFlux1KreaDevResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7658,8 +8262,10 @@ export type AlibabaQwenImageResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7682,8 +8288,10 @@ export type AlibabaQwenImageEditResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7706,8 +8314,10 @@ export type AlibabaQwenImageEditPlusResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7730,8 +8340,10 @@ export type RembgV14Result = {
   taskType: 'removeBackground'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7752,8 +8364,10 @@ export type Flux1DevSrpoResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7776,8 +8390,10 @@ export type BirefnetV1BaseResult = {
   taskType: 'removeBackground'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7798,8 +8414,10 @@ export type BirefnetPortraitResult = {
   taskType: 'removeBackground'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7820,8 +8438,10 @@ export type BirefnetV1BaseCodResult = {
   taskType: 'removeBackground'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7842,8 +8462,10 @@ export type BirefnetDisResult = {
   taskType: 'removeBackground'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7864,8 +8486,10 @@ export type BirefnetGeneralResult = {
   taskType: 'removeBackground'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7886,8 +8510,10 @@ export type BirefnetGeneralResolution512x512Fp16Result = {
   taskType: 'removeBackground'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7908,8 +8534,10 @@ export type BirefnetHrsodDhuResult = {
   taskType: 'removeBackground'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7930,8 +8558,10 @@ export type BirefnetMassiveTrDis5kTrTesResult = {
   taskType: 'removeBackground'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7952,8 +8582,10 @@ export type BirefnetMattingResult = {
   taskType: 'removeBackground'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -7974,8 +8606,10 @@ export type MetaLlava16Mistral7bResult = {
   taskType: 'caption'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Text generated from the input. */
   text: string
 }
@@ -7988,8 +8622,10 @@ export type OpenaiClipVitL14Result = {
   taskType: 'caption'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Text generated from the input. */
   text: string
 }
@@ -8002,8 +8638,10 @@ export type AlibabaQwen25Vl3bInstructResult = {
   taskType: 'caption'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Text generated from the input. */
   text: string
 }
@@ -8016,8 +8654,10 @@ export type AlibabaQwen25Vl7bInstructResult = {
   taskType: 'caption'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Text generated from the input. */
   text: string
 }
@@ -8030,8 +8670,10 @@ export type Qwen25Vl7bAgeDetectorResult = {
   taskType: 'caption'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Machine-readable age classification data. */
   structuredData: {
   /** Predicted age range of the subject (e.g. `13-20`). */
@@ -8049,8 +8691,10 @@ export type VitAgeClassifierResult = {
   taskType: 'caption'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Machine-readable age classification data. */
   structuredData: {
   /** Predicted age range of the subject (e.g. `13-20`). */
@@ -8068,8 +8712,10 @@ export type OpenAgeDetectionResult = {
   taskType: 'caption'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Machine-readable age classification data. */
   structuredData: {
   /** Predicted age range of the subject (e.g. `13-20`). */
@@ -8087,8 +8733,10 @@ export type AlibabaWan25PreviewResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -8111,8 +8759,10 @@ export type AlibabaWan25PreviewImageResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -8133,8 +8783,10 @@ export type ObjectEraserResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -8157,8 +8809,10 @@ export type Yolov8nFaceResult = {
   taskType: 'imageMasking'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output mask image. */
   maskImageUUID: string
   /** URL of the output mask image. */
@@ -8190,8 +8844,10 @@ export type MediapipeEyesLipsMeshResult = {
   taskType: 'imageMasking'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output mask image. */
   maskImageUUID: string
   /** URL of the output mask image. */
@@ -8223,8 +8879,10 @@ export type MediapipeNoseEyesMeshResult = {
   taskType: 'imageMasking'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output mask image. */
   maskImageUUID: string
   /** URL of the output mask image. */
@@ -8256,8 +8914,10 @@ export type MediapipeNoseLipsMeshResult = {
   taskType: 'imageMasking'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output mask image. */
   maskImageUUID: string
   /** URL of the output mask image. */
@@ -8289,8 +8949,10 @@ export type MediapipeNoseMeshResult = {
   taskType: 'imageMasking'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output mask image. */
   maskImageUUID: string
   /** URL of the output mask image. */
@@ -8322,8 +8984,10 @@ export type MediapipeLipsMeshResult = {
   taskType: 'imageMasking'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output mask image. */
   maskImageUUID: string
   /** URL of the output mask image. */
@@ -8355,8 +9019,10 @@ export type MediapipeEyesMeshResult = {
   taskType: 'imageMasking'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output mask image. */
   maskImageUUID: string
   /** URL of the output mask image. */
@@ -8388,8 +9054,10 @@ export type Yolov8sFaceResult = {
   taskType: 'imageMasking'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output mask image. */
   maskImageUUID: string
   /** URL of the output mask image. */
@@ -8421,8 +9089,10 @@ export type Yolov8nHandResult = {
   taskType: 'imageMasking'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output mask image. */
   maskImageUUID: string
   /** URL of the output mask image. */
@@ -8454,8 +9124,10 @@ export type Yolov8nPersonSegResult = {
   taskType: 'imageMasking'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output mask image. */
   maskImageUUID: string
   /** URL of the output mask image. */
@@ -8487,8 +9159,10 @@ export type Yolov8sPersonSegResult = {
   taskType: 'imageMasking'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output mask image. */
   maskImageUUID: string
   /** URL of the output mask image. */
@@ -8520,8 +9194,10 @@ export type MediapipeFaceFullResult = {
   taskType: 'imageMasking'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output mask image. */
   maskImageUUID: string
   /** URL of the output mask image. */
@@ -8553,8 +9229,10 @@ export type MediapipeFaceShortResult = {
   taskType: 'imageMasking'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output mask image. */
   maskImageUUID: string
   /** URL of the output mask image. */
@@ -8586,8 +9264,10 @@ export type MediapipeFaceMeshResult = {
   taskType: 'imageMasking'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output mask image. */
   maskImageUUID: string
   /** URL of the output mask image. */
@@ -8619,8 +9299,10 @@ export type MediapipeFaceMeshEyesOnlyResult = {
   taskType: 'imageMasking'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output mask image. */
   maskImageUUID: string
   /** URL of the output mask image. */
@@ -8652,8 +9334,10 @@ export type BflFlux2DevResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -8676,8 +9360,10 @@ export type BflFlux2Klein9bResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -8700,8 +9386,10 @@ export type BflFlux2Klein9bBaseResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -8724,8 +9412,10 @@ export type BflFlux2Klein4bResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -8748,8 +9438,10 @@ export type BflFlux2Klein4bBaseResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -8772,8 +9464,10 @@ export type BflFlux2Klein9bKvResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -8796,8 +9490,10 @@ export type StabilityaiStableDiffusion3Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -8820,8 +9516,10 @@ export type ClarityResult = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -8842,8 +9540,10 @@ export type CcsrResult = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -8864,8 +9564,10 @@ export type StableDiffusionLatentUpscalerResult = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -8886,8 +9588,10 @@ export type SwinirResult = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -8908,8 +9612,10 @@ export type RealEsrganResult = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -8930,8 +9636,10 @@ export type HidreamI1FullResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -8954,8 +9662,10 @@ export type HidreamI1DevResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -8978,8 +9688,10 @@ export type HidreamI1FastResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -9002,8 +9714,10 @@ export type AceStepV15BaseResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -9024,8 +9738,10 @@ export type AceStepV15TurboResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -9046,8 +9762,10 @@ export type AceStepV15XlBaseResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -9068,8 +9786,10 @@ export type AceStepV15XlSftResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -9090,8 +9810,10 @@ export type AceStepV15XlTurboResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -9112,8 +9834,10 @@ export type ControlnetPreprocessCannyResult = {
   taskType: 'controlNetPreprocess'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output guide image. */
   guideImageUUID: string
   /** URL of the output guide image. */
@@ -9134,8 +9858,10 @@ export type ControlnetPreprocessDepthResult = {
   taskType: 'controlNetPreprocess'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output guide image. */
   guideImageUUID: string
   /** URL of the output guide image. */
@@ -9156,8 +9882,10 @@ export type ControlnetPreprocessLineartResult = {
   taskType: 'controlNetPreprocess'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output guide image. */
   guideImageUUID: string
   /** URL of the output guide image. */
@@ -9178,8 +9906,10 @@ export type ControlnetPreprocessLineartAnimeResult = {
   taskType: 'controlNetPreprocess'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output guide image. */
   guideImageUUID: string
   /** URL of the output guide image. */
@@ -9200,8 +9930,10 @@ export type ControlnetPreprocessMlsdResult = {
   taskType: 'controlNetPreprocess'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output guide image. */
   guideImageUUID: string
   /** URL of the output guide image. */
@@ -9222,8 +9954,10 @@ export type ControlnetPreprocessNormalbaeResult = {
   taskType: 'controlNetPreprocess'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output guide image. */
   guideImageUUID: string
   /** URL of the output guide image. */
@@ -9244,8 +9978,10 @@ export type ControlnetPreprocessOpenposeResult = {
   taskType: 'controlNetPreprocess'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output guide image. */
   guideImageUUID: string
   /** URL of the output guide image. */
@@ -9266,8 +10002,10 @@ export type ControlnetPreprocessScribbleResult = {
   taskType: 'controlNetPreprocess'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output guide image. */
   guideImageUUID: string
   /** URL of the output guide image. */
@@ -9288,8 +10026,10 @@ export type ControlnetPreprocessSegResult = {
   taskType: 'controlNetPreprocess'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output guide image. */
   guideImageUUID: string
   /** URL of the output guide image. */
@@ -9310,8 +10050,10 @@ export type ControlnetPreprocessShuffleResult = {
   taskType: 'controlNetPreprocess'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output guide image. */
   guideImageUUID: string
   /** URL of the output guide image. */
@@ -9332,8 +10074,10 @@ export type ControlnetPreprocessSoftedgeResult = {
   taskType: 'controlNetPreprocess'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output guide image. */
   guideImageUUID: string
   /** URL of the output guide image. */
@@ -9354,8 +10098,10 @@ export type ControlnetPreprocessTileResult = {
   taskType: 'controlNetPreprocess'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output guide image. */
   guideImageUUID: string
   /** URL of the output guide image. */
@@ -9376,8 +10122,10 @@ export type FfmpegResult = {
   taskType: 'tools'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated output artifacts. */
   outputs: {
   /** Generated output files. */
@@ -9400,8 +10148,10 @@ export type RunwareFlux1DevStyleLoraTrainingResult = {
   taskType: 'training'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** AIR of the trained model produced by this run. Use it to run inference with the trained model. */
   air: string
   /** The trained model produced by the training run. */
@@ -9426,8 +10176,10 @@ export type RunwareFlux2Klein4bStyleLoraTrainingResult = {
   taskType: 'training'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** AIR of the trained model produced by this run. Use it to run inference with the trained model. */
   air: string
   /** The trained model produced by the training run. */
@@ -9452,8 +10204,10 @@ export type RunwareFlux2Klein9bStyleLoraTrainingResult = {
   taskType: 'training'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** AIR of the trained model produced by this run. Use it to run inference with the trained model. */
   air: string
   /** The trained model produced by the training run. */
@@ -9478,8 +10232,10 @@ export type Kandinsky50ImageLiteResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -9502,8 +10258,10 @@ export type Llama318bPromptEnhancerResult = {
   taskType: 'promptEnhance'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Enhanced prompt text. */
   text: string
 }
@@ -9516,8 +10274,10 @@ export type RunwareQwenImageStyleLoraTrainingResult = {
   taskType: 'training'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** AIR of the trained model produced by this run. Use it to run inference with the trained model. */
   air: string
   /** The trained model produced by the training run. */
@@ -9542,8 +10302,10 @@ export type TwinflowZImageTurboResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -9566,8 +10328,10 @@ export type AlibabaZImageResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -9590,8 +10354,10 @@ export type RunwareZImageStyleLoraTrainingResult = {
   taskType: 'training'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** AIR of the trained model produced by this run. Use it to run inference with the trained model. */
   air: string
   /** The trained model produced by the training run. */
@@ -9616,8 +10382,10 @@ export type AlibabaZImageTurboResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -9640,8 +10408,10 @@ export type RunwayGen4TurboResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -9664,8 +10434,10 @@ export type RunwayGen45Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -9688,8 +10460,10 @@ export type RunwayGen4ImageResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -9710,8 +10484,10 @@ export type RunwayGen4ImageTurboResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -9732,8 +10508,10 @@ export type RunwayAleph20Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -9754,8 +10532,10 @@ export type SkyworkSkyreelsV4Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -9776,8 +10556,10 @@ export type SourcefulRiverflow20FastResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -9798,8 +10580,10 @@ export type SourcefulRiverflow20ProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -9820,8 +10604,10 @@ export type SourcefulRiverflow25FastResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -9842,8 +10628,10 @@ export type SourcefulRiverflow25ProResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -9864,8 +10652,10 @@ export type Sync3Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -9886,8 +10676,10 @@ export type SyncLipsync2ProResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -9908,8 +10700,10 @@ export type SyncLipsync2Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -9930,8 +10724,10 @@ export type SyncReact1Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -9952,8 +10748,10 @@ export type TencentHunyuan3d31ProResult = {
   taskType: '3dInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated output artifacts. */
   outputs: {
   /** Generated output files. */
@@ -9976,8 +10774,10 @@ export type TencentHunyuan3d31RapidResult = {
   taskType: '3dInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated output artifacts. */
   outputs: {
   /** Generated output files. */
@@ -10000,8 +10800,10 @@ export type TencentHunyuan3d36Result = {
   taskType: '3dInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated output artifacts. */
   outputs: {
   /** Generated output files. */
@@ -10024,8 +10826,10 @@ export type TopazlabsAion1Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10046,8 +10850,10 @@ export type TopazlabsApolloFast2Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10068,8 +10874,10 @@ export type TopazlabsApollo8Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10090,8 +10898,10 @@ export type TopazlabsChronosFast3Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10112,8 +10922,10 @@ export type TopazlabsChronos2Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10134,8 +10946,10 @@ export type TopazlabsFaceRecovery3Result = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -10156,8 +10970,10 @@ export type TopazlabsProteus4Result = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10176,8 +10992,10 @@ export type TopazlabsStarlightPrecise25Result = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10196,8 +11014,10 @@ export type TopazlabsStarlight27Result = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10216,8 +11036,10 @@ export type TopazlabsWonder35Result = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -10238,8 +11060,10 @@ export type TopazlabsWonder4Result = {
   taskType: 'upscale'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -10260,8 +11084,10 @@ export type TripoV31Result = {
   taskType: '3dInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated output artifacts. */
   outputs: {
   /** Generated output files. */
@@ -10286,8 +11112,10 @@ export type TripoV35Result = {
   taskType: '3dInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated output artifacts. */
   outputs: {
   /** Generated output files. */
@@ -10312,8 +11140,10 @@ export type VeedFabric10HostedResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10336,8 +11166,10 @@ export type ViduQ1ClassicResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10360,8 +11192,10 @@ export type ViduQ1Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10384,8 +11218,10 @@ export type Vidu20Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10408,8 +11244,10 @@ export type ViduQ2ProResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10432,8 +11270,10 @@ export type ViduQ2TurboResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10456,8 +11296,10 @@ export type ViduQ3Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10480,8 +11322,10 @@ export type ViduQ3TurboResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10504,8 +11348,10 @@ export type ViduQ1ImageResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -10526,8 +11372,10 @@ export type XaiGrokImagineImageResult = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -10548,8 +11396,10 @@ export type XaiGrokImagineImage20Result = {
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output image. */
   imageUUID: string
   /** URL of the output image. */
@@ -10570,8 +11420,10 @@ export type XaiGrokImagineVideoResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10592,8 +11444,10 @@ export type XaiGrokImagineVideo15Result = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10614,8 +11468,10 @@ export type XaiGrokImagineVideo15LiteResult = {
   taskType: 'videoInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output video. */
   videoUUID: string
   /** URL of the output video. */
@@ -10636,8 +11492,10 @@ export type XaiGrok43Result = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -10691,8 +11549,10 @@ export type XaiTtsResult = {
   taskType: 'audioInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** UUID of the output audio. */
   audioUUID: string
   /** URL of the output audio. */
@@ -10711,8 +11571,10 @@ export type ZaiGlm51Result = {
   taskType: 'textInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
   taskUUID: string
-  /** Task cost in USD. Present when `includeCost` is set to `true` in the request. */
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
   cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
   /** Generated text content. */
   text: string
   /** The reason why the model stopped generating tokens. */
@@ -10765,6 +11627,7 @@ export type ZaiGlm51Result = {
 export type ModelResultMap = {
   'alibaba:happyhorse@1.0': AlibabaHappyhorse10Result
   'alibaba:happyhorse@1.1': AlibabaHappyhorse11Result
+  'alibaba:happyoyster@1.5-adventure': AlibabaHappyoyster15AdventureResult
   'alibaba:happywan@0': AlibabaHappywanResult
   'alibaba:happywan@prime': AlibabaHappywanPrimeResult
   'alibaba:qwen-audio@3.1-tts-plus': AlibabaQwenAudio31TtsPlusResult

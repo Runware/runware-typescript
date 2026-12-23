@@ -26,6 +26,7 @@ import type {
   UpscaleVideoParams,
   VectorizeParams,
   VideoInferenceParams,
+  WorldInferenceParams,
 } from '../src/index'
 
 type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false
@@ -38,6 +39,7 @@ describe('entry point param type exports', () => {
       true satisfies Same<TextInferenceParams, SchemaMap['text']['params']>,
       true satisfies Same<VideoInferenceParams, SchemaMap['video']['params']>,
       true satisfies Same<ThreeDInferenceParams, SchemaMap['3d']['params']>,
+      true satisfies Same<WorldInferenceParams, SchemaMap['world']['params']>,
       true satisfies Same<CaptionParams, SchemaMap['caption']['params']>,
       true satisfies Same<CaptionImageParams, SchemaMap['caption-image']['params']>,
       true satisfies Same<CaptionVideoParams, SchemaMap['caption-video']['params']>,

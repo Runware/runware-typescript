@@ -74,6 +74,7 @@ const results = async (
   client: RunwareClient,
   seedream: ModelResult<'bytedance:seedream@5.5'>,
   m3: ModelResult<'minimax:m3@0'>,
+  world: ModelResult<'alibaba:happyoyster@1.5-adventure'>,
 ) => {
   const flare = await client.run({ model: 'openai:gpt-image@2.5-flare', positivePrompt: 'a cat' })
   const flareTyped: Same<typeof flare, ModelResult<'openai:gpt-image@2.5-flare'>[]> = true
@@ -86,7 +87,8 @@ const results = async (
     seed,
     laterTyped,
     seedream.outputs,
-    m3.reasoningContent]
+    m3.reasoningContent,
+    world.outputs?.worldId]
 }
 
 // Anything that is not a curated AIR written as a literal keeps the params and
