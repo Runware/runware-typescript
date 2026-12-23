@@ -13,6 +13,11 @@ export type TextStreamChunk = {
   }
   /** Cost in USD (only on final chunk, if includeCost: true). */
   cost?: number
+  /**
+   * Cost in USD before your organization's discount
+   * (only on final chunk, if includeCost: true and a discount applies).
+   */
+  listCost?: number
   /** Which result this chunk belongs to (when numberResults > 1). */
   resultIndex?: number
   /** The task UUID. */
@@ -30,6 +35,11 @@ export type TextStreamResult = {
   usage?: TextStreamChunk['usage'] | undefined
   /** Cost in USD (if includeCost: true). */
   cost?: number | undefined
+  /**
+   * Cost in USD before your organization's discount
+   * (if includeCost: true and a discount applies).
+   */
+  listCost?: number | undefined
   /** The task UUID. */
   taskUUID: string
 }
