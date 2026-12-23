@@ -7,6 +7,8 @@ import {
 import { readFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 
+import { models } from '../src/index'
+
 const TASK_MAP_PATH = resolve(import.meta.dirname, '../src/types/task-map.ts')
 
 describe('Generated task-map.ts', () => {
@@ -98,6 +100,14 @@ describe('Generated task-map.ts', () => {
     for (const typeName of referencedTypes) {
       expect(content, `Referenced type ${typeName} should exist`)
         .toContain(`export type ${typeName}`)
+    }
+  })
+
+  it('types the params and the result of every curated model', async () => {
+    for (const file of ['model-params', 'model-results']) {
+      const generated = await readFile(resolve(import.meta.dirname, `../src/types/${file}.ts`), 'utf-8')
+      const untyped = Object.keys(models).filter((air) => !generated.includes(`\n  '${air}': `))
+      expect(untyped, file).toEqual([])
     }
   })
 })

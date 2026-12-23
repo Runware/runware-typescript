@@ -1,5 +1,5 @@
 /**
- * AUTO-GENERATED from schema-map@20261222162747 — do not edit manually.
+ * AUTO-GENERATED from schema-map@20261223155217 — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
 import type { ModelAIR } from './task-map.js'
@@ -138,6 +138,56 @@ export type AlibabaHappyhorse11Params = {
   mode?: 'fast' | 'full' | undefined
   /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
   blockContent?: boolean | undefined
+} | undefined
+}
+
+/**
+ * Params for `alibaba:happyoyster@1.5-adventure`.
+ */
+export type AlibabaHappyoyster15AdventureParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'alibaba:happyoyster@1.5-adventure'
+  /** Input assets for the task. */
+  inputs: {
+  /** List of frame-specific image inputs. Each item can be either a plain image input (UUID, URL, Data URI, or Base64) or an object with an image and a target position in the video. */
+  frameImages?: readonly (string | {
+  /** Image input (UUID, URL, Data URI, or Base64). */
+  image: string
+  /** Target frame position for the image. This model only supports the first frame. */
+  frame?: 'first' | 0 | undefined
+})[] | undefined
+  /** ID of a previously generated world, from its `outputs.worldId`. The request opens a live session in that world. */
+  worldId?: string | undefined
+}
+  /** Text prompt describing elements to include in the generated output. */
+  positivePrompt?: string | undefined
+  /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. Every session of the world uses it. */
+  resolution?: '480p' | '720p' | undefined
+  /** Maximum length of the session in seconds. The session ends earlier when the client leaves it. */
+  duration?: 60 | 90 | 120 | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Point of view of the camera in the world. */
+  perspective: 'firstPerson' | 'thirdPerson'
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'worldInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Time-to-live (TTL) in seconds for the recording of a session. */
+  ttl?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for the recording of a session. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Safety checking mode for video generation. */
+  mode?: 'fast' | 'full' | undefined
 } | undefined
 }
 
@@ -30427,6 +30477,7 @@ export type ZaiGlm51Params = {
 export type ModelParamsMap = {
   'alibaba:happyhorse@1.0': AlibabaHappyhorse10Params
   'alibaba:happyhorse@1.1': AlibabaHappyhorse11Params
+  'alibaba:happyoyster@1.5-adventure': AlibabaHappyoyster15AdventureParams
   'alibaba:happywan@0': AlibabaHappywanParams
   'alibaba:happywan@prime': AlibabaHappywanPrimeParams
   'alibaba:qwen-audio@3.1-tts-plus': AlibabaQwenAudio31TtsPlusParams

@@ -70,6 +70,31 @@ describe('submit over REST', () => {
     expect(seen).toHaveLength(2)
   })
 
+  it('waits for the recording of a live session, whose access data getResponse() reads', async () => {
+    const access = { ...processing('x'), taskType: 'worldInference', outputs: { session: { token: 't' } } }
+    const recording = {
+      taskUUID: 'x', taskType: 'worldInference', status: 'success', videoURL: 'https://vm/v1.mp4',
+    }
+    const session = {
+      taskType: 'worldInference',
+      model: 'alibaba:happyoyster@1.5-adventure',
+      inputs: { worldId: 'w' },
+      duration: 60,
+    } as const
+
+    const runApi = restApi([[access], [recording]])
+    const ran = await (await restClient(runApi.fetchImpl)).run(session)
+    expect(ran.map((item) => (item as Row).videoURL)).toEqual([recording.videoURL])
+
+    const api = restApi([[access], [access], [recording]])
+    const client = await restClient(api.fetchImpl)
+    const task = await client.submit(session)
+    const rows = await client.getResponse({ taskUUID: task.taskUUID })
+    expect((rows[0] as Row).outputs).toEqual(access.outputs)
+    const collected = await client.result(task)
+    expect(collected.map((item) => (item as Row).videoURL)).toEqual([recording.videoURL])
+  })
+
   it('raises a refused task at submit, and polls nothing', async () => {
     const api = restApi([], { code: 'invalidPositivePrompt', message: 'Bad prompt', parameter: 'positivePrompt' })
     const client = await restClient(api.fetchImpl)

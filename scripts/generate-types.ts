@@ -354,8 +354,16 @@ const main = async () => {
     })
   }
 
+  // The bundle lists a modality it does not know yet, such as `world`, under
+  // `operations`. Its taskType tells it apart.
+  const listedOperations = Object.entries(schemaMap.operations ?? {})
+  const isModality = ([, schema]: [string, Json]) => (
+    extractTaskType(schema)?.endsWith('Inference') ?? false
+  )
+
   // ----- modalities -----
-  const modalities = schemaMap.modalities ?? {}
+  const unlisted = Object.fromEntries(listedOperations.filter(isModality))
+  const modalities = {...schemaMap.modalities, ...unlisted}
   if (Object.keys(modalities).length === 0) {
     warn('schema-map.json carries no `modalities` key — emitting fallback mappings only, no per-modality Params interfaces.')
   }
@@ -374,7 +382,7 @@ const main = async () => {
   }
 
   // ----- operations -----
-  const operations = schemaMap.operations ?? {}
+  const operations = Object.fromEntries(listedOperations.filter((entry) => !isModality(entry)))
   if (Object.keys(operations).length === 0) {
     warn('schema-map.json carries no `operations` key — emitting fallback mappings only, no per-operation Params interfaces.')
   }
@@ -440,8 +448,9 @@ const main = async () => {
   // A model's own response drops fields its shared type declares when the model
   // never returns them (seed on a model that takes none), so a task's result
   // type comes from the shared types its models reference, all of them merged.
-  // A bundle without responseTypes only has each model's own response, and the
-  // first one stands for the task.
+  // When none references one, because the bundle has no responseTypes or because
+  // its models declare their own response, the first model's response stands for
+  // the task.
   const resultShapes = new Map<string, Json[]>()
   const responseTypes = schemaMap.responseTypes
   if (responseTypes) {
@@ -455,13 +464,12 @@ const main = async () => {
     for (const [taskType, slugs] of slugsByTask) {
       resultShapes.set(taskType, [...slugs].sort().map((slug) => responseTypes[slug]))
     }
-  } else {
-    for (const entry of schemaMap.inference ?? []) {
-      const taskType = extractTaskType(entry.responseSchema)
-      if (!entry.responseSchema || !taskType) { continue }
-      if (resultShapes.has(taskType) || skipInferenceResp.has(taskType)) { continue }
-      resultShapes.set(taskType, [entry.responseSchema])
-    }
+  }
+  for (const entry of schemaMap.inference ?? []) {
+    const taskType = extractTaskType(entry.responseSchema)
+    if (!entry.responseSchema || !taskType) { continue }
+    if (resultShapes.has(taskType) || skipInferenceResp.has(taskType)) { continue }
+    resultShapes.set(taskType, [entry.responseSchema])
   }
 
   for (const [taskType, shapes] of [...resultShapes].sort(([a], [b]) => a.localeCompare(b))) {
