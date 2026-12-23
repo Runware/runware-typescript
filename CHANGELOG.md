@@ -1,5 +1,17 @@
 # Changelog
 
+## 3.7.0
+
+### Added
+
+- Parameter and result types for HappyOyster 1.5 Adventure (`alibaba:happyoyster@1.5-adventure`). The SDK runs any Runware model, including ones released after the version you have installed, and looks each one up when you call it.
+- `WorldInferenceParams` and `WorldInferenceResult`, the types of the new `worldInference` task, and `run<'world'>()`.
+- `listCost` on every result that has `cost`, and on text streams. It is the price before your organization's discount, and the API returns it when a discount applies.
+
+### Fixed
+
+- An error for a request that was canceled or timed out no longer fails the other requests on the same WebSocket connection.
+
 ## 3.6.0
 
 ### Added
