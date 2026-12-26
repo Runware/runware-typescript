@@ -22,7 +22,7 @@ import {
   modalityTaskTypes,
   operationTaskTypes,
 } from './types/task-map.js'
-import { createTextStream } from './stream.js'
+import { createStreamTimeout, createTextStream } from './stream.js'
 import { createRunwareError, isRunwareError, parseApiError } from './errors.js'
 import { validateTasks } from './validate.js'
 import {
@@ -1425,7 +1425,7 @@ export const createClient = async (userConfig: UserConfig = {}): Promise<Runware
     if (timeout != null) {
       const controller = new AbortController()
       const timer = setTimeout(
-        () => controller.abort(createRunwareError('timeout', `Stream timed out after ${timeout}ms`)),
+        () => controller.abort(createStreamTimeout(timeout)),
         timeout,
       )
       if (signal) {

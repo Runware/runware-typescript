@@ -523,7 +523,7 @@ await client.run({
 })
 ```
 
-`stream()` accepts the same shape but only uses `timeout`, `signal` and `validate` (one answer, so no per-item callbacks). There `timeout` covers the whole stream, and without it a stream has no timeout.
+`stream()` accepts the same shape but only uses `timeout`, `signal` and `validate` (one answer, so no per-item callbacks). There `timeout` limits the whole answer, though it doesn't cut short the schema lookup of `validate`. Without it a stream has no timeout.
 
 ## Validation
 
