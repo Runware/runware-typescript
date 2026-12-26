@@ -1,4 +1,4 @@
-import type { RunOptions } from '../src/index'
+import type { StreamOptions } from '../src/index'
 import type { SDKConfig, TaskPayload } from '../src/types/sdk'
 
 import {
@@ -312,9 +312,9 @@ describe('createTextStream', () => {
     }),
   }))
 
-  const startStream = async (fetch: unknown, options: RunOptions) => {
+  const startStream = async (fetch: unknown, options: StreamOptions) => {
     const client = await createClient({ apiKey: 'k', transport: 'rest', dependencies: { fetch: fetch as typeof globalThis.fetch } })
-    return client.stream(tasks[0] as never, options)
+    return client.stream(tasks[0]!, options)
   }
 
   it('tells a timeout from a cancel', async () => {

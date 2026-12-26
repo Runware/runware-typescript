@@ -41,7 +41,7 @@ export const parseSseLine = (line: string): TextStreamChunk | null => {
     throw createRunwareError('parseError', `Failed to parse SSE data: ${payload.slice(0, 200)}`)
   }
 
-  if (json.errors) {
+  if (json.errors || json.error) {
     throw parseApiError(json)
   }
 

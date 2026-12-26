@@ -318,7 +318,7 @@ const stream = await client.stream({
 
 for await (const word of stream.textStream) {
   process.stdout.write(word)
-  if (someCondition) { controller.abort() } // ends the iteration
+  if (someCondition) { controller.abort() } // the loop throws an `aborted` error
 }
 ```
 
@@ -523,7 +523,7 @@ await client.run({
 })
 ```
 
-`stream()` accepts the same shape but only uses `timeout`, `signal` and `validate` (one answer, so no per-item callbacks). There `timeout` limits the whole answer, though it doesn't cut short the schema lookup of `validate`. Without it a stream has no timeout.
+`stream()` takes only `timeout`, `signal` and `validate` (one answer, so no per-item callbacks). There `timeout` limits the whole answer, and without it a stream has no timeout. Neither `timeout` nor `signal` cuts short the schema lookup of `validate`.
 
 ## Validation
 

@@ -83,4 +83,10 @@ describe('parseSseLine', () => {
 
     expect(() => parseSseLine(line)).toThrow('The provider timed out.')
   })
+
+  it('throws on a single error', () => {
+    const line = 'data: {"error":{"code":"failedProviderTimeout","message":"The provider timed out."},"taskUUID":"abc-123"}'
+
+    expect(() => parseSseLine(line)).toThrow('The provider timed out.')
+  })
 })
