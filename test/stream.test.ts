@@ -85,7 +85,7 @@ describe('parseSseLine', () => {
   })
 
   it('throws on a single error', () => {
-    const error = '{"code":"failedProviderTimeout","message":"The provider timed out."}'
+    const error = '{"code":"failedProviderTimeout","message":"The provider timed out.","error":{"code":"internalServerError"}}'
 
     const expected = { code: 'timeout', message: 'The provider timed out.', taskUUID: 'abc-123' }
 

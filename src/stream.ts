@@ -44,7 +44,7 @@ export const parseSseLine = (line: string): TextStreamChunk | null => {
   // Either field holds one error or a list of them, as in WebSocket frames
   const [failed] = [json.errors, json.error].flat().filter(Boolean)
   if (failed) {
-    throw parseApiError({ taskUUID: json.taskUUID, taskType: json.taskType, ...failed })
+    throw parseApiError([{ taskUUID: json.taskUUID, taskType: json.taskType, ...failed }])
   }
 
   return {

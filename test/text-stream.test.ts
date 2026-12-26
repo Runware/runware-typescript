@@ -8,7 +8,7 @@ import {
   vi,
 } from 'bun:test'
 
-import { createClient } from '../src/index'
+import { createClient, isRunwareError } from '../src/index'
 import { createTextStream } from '../src/stream'
 import { createLogger } from '../src/logger'
 
@@ -269,9 +269,10 @@ describe('createTextStream', () => {
     for (const failure of [dropped, undefined]) {
       const stream = createTextStream(tasks, baseConfig(brokenFetch(failure)))
 
-      await expect(stream.result()).rejects.toMatchObject({
-        name: 'RunwareError', code: 'connection', retryable: false, taskUUID: 't1',
-      })
+      const error = await stream.result().catch((reason: unknown) => reason)
+      expect(isRunwareError(error)).toBe(true)
+      expect(error).toMatchObject({ code: 'connection', retryable: false, taskUUID: 't1' })
+      expect((error as Error).message).toContain('getTaskDetails')
     }
   })
 

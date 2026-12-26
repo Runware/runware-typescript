@@ -523,7 +523,7 @@ await client.run({
 })
 ```
 
-`client.stream()` takes only `timeout`, `signal` and `validate` (one answer, so no per-item callbacks). There `timeout` limits the whole answer, and without it a stream has no timeout. Neither `timeout` nor `signal` cuts short the schema lookup of `validate`.
+`client.stream()` takes only `timeout`, `signal` and `validate` (one answer, so no per-item callbacks). There `timeout` limits the whole answer, and without it a stream has no timeout. Neither of them cuts short the lookup of the model's task type or of the schema for `validate`.
 
 ## Validation
 
