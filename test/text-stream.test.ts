@@ -343,7 +343,7 @@ describe('createTextStream', () => {
   })
 
   it('sends nothing after the timeout', async () => {
-    const fetch = stalledFetch()
+    const fetch = vi.fn().mockRejectedValue(new Error('sent'))
     const late = await startStream(fetch, { timeout: 1 })
     await new Promise((resolve) => { setTimeout(resolve, 20) })
 
