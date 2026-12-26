@@ -4,7 +4,7 @@ import type { TextStream, TextStreamChunk, TextStreamResult } from './types/stre
 
 import { createRunwareError, isRunwareError, parseApiError } from './errors.js'
 import { markMayStillRun } from './transport/resend.js'
-import { neverReachedServer } from './transport/rest.js'
+import { neverReachedServer, REFUSED_STATUSES } from './transport/rest.js'
 import { userAgent } from './user-agent.js'
 
 export type { TextStream, TextStreamChunk, TextStreamResult }
@@ -41,10 +41,10 @@ export const parseSseLine = (line: string): TextStreamChunk | null => {
     throw createRunwareError('parseError', `Failed to parse SSE data: ${payload.slice(0, 200)}`)
   }
 
-  // One error or a list of them, as in WebSocket frames
-  const failed = json.errors ?? json.error
-  if (Array.isArray(failed) ? failed.length > 0 : failed) {
-    throw parseApiError(Array.isArray(failed) ? failed : json)
+  // Either field holds one error or a list of them, as in WebSocket frames
+  const [failed] = [json.errors, json.error].flat().filter(Boolean)
+  if (failed) {
+    throw parseApiError({ taskUUID: json.taskUUID, taskType: json.taskType, ...failed })
   }
 
   return {
@@ -164,8 +164,8 @@ const createChunkIterator = (
         })
 
         if (!response.ok) {
-          // After a 4xx no task is running, even if the body never arrives
-          sent = response.status >= 500
+          // A refused task is not running, even if the body never arrives
+          sent = response.status >= 500 && !REFUSED_STATUSES.has(response.status)
           let body: unknown
           try { body = await response.json() } catch { body = null }
 

@@ -87,8 +87,12 @@ describe('parseSseLine', () => {
   it('throws on a single error', () => {
     const error = '{"code":"failedProviderTimeout","message":"The provider timed out."}'
 
-    expect(() => parseSseLine(`data: {"error":${error},"taskUUID":"abc-123"}`)).toThrow('The provider timed out.')
-    expect(() => parseSseLine(`data: {"error":[${error}]}`)).toThrow('The provider timed out.')
+    const expected = { code: 'timeout', message: 'The provider timed out.', taskUUID: 'abc-123' }
+
+    for (const field of [`"error":${error}`, `"error":[${error}]`, `"errors":[],"error":${error}`]) {
+      expect(() => parseSseLine(`data: {${field},"taskUUID":"abc-123"}`))
+        .toThrow(expect.objectContaining(expected))
+    }
     expect(parseSseLine('data: {"delta":{"text":"hi"},"error":[]}')).toMatchObject({ text: 'hi' })
   })
 })

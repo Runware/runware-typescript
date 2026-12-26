@@ -233,15 +233,15 @@ describe('createTextStream', () => {
     await expect(iter).rejects.toMatchObject({ code: 'connection', retryable: false, taskUUID: 't1' })
     expect(received).toEqual(['The answer is'])
     await expect(stream.result()).rejects.toThrow(/ended before the answer was complete/)
+    await expect(stream.text()).rejects.toThrow(/ended before the answer was complete/)
   })
 
   it('reads a last line that has no newline', async () => {
-    const fetch = mockFetch(['data: {"delta":{"text":"x"},"taskUUID":"t1"}\n', 'data: {"finishReason":"stop","cost":0.001,"taskUUID":"t1"}'])
+    const fetch = mockFetch(['data: {"delta":{"text":"x"},"taskUUID":"t1"}\n', 'data: {"finishReason":"stop","usage":{"totalTokens":9},"cost":0.001,"taskUUID":"t1"}'])
 
     const result = await createTextStream(tasks, baseConfig(fetch)).result()
 
-    expect(result.finishReason).toBe('stop')
-    expect(result.cost).toBe(0.001)
+    expect(result).toMatchObject({ finishReason: 'stop', usage: { totalTokens: 9 }, cost: 0.001 })
   })
 
   it('returns a complete answer whose [DONE] was cut or has no space', async () => {
@@ -328,15 +328,17 @@ describe('createTextStream', () => {
   })
 
   it('keeps a refused request retryable when its body stalls', async () => {
-    const refuse = async (_url: string, { signal }: RequestInit) => {
+    const refuse = (status: number) => async (_url: string, { signal }: RequestInit) => {
       const start = (body: ReadableStreamDefaultController) => {
         signal!.addEventListener('abort', () => { body.error(signal!.reason) })
       }
-      return new Response(new ReadableStream({ start }), { status: 429 })
+      return new Response(new ReadableStream({ start }), { status })
     }
-    const refused = await startStream(refuse, { timeout: 20 })
 
-    await expect(refused.result()).rejects.toMatchObject({ code: 'timeout', retryable: true })
+    for (const [status, retryable] of [[429, true], [522, true], [500, false]] as const) {
+      const refused = await startStream(refuse(status), { timeout: 20 })
+      await expect(refused.result()).rejects.toMatchObject({ code: 'timeout', retryable })
+    }
   })
 
   it('sends nothing after the timeout', async () => {
