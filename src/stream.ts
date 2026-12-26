@@ -56,6 +56,17 @@ export const parseSseLine = (line: string): TextStreamChunk | null => {
   }
 }
 
+const isDone = (line: string): boolean => /^data:\s*\[DONE\]$/.test(line.trim())
+
+// False for a line that the connection cut in the middle.
+const isWhole = (line: string): boolean => {
+  try {
+    return isDone(line) || Boolean(JSON.parse(line.trim().slice(5)))
+  } catch {
+    return false
+  }
+}
+
 const createChunkIterator = (
   tasks: TaskPayload[],
   config: SDKConfig,
@@ -74,6 +85,7 @@ const createChunkIterator = (
       let decoder: TextDecoder | null = null
       let buffer = ''
       let done = false
+      let sent = false
       let answered = false
 
       const controller = new AbortController()
@@ -87,25 +99,31 @@ const createChunkIterator = (
       }
 
       // fetch and the body reader reject with the runtime's own errors.
-      const fail = (error: Error): never => {
+      const fail = (error?: unknown): never => {
         done = true
         cleanupSignal()
+        if (isRunwareError(error)) { throw error }
         if (signal?.aborted) {
+          const { reason } = signal
           // `client.stream()` aborts with its timeout error as the reason.
-          throw isRunwareError(signal.reason)
-            ? markMayStillRun(signal.reason, tasks)
-            : createRunwareError('aborted', 'Request aborted', { taskUUID: tasks[0]?.taskUUID })
+          if (!isRunwareError(reason) || reason.code !== 'timeout') {
+            throw createRunwareError('aborted', 'Request aborted', { taskUUID: tasks[0]?.taskUUID })
+          }
+          const timeout = createRunwareError('timeout', reason.message)
+          throw sent ? markMayStillRun(timeout, tasks) : timeout
         }
-        const detail = (error.cause as Error | undefined)?.message ?? error.message
+        if (!sent) { throw error }
+        const { message, cause } = error as Error
+        const detail = (cause as Error | undefined)?.message ?? message
         const failure = createRunwareError('connectionFailed', `The connection to the API failed: ${detail}`)
         failure.cause = error
-        throw neverReachedServer(error) ? failure : markMayStillRun(failure, tasks)
+        throw !reader && neverReachedServer(error) ? failure : markMayStillRun(failure, tasks)
       }
 
       const init = async () => {
         if (signal) {
           if (signal.aborted) {
-            controller.abort()
+            fail()
           } else {
             abortListener = () => controller.abort()
             signal.addEventListener('abort', abortListener, { once: true })
@@ -114,6 +132,7 @@ const createChunkIterator = (
 
         const body = JSON.stringify(tasks)
         config.log.send(body)
+        sent = true
         const response = await fetchImpl(url, {
           method: 'POST',
           headers: {
@@ -123,7 +142,7 @@ const createChunkIterator = (
           },
           body,
           signal: controller.signal,
-        }).catch(fail)
+        })
 
         if (!response.ok) {
           let body: unknown
@@ -153,7 +172,7 @@ const createChunkIterator = (
           if (done) { return { done: true, value: undefined } }
 
           if (!initPromise) {
-            initPromise = init()
+            initPromise = init().catch(fail)
           }
           await initPromise
 
@@ -169,7 +188,7 @@ const createChunkIterator = (
                   if (chunk.finishReason) { answered = true }
                   return { done: false, value: chunk }
                 }
-                if (line.trim() === 'data: [DONE]') {
+                if (isDone(line)) {
                   done = true
                   reader?.cancel()
                   cleanupSignal()
@@ -190,12 +209,14 @@ const createChunkIterator = (
               return { done: true, value: undefined }
             }
 
-            const { done: streamDone, value } = await reader.read().catch(fail)
+            const { done: streamDone, value } = await reader.read()
+              .catch((error) => (answered ? { done: true, value: undefined } : fail(error)))
             if (streamDone) {
-              buffer += decoder.decode()
-              if (buffer) {
+              const last = buffer + decoder.decode()
+              buffer = ''
+              if (isWhole(last)) {
                 // The last line came without a newline
-                buffer += '\n'
+                buffer = `${last}\n`
                 continue
               }
 

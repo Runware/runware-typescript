@@ -104,7 +104,7 @@ export type StreamOptions = {
   signal?: AbortSignal
   /**
    * Per-call timeout in ms. If the stream doesn't complete in time, it's
-   * aborted via the same mechanism as `signal`. Falls back to `config.timeout`.
+   * aborted via the same mechanism as `signal`. Without it a stream has no timeout.
    */
   timeout?: number
   /**

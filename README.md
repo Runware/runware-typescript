@@ -523,7 +523,7 @@ await client.run({
 })
 ```
 
-`stream()` accepts the same shape but only uses `signal` and `validate` (no polling means no `timeout`, no per-item callbacks).
+`stream()` accepts the same shape but only uses `timeout`, `signal` and `validate` (one answer, so no per-item callbacks). There `timeout` covers the whole stream, and without it a stream has no timeout.
 
 ## Validation
 

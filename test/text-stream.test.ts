@@ -1,3 +1,4 @@
+import type { RunOptions } from '../src/index'
 import type { SDKConfig, TaskPayload } from '../src/types/sdk'
 
 import {
@@ -7,6 +8,7 @@ import {
   vi,
 } from 'bun:test'
 
+import { createClient } from '../src/index'
 import { createTextStream } from '../src/stream'
 import { createRunwareError } from '../src/errors'
 import { createLogger } from '../src/logger'
@@ -221,19 +223,8 @@ describe('createTextStream', () => {
     expect(received).toEqual(['hi'])
   })
 
-  // One delta arrives, then reading the body fails with `failure()`.
-  const brokenFetch = (failure: () => Error) => vi.fn().mockResolvedValue({
-    ok: true,
-    body: new ReadableStream({
-      start(controller) {
-        controller.enqueue(new TextEncoder().encode('data: {"delta":{"text":"hi"},"taskUUID":"t1"}\n'))
-      },
-      pull(controller) { controller.error(failure()) },
-    }, { highWaterMark: 0 }),
-  })
-
   it('rejects when the stream ends before the answer is complete', async () => {
-    const fetch = mockFetch(['data: {"delta":{"text":"The answer is"},"finishReason":null,"taskUUID":"t1"}\n'])
+    const fetch = mockFetch(['data: {"delta":{"text":"The answer is"},"finishReason":null,"taskUUID":"t1"}\n', 'data: {"delta":{"te'])
 
     const stream = createTextStream(tasks, baseConfig(fetch))
     const received: string[] = []
@@ -255,35 +246,79 @@ describe('createTextStream', () => {
     expect(result.cost).toBe(0.001)
   })
 
+  it('returns a complete answer whose [DONE] was cut or has no space', async () => {
+    const complete = mockFetch(['data: {"delta":{"text":"x"},"finishReason":"stop","taskUUID":"t1"}\n', 'data: [DO'])
+    const compact = mockFetch(['data:{"delta":{"text":"x"},"taskUUID":"t1"}\n', 'data:[DONE]\n'])
+
+    expect(await createTextStream(tasks, baseConfig(complete)).text()).toBe('x')
+    expect(await createTextStream(tasks, baseConfig(compact)).text()).toBe('x')
+  })
+
+  // One delta arrives, then reading the body fails with `failure`.
+  const brokenFetch = (failure: Error, finishReason = '') => vi.fn().mockResolvedValue({
+    ok: true,
+    body: new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode(`data: {"delta":{"text":"hi"},"finishReason":"${finishReason}","taskUUID":"t1"}\n`))
+      },
+      pull(controller) { controller.error(failure) },
+    }, { highWaterMark: 0 }),
+  })
+
   it('reports a dropped connection as a RunwareError', async () => {
-    const stream = createTextStream(tasks, baseConfig(brokenFetch(() => new TypeError('terminated'))))
+    const dropped = new TypeError('terminated', { cause: { code: 'ENETUNREACH' } })
+
+    const stream = createTextStream(tasks, baseConfig(brokenFetch(dropped)))
 
     await expect(stream.result()).rejects.toMatchObject({
       name: 'RunwareError', code: 'connection', retryable: false, taskUUID: 't1',
     })
+    expect(await createTextStream(tasks, baseConfig(brokenFetch(dropped, 'stop'))).text()).toBe('hi')
   })
 
   it('keeps a request that never reached the API retryable', async () => {
-    const fetch = vi.fn().mockRejectedValue(new TypeError('fetch failed', { cause: { code: 'ECONNREFUSED' } }))
+    const fetch = vi.fn().mockImplementation(() => {
+      throw new TypeError('fetch failed', { cause: { code: 'ECONNREFUSED' } })
+    })
 
     const stream = createTextStream(tasks, baseConfig(fetch))
 
     await expect(stream.result()).rejects.toMatchObject({ code: 'connection', retryable: true })
   })
 
-  it('tells a timeout from a cancel', async () => {
-    const abortedWith = async (reason?: Error) => {
-      const controller = new AbortController()
-      const fetch = brokenFetch(() => {
-        controller.abort(reason)
-        return new DOMException('This operation was aborted', 'AbortError')
-      })
-      return createTextStream(tasks, baseConfig(fetch), controller.signal).result()
-    }
+  // One delta arrives, then nothing until the request is aborted.
+  const stalledFetch = () => vi.fn(async (_url: string, { signal }: RequestInit) => ({
+    ok: true,
+    body: new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode('data: {"delta":{"text":"hi"},"taskUUID":"t1"}\n'))
+        signal!.addEventListener('abort', () => { controller.error(signal!.reason) })
+      },
+    }),
+  }))
 
-    await expect(abortedWith(createRunwareError('timeout', 'Stream timed out after 50ms')))
-      .rejects.toMatchObject({ code: 'timeout', retryable: false })
-    await expect(abortedWith()).rejects.toMatchObject({ code: 'aborted', taskUUID: 't1' })
+  const startStream = async (fetch: unknown, options: RunOptions) => {
+    const client = await createClient({ apiKey: 'k', transport: 'rest', dependencies: { fetch: fetch as typeof globalThis.fetch } })
+    return client.stream(tasks[0] as never, options)
+  }
+
+  it('tells a timeout from a cancel', async () => {
+    const slow = await startStream(stalledFetch(), { timeout: 20 })
+    await expect(slow.result()).rejects.toMatchObject({ code: 'timeout', retryable: false, taskUUID: 't1' })
+
+    const controller = new AbortController()
+    const cancelled = await startStream(stalledFetch(), { signal: controller.signal })
+    setTimeout(() => { controller.abort(createRunwareError('invalidApiKey', 'Another request failed')) }, 5)
+    await expect(cancelled.result()).rejects.toMatchObject({ code: 'aborted', taskUUID: 't1' })
+  })
+
+  it('sends nothing after the timeout', async () => {
+    const fetch = stalledFetch()
+    const late = await startStream(fetch, { timeout: 1 })
+    await new Promise((resolve) => { setTimeout(resolve, 20) })
+
+    await expect(late.result()).rejects.toMatchObject({ code: 'timeout', retryable: true })
+    expect(fetch).not.toHaveBeenCalled()
   })
 
   it('throws when fetch fails non-OK', async () => {
