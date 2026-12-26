@@ -1,7 +1,9 @@
 import type { SDKConfig, TaskPayload } from './types/sdk.js'
 import type { TextStream, TextStreamChunk, TextStreamResult } from './types/stream.js'
 
-import { createRunwareError, parseApiError } from './errors.js'
+import { createRunwareError, isRunwareError, parseApiError } from './errors.js'
+import { markMayStillRun } from './transport/resend.js'
+import { neverReachedServer } from './transport/rest.js'
 import { userAgent } from './user-agent.js'
 
 export type { TextStream, TextStreamChunk, TextStreamResult }
@@ -72,6 +74,7 @@ const createChunkIterator = (
       let decoder: TextDecoder | null = null
       let buffer = ''
       let done = false
+      let answered = false
 
       const controller = new AbortController()
       let abortListener: (() => void) | null = null
@@ -81,6 +84,22 @@ const createChunkIterator = (
           signal.removeEventListener('abort', abortListener)
           abortListener = null
         }
+      }
+
+      // fetch and the body reader reject with the runtime's own errors.
+      const fail = (error: Error): never => {
+        done = true
+        cleanupSignal()
+        if (signal?.aborted) {
+          // `client.stream()` aborts with its timeout error as the reason.
+          throw isRunwareError(signal.reason)
+            ? markMayStillRun(signal.reason, tasks)
+            : createRunwareError('aborted', 'Request aborted', { taskUUID: tasks[0]?.taskUUID })
+        }
+        const detail = (error.cause as Error | undefined)?.message ?? error.message
+        const failure = createRunwareError('connectionFailed', `The connection to the API failed: ${detail}`)
+        failure.cause = error
+        throw neverReachedServer(error) ? failure : markMayStillRun(failure, tasks)
       }
 
       const init = async () => {
@@ -104,7 +123,7 @@ const createChunkIterator = (
           },
           body,
           signal: controller.signal,
-        })
+        }).catch(fail)
 
         if (!response.ok) {
           let body: unknown
@@ -147,6 +166,7 @@ const createChunkIterator = (
               try {
                 const chunk = parseSseLine(line)
                 if (chunk) {
+                  if (chunk.finishReason) { answered = true }
                   return { done: false, value: chunk }
                 }
                 if (line.trim() === 'data: [DONE]') {
@@ -170,12 +190,23 @@ const createChunkIterator = (
               return { done: true, value: undefined }
             }
 
-            const { done: streamDone, value } = await reader.read()
+            const { done: streamDone, value } = await reader.read().catch(fail)
             if (streamDone) {
-              // Connection interrupted without [DONE] sentinel
+              buffer += decoder.decode()
+              if (buffer) {
+                // The last line came without a newline
+                buffer += '\n'
+                continue
+              }
+
               done = true
               cleanupSignal()
-              return { done: true, value: undefined }
+              if (answered) { return { done: true, value: undefined } }
+              // Connection interrupted without [DONE] sentinel
+              throw markMayStillRun(
+                createRunwareError('connectionLost', 'The stream ended before the answer was complete'),
+                tasks,
+              )
             }
 
             buffer += decoder.decode(value, { stream: true })
