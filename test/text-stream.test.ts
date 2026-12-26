@@ -8,6 +8,7 @@ import {
 } from 'bun:test'
 
 import { createTextStream } from '../src/stream'
+import { createRunwareError } from '../src/errors'
 import { createLogger } from '../src/logger'
 
 const baseConfig = (fetchImpl: unknown): SDKConfig => ({
@@ -218,6 +219,71 @@ describe('createTextStream', () => {
     await iter.catch(() => {})
 
     expect(received).toEqual(['hi'])
+  })
+
+  // One delta arrives, then reading the body fails with `failure()`.
+  const brokenFetch = (failure: () => Error) => vi.fn().mockResolvedValue({
+    ok: true,
+    body: new ReadableStream({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode('data: {"delta":{"text":"hi"},"taskUUID":"t1"}\n'))
+      },
+      pull(controller) { controller.error(failure()) },
+    }, { highWaterMark: 0 }),
+  })
+
+  it('rejects when the stream ends before the answer is complete', async () => {
+    const fetch = mockFetch(['data: {"delta":{"text":"The answer is"},"finishReason":null,"taskUUID":"t1"}\n'])
+
+    const stream = createTextStream(tasks, baseConfig(fetch))
+    const received: string[] = []
+    const iter = (async () => {
+      for await (const word of stream.textStream) { received.push(word) }
+    })()
+
+    await expect(iter).rejects.toMatchObject({ code: 'connection', retryable: false, taskUUID: 't1' })
+    expect(received).toEqual(['The answer is'])
+    await expect(stream.result()).rejects.toThrow(/ended before the answer was complete/)
+  })
+
+  it('reads a last line that has no newline', async () => {
+    const fetch = mockFetch(['data: {"delta":{"text":"x"},"taskUUID":"t1"}\n', 'data: {"finishReason":"stop","cost":0.001,"taskUUID":"t1"}'])
+
+    const result = await createTextStream(tasks, baseConfig(fetch)).result()
+
+    expect(result.finishReason).toBe('stop')
+    expect(result.cost).toBe(0.001)
+  })
+
+  it('reports a dropped connection as a RunwareError', async () => {
+    const stream = createTextStream(tasks, baseConfig(brokenFetch(() => new TypeError('terminated'))))
+
+    await expect(stream.result()).rejects.toMatchObject({
+      name: 'RunwareError', code: 'connection', retryable: false, taskUUID: 't1',
+    })
+  })
+
+  it('keeps a request that never reached the API retryable', async () => {
+    const fetch = vi.fn().mockRejectedValue(new TypeError('fetch failed', { cause: { code: 'ECONNREFUSED' } }))
+
+    const stream = createTextStream(tasks, baseConfig(fetch))
+
+    await expect(stream.result()).rejects.toMatchObject({ code: 'connection', retryable: true })
+  })
+
+  it('tells a timeout from a cancel', async () => {
+    const abortedWith = async (reason?: Error) => {
+      const controller = new AbortController()
+      const fetch = brokenFetch(() => {
+        controller.abort(reason)
+        return new DOMException('This operation was aborted', 'AbortError')
+      })
+      return createTextStream(tasks, baseConfig(fetch), controller.signal).result()
+    }
+
+    await expect(abortedWith(createRunwareError('timeout', 'Stream timed out after 50ms')))
+      .rejects.toMatchObject({ code: 'timeout', retryable: false })
+    await expect(abortedWith()).rejects.toMatchObject({ code: 'aborted', taskUUID: 't1' })
   })
 
   it('throws when fetch fails non-OK', async () => {

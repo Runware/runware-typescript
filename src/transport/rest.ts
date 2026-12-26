@@ -65,7 +65,7 @@ const NOT_SENT_CODES = new Set([
   'UND_ERR_CONNECT_TIMEOUT',
 ])
 
-const neverReachedServer = (error: unknown): boolean => {
+export const neverReachedServer = (error: unknown): boolean => {
   const code = (error as { code?: unknown } | null)?.code
   const causeCode = (error as { cause?: { code?: unknown } } | null)?.cause?.code
   return NOT_SENT_CODES.has(code as string) || NOT_SENT_CODES.has(causeCode as string)
