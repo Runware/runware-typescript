@@ -41,8 +41,10 @@ export const parseSseLine = (line: string): TextStreamChunk | null => {
     throw createRunwareError('parseError', `Failed to parse SSE data: ${payload.slice(0, 200)}`)
   }
 
-  if (json.errors || json.error) {
-    throw parseApiError(json)
+  // One error or a list of them, as in WebSocket frames
+  const failed = json.errors ?? json.error
+  if (Array.isArray(failed) ? failed.length > 0 : failed) {
+    throw parseApiError(Array.isArray(failed) ? failed : json)
   }
 
   return {
@@ -127,7 +129,7 @@ const createChunkIterator = (
           throw sent ? markMayStillRun(timeout, tasks) : timeout
         }
         if (isRunwareError(error)) {
-          throw error.code === 'timeout' ? markMayStillRun(error, tasks) : error
+          throw sent && error.code === 'timeout' ? markMayStillRun(error, tasks) : error
         }
         if (!sent) { throw error }
         const { message, cause } = (error ?? {}) as Error
@@ -162,6 +164,8 @@ const createChunkIterator = (
         })
 
         if (!response.ok) {
+          // After a 4xx no task is running, even if the body never arrives
+          sent = response.status >= 500
           let body: unknown
           try { body = await response.json() } catch { body = null }
 

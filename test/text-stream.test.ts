@@ -216,8 +216,7 @@ describe('createTextStream', () => {
       }
     })()
 
-    // Should resolve (loop ends due to abort) — signal-triggered close ends iteration
-    await iter.catch(() => {})
+    await expect(iter).rejects.toMatchObject({ code: 'aborted', taskUUID: 't1' })
 
     expect(received).toEqual(['hi'])
   })
@@ -326,6 +325,18 @@ describe('createTextStream', () => {
     const cancelled = await startStream(stalledFetch(), { signal: controller.signal })
     setTimeout(() => { controller.abort(timedOut) }, 5)
     await expect(cancelled.result()).rejects.toMatchObject({ code: 'aborted', taskUUID: 't1' })
+  })
+
+  it('keeps a refused request retryable when its body stalls', async () => {
+    const refuse = async (_url: string, { signal }: RequestInit) => {
+      const start = (body: ReadableStreamDefaultController) => {
+        signal!.addEventListener('abort', () => { body.error(signal!.reason) })
+      }
+      return new Response(new ReadableStream({ start }), { status: 429 })
+    }
+    const refused = await startStream(refuse, { timeout: 20 })
+
+    await expect(refused.result()).rejects.toMatchObject({ code: 'timeout', retryable: true })
   })
 
   it('sends nothing after the timeout', async () => {

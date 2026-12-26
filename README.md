@@ -506,7 +506,7 @@ Pick sync when you're confident the task finishes inside the server's 120s wait.
 
 ### Per-call options
 
-The second argument to `client.run()` / `client.stream()` and the utility methods (`modelSearch`, `modelUpload`, etc.) is a `RunOptions` object — per-call overrides that don't belong on the client itself:
+The second argument to `client.run()` and the utility methods (`modelSearch`, `modelUpload`, etc.) is a `RunOptions` object — per-call overrides that don't belong on the client itself:
 
 ```typescript
 await client.run({
@@ -523,7 +523,7 @@ await client.run({
 })
 ```
 
-`stream()` takes only `timeout`, `signal` and `validate` (one answer, so no per-item callbacks). There `timeout` limits the whole answer, and without it a stream has no timeout. Neither `timeout` nor `signal` cuts short the schema lookup of `validate`.
+`client.stream()` takes only `timeout`, `signal` and `validate` (one answer, so no per-item callbacks). There `timeout` limits the whole answer, and without it a stream has no timeout. Neither `timeout` nor `signal` cuts short the schema lookup of `validate`.
 
 ## Validation
 
