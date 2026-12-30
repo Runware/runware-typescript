@@ -1,5 +1,5 @@
 /**
- * AUTO-GENERATED from schema-map@20261223155217 — do not edit manually.
+ * AUTO-GENERATED from schema-map@20261230160324 — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
 
@@ -2434,14 +2434,14 @@ export type AudioInferenceParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG'
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async'
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2
   /** Audio sample rate in Hz. */
-  sampleRate?: number
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000
 }
   [key: string]: unknown
 }
@@ -2589,6 +2589,8 @@ export type WorldInferenceParams = {
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full'
 }
+  /** Runware content marking for the recording of a session. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full'
   [key: string]: unknown
 }
 
@@ -3065,14 +3067,14 @@ export type RoutedAudioInferenceParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG'
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async'
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2
   /** Audio sample rate in Hz. */
-  sampleRate?: number
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000
 }
   [key: string]: unknown
 }
@@ -4987,6 +4989,9 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'alibaba:happyoyster@1.5-adventure': { taskType: 'worldInference', id: 'alibaba-happyoyster-1-5-adventure' },
   'alibaba:happywan@0': { taskType: 'videoInference', id: 'alibaba-happywan' },
   'alibaba:happywan@prime': { taskType: 'videoInference', id: 'alibaba-happywan-prime' },
+  'alibaba:qwen-audio@3.1-asr-flash-filetrans': { taskType: 'caption', id: 'alibaba-qwen-audio-3-1-asr-flash-filetrans' },
+  'alibaba:qwen-audio@3.1-tts-flash': { taskType: 'audioInference', id: 'alibaba-qwen-audio-3-1-tts-flash' },
+  'alibaba:qwen-audio@3.1-tts-next': { taskType: 'audioInference', id: 'alibaba-qwen-audio-3-1-tts-next' },
   'alibaba:qwen-audio@3.1-tts-plus': { taskType: 'audioInference', id: 'alibaba-qwen-audio-3-1-tts-plus' },
   'alibaba:qwen-image-edit@2511': { taskType: 'imageInference', id: 'alibaba-qwen-image-edit-2511' },
   'alibaba:qwen-image@2.0': { taskType: 'imageInference', id: 'alibaba-qwen-image-2-0' },
@@ -4996,6 +5001,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'alibaba:qwen-image@2512': { taskType: 'imageInference', id: 'alibaba-qwen-image-2512' },
   'alibaba:qwen-image@3.0': { taskType: 'imageInference', id: 'alibaba-qwen-image-3-0' },
   'alibaba:qwen-image@3.0-pro': { taskType: 'imageInference', id: 'alibaba-qwen-image-3-0-pro' },
+  'alibaba:qwen-image@3.5': { taskType: 'imageInference', id: 'alibaba-qwen-image-3-5' },
   'alibaba:qwen-image@layered': { taskType: 'imageInference', id: 'alibaba-qwen-image-layered' },
   'alibaba:qwen@3-tts-1.7b-base': { taskType: 'audioInference', id: 'alibaba-qwen3-tts-1-7b-base' },
   'alibaba:qwen@3-tts-1.7b-customvoice': { taskType: 'audioInference', id: 'alibaba-qwen3-tts-1-7b-customvoice' },
@@ -5048,6 +5054,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'bria:51@1': { taskType: 'removeBackground', id: 'bria-video-background-removal' },
   'bria:52@1': { taskType: 'upscale', id: 'bria-image-increase-resolution' },
   'bria:60@1': { taskType: 'videoInference', id: 'bria-video-eraser' },
+  'bria:rmbg@3.0': { taskType: 'removeBackground', id: 'bria-rmbg-3-0' },
   'bytedance:2@1': { taskType: 'videoInference', id: 'bytedance-seedance-1-0-pro' },
   'bytedance:2@2': { taskType: 'videoInference', id: 'bytedance-seedance-1-0-pro-fast' },
   'bytedance:5@0': { taskType: 'imageInference', id: 'bytedance-seedream-4-0' },
@@ -5081,6 +5088,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'exactly:photo@grain-film-look': { taskType: 'imageInference', id: 'exactly-photo-grain-film-look' },
   'exactly:photo@journey': { taskType: 'imageInference', id: 'exactly-photo-journey' },
   'exactly:photo@warm-light': { taskType: 'imageInference', id: 'exactly-photo-warm-light' },
+  'fishaudio:drama@3': { taskType: 'audioInference', id: 'fish-audio-drama-3' },
   'fishaudio:s2.1@pro': { taskType: 'audioInference', id: 'fish-audio-s2-1-pro' },
   'fishaudio:s3@pro': { taskType: 'audioInference', id: 'fish-audio-s3-pro' },
   'google:3@2': { taskType: 'videoInference', id: 'google-veo-3-1' },
@@ -5089,14 +5097,17 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'google:4@2': { taskType: 'imageInference', id: 'google-nano-banana-pro' },
   'google:4@3': { taskType: 'imageInference', id: 'google-nano-banana-2' },
   'google:gemini-nano-banana@3': { taskType: 'imageInference', id: 'google-gemini-nano-banana-3' },
+  'google:gemini-transcribe@1': { taskType: 'caption', id: 'google-gemini-transcribe-1' },
   'google:gemini@3-flash': { taskType: 'textInference', id: 'google-gemini-3-flash' },
   'google:gemini@3.1-flash-lite': { taskType: 'textInference', id: 'google-gemini-3-1-flash-lite' },
   'google:gemini@3.1-pro': { taskType: 'textInference', id: 'google-gemini-3-1-pro' },
   'google:gemini@3.5-flash': { taskType: 'textInference', id: 'google-gemini-3-5-flash' },
+  'google:gemini@3.8-flash-lite-tts': { taskType: 'audioInference', id: 'google-gemini-3-8-flash-lite-tts' },
   'google:gemini@3.8-flash-tts': { taskType: 'audioInference', id: 'google-gemini-3-8-flash-tts' },
   'google:gemini@omni-flash-1.2': { taskType: 'videoInference', id: 'google-gemini-omni-flash-1-2' },
   'google:lyria@3-clip': { taskType: 'audioInference', id: 'google-lyria-3-clip' },
   'google:lyria@3-pro': { taskType: 'audioInference', id: 'google-lyria-3-pro' },
+  'google:lyria@4': { taskType: 'audioInference', id: 'google-lyria-4' },
   'google:nano-banana@2-lite': { taskType: 'imageInference', id: 'google-nano-banana-2-lite' },
   'google:nano-banana@2.1': { taskType: 'imageInference', id: 'google-nano-banana-2-1' },
   'google:veo@3.1-lite': { taskType: 'videoInference', id: 'google-veo-3-1-lite' },
@@ -5111,6 +5122,8 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'heygen:voice@1.0-turbo': { taskType: 'audioInference', id: 'heygen-voice-1-0-turbo' },
   'heygen:voice@1.0-turbo-free': { taskType: 'audioInference', id: 'heygen-voice-1-0-turbo-free' },
   'hyper3d:rodin@gen-2': { taskType: '3dInference', id: 'hyper3d-rodin-gen-2' },
+  'hyper3d:rodin@gen-2.5': { taskType: '3dInference', id: 'hyper3d-rodin-gen-2-5' },
+  'hyper3d:smart-low-poly@0': { taskType: '3dInference', id: 'hyper3d-smart-low-poly' },
   'ideogram:2@1': { taskType: 'imageInference', id: 'ideogram-2a' },
   'ideogram:2@2': { taskType: 'imageInference', id: 'ideogram-2a-remix' },
   'ideogram:3@1': { taskType: 'imageInference', id: 'ideogram-2-0' },
@@ -5181,6 +5194,8 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'meta:muse@video-2': { taskType: 'videoInference', id: 'meta-muse-video-2' },
   'meta:sam@3d': { taskType: '3dInference', id: 'meta-sam-3d-objects' },
   'microsoft:mai-transcribe@2.5': { taskType: 'caption', id: 'microsoft-mai-transcribe-2-5' },
+  'microsoft:mai-voice@2.1': { taskType: 'audioInference', id: 'microsoft-mai-voice-2-1' },
+  'microsoft:mai-voice@2.1-flash': { taskType: 'audioInference', id: 'microsoft-mai-voice-2-1-flash' },
   'microsoft:trellis-2@4b': { taskType: '3dInference', id: 'microsoft-trellis-2' },
   'minimax:1@1': { taskType: 'videoInference', id: 'minimax-01' },
   'minimax:2@1': { taskType: 'videoInference', id: 'minimax-01-director' },
@@ -5366,17 +5381,21 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'tencent:hunyuan-3d@3.1-pro': { taskType: '3dInference', id: 'tencent-hunyuan-3d-3-1-pro' },
   'tencent:hunyuan-3d@3.1-rapid': { taskType: '3dInference', id: 'tencent-hunyuan-3d-3-1-rapid' },
   'tencent:hunyuan-3d@3.6': { taskType: '3dInference', id: 'tencent-hunyuan-3d-3-6' },
+  'tencent:hy-image@3.5': { taskType: 'imageInference', id: 'tencent-hy-image-3-5' },
   'topazlabs:aion@1': { taskType: 'videoInference', id: 'topazlabs-aion-1' },
   'topazlabs:apollo-fast@2': { taskType: 'videoInference', id: 'topazlabs-apollo-fast-2' },
   'topazlabs:apollo@8': { taskType: 'videoInference', id: 'topazlabs-apollo-8' },
   'topazlabs:chronos-fast@3': { taskType: 'videoInference', id: 'topazlabs-chronos-fast-3' },
   'topazlabs:chronos@2': { taskType: 'videoInference', id: 'topazlabs-chronos-2' },
   'topazlabs:face-recovery@3': { taskType: 'upscale', id: 'topazlabs-face-recovery-3' },
+  'topazlabs:hyperion-bit-depth@3': { taskType: 'videoInference', id: 'topazlabs-hyperion-bit-depth-3' },
+  'topazlabs:hyperion-hdr@3': { taskType: 'videoInference', id: 'topazlabs-hyperion-hdr-3' },
   'topazlabs:proteus@4': { taskType: 'upscale', id: 'topazlabs-proteus-4' },
   'topazlabs:starlight-precise@2.5': { taskType: 'upscale', id: 'topazlabs-starlight-precise-2-5' },
   'topazlabs:starlight@2.7': { taskType: 'upscale', id: 'topazlabs-starlight-2-7' },
   'topazlabs:wonder@3.5': { taskType: 'upscale', id: 'topazlabs-wonder-3-5' },
   'topazlabs:wonder@4': { taskType: 'upscale', id: 'topazlabs-wonder-4' },
+  'tripo:p2@0': { taskType: '3dInference', id: 'tripo-p2' },
   'tripo:v3.1@0': { taskType: '3dInference', id: 'tripo-v3-1' },
   'tripo:v3.5@0': { taskType: '3dInference', id: 'tripo-v3-5' },
   'veed:fabric@1.0-hosted': { taskType: 'videoInference', id: 'veed-fabric-1-0-hosted' },
@@ -5388,6 +5407,7 @@ export const models: Record<string, { taskType: string, id: string }> = {
   'vidu:4@1': { taskType: 'videoInference', id: 'vidu-q3' },
   'vidu:4@2': { taskType: 'videoInference', id: 'vidu-q3-turbo' },
   'vidu:q1@image': { taskType: 'imageInference', id: 'vidu-q1-image' },
+  'vidu:q4@preview': { taskType: 'videoInference', id: 'vidu-q4-preview' },
   'xai:grok-imagine@image': { taskType: 'imageInference', id: 'xai-grok-imagine-image' },
   'xai:grok-imagine@image-2.0': { taskType: 'imageInference', id: 'xai-grok-imagine-image-2-0' },
   'xai:grok-imagine@video': { taskType: 'videoInference', id: 'xai-grok-imagine-video' },
@@ -5405,6 +5425,9 @@ export type ModelAIR =
   | 'alibaba:happyoyster@1.5-adventure'
   | 'alibaba:happywan@0'
   | 'alibaba:happywan@prime'
+  | 'alibaba:qwen-audio@3.1-asr-flash-filetrans'
+  | 'alibaba:qwen-audio@3.1-tts-flash'
+  | 'alibaba:qwen-audio@3.1-tts-next'
   | 'alibaba:qwen-audio@3.1-tts-plus'
   | 'alibaba:qwen-image-edit@2511'
   | 'alibaba:qwen-image@2.0'
@@ -5414,6 +5437,7 @@ export type ModelAIR =
   | 'alibaba:qwen-image@2512'
   | 'alibaba:qwen-image@3.0'
   | 'alibaba:qwen-image@3.0-pro'
+  | 'alibaba:qwen-image@3.5'
   | 'alibaba:qwen-image@layered'
   | 'alibaba:qwen@3-tts-1.7b-base'
   | 'alibaba:qwen@3-tts-1.7b-customvoice'
@@ -5466,6 +5490,7 @@ export type ModelAIR =
   | 'bria:51@1'
   | 'bria:52@1'
   | 'bria:60@1'
+  | 'bria:rmbg@3.0'
   | 'bytedance:2@1'
   | 'bytedance:2@2'
   | 'bytedance:5@0'
@@ -5499,6 +5524,7 @@ export type ModelAIR =
   | 'exactly:photo@grain-film-look'
   | 'exactly:photo@journey'
   | 'exactly:photo@warm-light'
+  | 'fishaudio:drama@3'
   | 'fishaudio:s2.1@pro'
   | 'fishaudio:s3@pro'
   | 'google:3@2'
@@ -5507,14 +5533,17 @@ export type ModelAIR =
   | 'google:4@2'
   | 'google:4@3'
   | 'google:gemini-nano-banana@3'
+  | 'google:gemini-transcribe@1'
   | 'google:gemini@3-flash'
   | 'google:gemini@3.1-flash-lite'
   | 'google:gemini@3.1-pro'
   | 'google:gemini@3.5-flash'
+  | 'google:gemini@3.8-flash-lite-tts'
   | 'google:gemini@3.8-flash-tts'
   | 'google:gemini@omni-flash-1.2'
   | 'google:lyria@3-clip'
   | 'google:lyria@3-pro'
+  | 'google:lyria@4'
   | 'google:nano-banana@2-lite'
   | 'google:nano-banana@2.1'
   | 'google:veo@3.1-lite'
@@ -5529,6 +5558,8 @@ export type ModelAIR =
   | 'heygen:voice@1.0-turbo'
   | 'heygen:voice@1.0-turbo-free'
   | 'hyper3d:rodin@gen-2'
+  | 'hyper3d:rodin@gen-2.5'
+  | 'hyper3d:smart-low-poly@0'
   | 'ideogram:2@1'
   | 'ideogram:2@2'
   | 'ideogram:3@1'
@@ -5599,6 +5630,8 @@ export type ModelAIR =
   | 'meta:muse@video-2'
   | 'meta:sam@3d'
   | 'microsoft:mai-transcribe@2.5'
+  | 'microsoft:mai-voice@2.1'
+  | 'microsoft:mai-voice@2.1-flash'
   | 'microsoft:trellis-2@4b'
   | 'minimax:1@1'
   | 'minimax:2@1'
@@ -5784,17 +5817,21 @@ export type ModelAIR =
   | 'tencent:hunyuan-3d@3.1-pro'
   | 'tencent:hunyuan-3d@3.1-rapid'
   | 'tencent:hunyuan-3d@3.6'
+  | 'tencent:hy-image@3.5'
   | 'topazlabs:aion@1'
   | 'topazlabs:apollo-fast@2'
   | 'topazlabs:apollo@8'
   | 'topazlabs:chronos-fast@3'
   | 'topazlabs:chronos@2'
   | 'topazlabs:face-recovery@3'
+  | 'topazlabs:hyperion-bit-depth@3'
+  | 'topazlabs:hyperion-hdr@3'
   | 'topazlabs:proteus@4'
   | 'topazlabs:starlight-precise@2.5'
   | 'topazlabs:starlight@2.7'
   | 'topazlabs:wonder@3.5'
   | 'topazlabs:wonder@4'
+  | 'tripo:p2@0'
   | 'tripo:v3.1@0'
   | 'tripo:v3.5@0'
   | 'veed:fabric@1.0-hosted'
@@ -5806,6 +5843,7 @@ export type ModelAIR =
   | 'vidu:4@1'
   | 'vidu:4@2'
   | 'vidu:q1@image'
+  | 'vidu:q4@preview'
   | 'xai:grok-imagine@image'
   | 'xai:grok-imagine@image-2.0'
   | 'xai:grok-imagine@video'

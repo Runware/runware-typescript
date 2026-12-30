@@ -1,5 +1,5 @@
 /**
- * AUTO-GENERATED from schema-map@20261223155217 — do not edit manually.
+ * AUTO-GENERATED from schema-map@20261230160324 — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
 import type { ModelAIR } from './task-map.js'
@@ -138,6 +138,101 @@ export type AlibabaHappywanPrimeResult = {
   videoDataURI?: string
   /** Flag indicating if NSFW content was detected. */
   NSFWContent?: boolean
+}
+
+/**
+ * Result of `alibaba:qwen-audio@3.1-asr-flash-filetrans`.
+ */
+export type AlibabaQwenAudio31AsrFlashFiletransResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'caption'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** Text generated from the input. */
+  text: string
+  /** Transcript in segments. Present when `settings.timestamps` is `segment` or `word`, or when `settings.diarization` is on. */
+  structuredData?: {
+  /** Sentences of the transcript in the order they are spoken. */
+  segments: {
+  /** End of the segment, in seconds from the beginning of the audio. */
+  end: number
+  /** Speaker of the segment, numbered from 0. Present when `settings.diarization` is on. */
+  speaker?: number
+  /** Start of the segment, in seconds from the beginning of the audio. */
+  start: number
+  /** Transcript of the segment. */
+  text: string
+  /** Words of the segment, each with the punctuation that follows it. In Chinese, Japanese and Thai, an entry can be part of a word or more than one. Present when `settings.timestamps` is `word`. */
+  words?: {
+  /** End of the word, in seconds from the beginning of the audio. */
+  end: number
+  /** Start of the word, in seconds from the beginning of the audio. */
+  start: number
+  /** Word as transcribed. */
+  text: string
+}[]
+}[]
+}
+}
+
+/**
+ * Result of `alibaba:qwen-audio@3.1-tts-flash`.
+ */
+export type AlibabaQwenAudio31TtsFlashResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'audioInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** UUID of the output audio. */
+  audioUUID: string
+  /** URL of the output audio. */
+  audioURL?: string
+  /** Base64-encoded audio data. */
+  audioBase64Data?: string
+  /** Data URI of the output audio. */
+  audioDataURI?: string
+}
+
+/**
+ * Result of `alibaba:qwen-audio@3.1-tts-next`.
+ */
+export type AlibabaQwenAudio31TtsNextResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'audioInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** UUID of the output audio. */
+  audioUUID: string
+  /** URL of the output audio. */
+  audioURL?: string
+  /** Base64-encoded audio data. */
+  audioBase64Data?: string
+  /** Data URI of the output audio. */
+  audioDataURI?: string
+  /** Generated output artifacts. */
+  outputs?: {
+  /** Generated output files. A request with a video returns it with the new audio. */
+  files?: {
+  /** What the file holds. */
+  role: 'video'
+  /** UUID of the output file. */
+  uuid: string
+  /** URL of the output file. */
+  url: string
+}[]
+}
 }
 
 /**
@@ -344,6 +439,32 @@ export type AlibabaQwenImage30Result = {
  * Result of `alibaba:qwen-image@3.0-pro`.
  */
 export type AlibabaQwenImage30ProResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'imageInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** UUID of the output image. */
+  imageUUID: string
+  /** URL of the output image. */
+  imageURL?: string
+  /** Base64-encoded image data. */
+  imageBase64Data?: string
+  /** Data URI of the output image. */
+  imageDataURI?: string
+  /** The seed used for generation. If none was provided, shows the randomly generated seed. */
+  seed?: number
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
+ * Result of `alibaba:qwen-image@3.5`.
+ */
+export type AlibabaQwenImage35Result = {
   /** Identifier for the type of task this response belongs to. */
   taskType: 'imageInference'
   /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
@@ -1831,6 +1952,30 @@ export type BriaVideoEraserResult = {
 }
 
 /**
+ * Result of `bria:rmbg@3.0`.
+ */
+export type BriaRmbg30Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'removeBackground'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** UUID of the output image. */
+  imageUUID: string
+  /** URL of the output image. */
+  imageURL?: string
+  /** Base64-encoded image data. */
+  imageBase64Data?: string
+  /** Data URI of the output image. */
+  imageDataURI?: string
+  /** UUID of the input image the background was removed from. */
+  inputImageUUID?: string
+}
+
+/**
  * Result of `bytedance:2@1`.
  */
 export type BytedanceSeedance10ProResult = {
@@ -2773,6 +2918,28 @@ export type ExactlyPhotoWarmLightResult = {
 }
 
 /**
+ * Result of `fishaudio:drama@3`.
+ */
+export type FishAudioDrama3Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'audioInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** UUID of the output audio. */
+  audioUUID: string
+  /** URL of the output audio. */
+  audioURL?: string
+  /** Base64-encoded audio data. */
+  audioBase64Data?: string
+  /** Data URI of the output audio. */
+  audioDataURI?: string
+}
+
+/**
  * Result of `fishaudio:s2.1@pro`.
  */
 export type FishAudioS21ProResult = {
@@ -3022,6 +3189,47 @@ export type GoogleGeminiNanoBanana3Result = {
 }
 
 /**
+ * Result of `google:gemini-transcribe@1`.
+ */
+export type GoogleGeminiTranscribe1Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'caption'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** Text generated from the input. */
+  text: string
+  /** Transcript in segments. Present when `settings.timestamps` is `segment` or `word`, or when `settings.diarization` is on. */
+  structuredData?: {
+  /** Parts of the transcript in the order they are spoken. With `settings.diarization` on, a new one starts when the speaker changes. */
+  segments: {
+  /** End of the segment, in seconds from the beginning of the audio. */
+  end: number
+  /** Language detected in the segment. Absent when `settings.language` is set. */
+  language?: string
+  /** Speaker of the segment, numbered from 0. Present when `settings.diarization` is on. */
+  speaker?: number
+  /** Start of the segment, in seconds from the beginning of the audio. */
+  start: number
+  /** Transcript of the segment. */
+  text: string
+  /** Words of the segment, each with the punctuation that follows it. In Chinese and Japanese, most entries are a single character. Present when `settings.timestamps` is `word`. */
+  words?: {
+  /** End of the word, in seconds from the beginning of the audio. */
+  end: number
+  /** Start of the word, in seconds from the beginning of the audio. */
+  start: number
+  /** Word as transcribed. */
+  text: string
+}[]
+}[]
+}
+}
+
+/**
  * Result of `google:gemini@3-flash`.
  */
 export type GoogleGemini3FlashResult = {
@@ -3252,6 +3460,67 @@ export type GoogleGemini35FlashResult = {
 }
 
 /**
+ * Result of `google:gemini@3.8-flash-lite-tts`.
+ */
+export type GoogleGemini38FlashLiteTtsResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'audioInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** UUID of the output audio. */
+  audioUUID: string
+  /** URL of the output audio. */
+  audioURL?: string
+  /** Base64-encoded audio data. */
+  audioBase64Data?: string
+  /** Data URI of the output audio. */
+  audioDataURI?: string
+  /** Token usage statistics for the request. */
+  usage?: {
+  /** Every input token, cached ones included. */
+  promptTokens: number
+  /** Every output token, reasoning included. */
+  completionTokens: number
+  /** The sum of promptTokens and completionTokens. */
+  totalTokens: number
+  /** Deprecated in favor of completionTokensDetails.reasoningTokens. Output tokens spent reasoning, sent by some text models only. */
+  thinkingTokens?: number
+  /** Input tokens by kind. Only the kinds the model reports are present. */
+  promptTokensDetails?: {
+  /** Input tokens from text. */
+  textTokens?: number
+  /** Input tokens from images. */
+  imageTokens?: number
+  /** Input tokens from video. */
+  videoTokens?: number
+  /** Input tokens from audio. */
+  audioTokens?: number
+  /** Input tokens read from the provider's cache. They are part of promptTokens. */
+  cachedTokens?: number
+  /** Input tokens written into the provider's cache. They are part of promptTokens. */
+  cacheCreationTokens?: number
+}
+  /** Output tokens by kind. Only the kinds the model reports are present. */
+  completionTokensDetails?: {
+  /** Output tokens of text. */
+  textTokens?: number
+  /** Output tokens of images. */
+  imageTokens?: number
+  /** Output tokens of video. */
+  videoTokens?: number
+  /** Output tokens of audio. */
+  audioTokens?: number
+  /** Output tokens the model spent reasoning before it answered. They are part of completionTokens. */
+  reasoningTokens?: number
+}
+}
+}
+
+/**
  * Result of `google:gemini@3.8-flash-tts`.
  */
 export type GoogleGemini38FlashTtsResult = {
@@ -3430,6 +3699,37 @@ export type GoogleLyria3ProResult = {
   /** Generated output artifacts. */
   outputs?: {
   /** Lyrics of the generated track. */
+  lyrics?: string
+}
+}
+
+/**
+ * Result of `google:lyria@4`.
+ */
+export type GoogleLyria4Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'audioInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** UUID of the output audio. */
+  audioUUID: string
+  /** URL of the output audio. */
+  audioURL?: string
+  /** Base64-encoded audio data. */
+  audioBase64Data?: string
+  /** Data URI of the output audio. */
+  audioDataURI?: string
+  /** The seed used for generation. If none was provided, shows the randomly generated seed. */
+  seed?: number
+  /** Generated output artifacts. */
+  outputs?: {
+  /** ID of the generated audio. Provide it as `inputs.audioId` within 55 days, from the same organization, to edit the audio in a follow-up request. */
+  audioId?: string
+  /** Lyrics of the generated track. A tag such as `[Verse]` precedes each section. Not returned for an instrumental track. An edit returns only the sections whose words it changed, and no `lyrics` when it keeps them all. */
   lyrics?: string
 }
 }
@@ -3867,6 +4167,60 @@ export type Hyper3dRodinGen2Result = {
 }
   /** The seed used for generation. If none was provided, shows the randomly generated seed. */
   seed?: number
+}
+
+/**
+ * Result of `hyper3d:rodin@gen-2.5`.
+ */
+export type Hyper3dRodinGen25Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: '3dInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** Generated output artifacts. */
+  outputs: {
+  /** Generated output files. */
+  files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
+  /** UUID of the output file. */
+  uuid: string
+  /** URL of the output file. */
+  url: string
+}[]
+}
+  /** The seed used for generation. If none was provided, shows the randomly generated seed. */
+  seed?: number
+}
+
+/**
+ * Result of `hyper3d:smart-low-poly@0`.
+ */
+export type Hyper3dSmartLowPolyResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: '3dInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** Generated output artifacts. */
+  outputs: {
+  /** Generated output files. */
+  files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
+  /** UUID of the output file. */
+  uuid: string
+  /** URL of the output file. */
+  url: string
+}[]
+}
 }
 
 /**
@@ -5672,6 +6026,50 @@ export type MicrosoftMaiTranscribe25Result = {
 }[]
 }[]
 }
+}
+
+/**
+ * Result of `microsoft:mai-voice@2.1`.
+ */
+export type MicrosoftMaiVoice21Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'audioInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** UUID of the output audio. */
+  audioUUID: string
+  /** URL of the output audio. */
+  audioURL?: string
+  /** Base64-encoded audio data. */
+  audioBase64Data?: string
+  /** Data URI of the output audio. */
+  audioDataURI?: string
+}
+
+/**
+ * Result of `microsoft:mai-voice@2.1-flash`.
+ */
+export type MicrosoftMaiVoice21FlashResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'audioInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** UUID of the output audio. */
+  audioUUID: string
+  /** URL of the output audio. */
+  audioURL?: string
+  /** Base64-encoded audio data. */
+  audioBase64Data?: string
+  /** Data URI of the output audio. */
+  audioDataURI?: string
 }
 
 /**
@@ -10819,6 +11217,30 @@ export type TencentHunyuan3d36Result = {
 }
 
 /**
+ * Result of `tencent:hy-image@3.5`.
+ */
+export type TencentHyImage35Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'imageInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** UUID of the output image. */
+  imageUUID: string
+  /** URL of the output image. */
+  imageURL?: string
+  /** Base64-encoded image data. */
+  imageBase64Data?: string
+  /** Data URI of the output image. */
+  imageDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
  * Result of `topazlabs:aion@1`.
  */
 export type TopazlabsAion1Result = {
@@ -10963,6 +11385,54 @@ export type TopazlabsFaceRecovery3Result = {
 }
 
 /**
+ * Result of `topazlabs:hyperion-bit-depth@3`.
+ */
+export type TopazlabsHyperionBitDepth3Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
+ * Result of `topazlabs:hyperion-hdr@3`.
+ */
+export type TopazlabsHyperionHdr3Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
  * Result of `topazlabs:proteus@4`.
  */
 export type TopazlabsProteus4Result = {
@@ -11074,6 +11544,34 @@ export type TopazlabsWonder4Result = {
   imageDataURI?: string
   /** UUID of the input image that was upscaled. */
   inputImageUUID?: string
+}
+
+/**
+ * Result of `tripo:p2@0`.
+ */
+export type TripoP2Result = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: '3dInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** Generated output artifacts. */
+  outputs: {
+  /** Generated output files. */
+  files: {
+  /** What an extra output file is, such as `lowPoly` for the low-poly version of a 3D model. The main output file carries no role. */
+  role?: string
+  /** UUID of the output file. */
+  uuid: string
+  /** URL of the output file. */
+  url: string
+}[]
+}
+  /** The seed used for generation. If none was provided, shows the randomly generated seed. */
+  seed?: number
 }
 
 /**
@@ -11365,6 +11863,32 @@ export type ViduQ1ImageResult = {
 }
 
 /**
+ * Result of `vidu:q4@preview`.
+ */
+export type ViduQ4PreviewResult = {
+  /** Identifier for the type of task this response belongs to. */
+  taskType: 'videoInference'
+  /** UUID v4 identifier echoed from the original request, used to match async responses to their tasks. */
+  taskUUID: string
+  /** Amount charged for the task in USD, after any discount. Present when `includeCost` is `true` in the request. */
+  cost?: number
+  /** Task cost in USD at list price, before your organization's discount. Present when `includeCost` is `true` in the request and a discount applies to the task. */
+  listCost?: number
+  /** UUID of the output video. */
+  videoUUID: string
+  /** URL of the output video. */
+  videoURL?: string
+  /** Base64-encoded video data. */
+  videoBase64Data?: string
+  /** Data URI of the output video. */
+  videoDataURI?: string
+  /** The seed used for generation. If none was provided, shows the randomly generated seed. */
+  seed?: number
+  /** Flag indicating if NSFW content was detected. */
+  NSFWContent?: boolean
+}
+
+/**
  * Result of `xai:grok-imagine@image`.
  */
 export type XaiGrokImagineImageResult = {
@@ -11630,6 +12154,9 @@ export type ModelResultMap = {
   'alibaba:happyoyster@1.5-adventure': AlibabaHappyoyster15AdventureResult
   'alibaba:happywan@0': AlibabaHappywanResult
   'alibaba:happywan@prime': AlibabaHappywanPrimeResult
+  'alibaba:qwen-audio@3.1-asr-flash-filetrans': AlibabaQwenAudio31AsrFlashFiletransResult
+  'alibaba:qwen-audio@3.1-tts-flash': AlibabaQwenAudio31TtsFlashResult
+  'alibaba:qwen-audio@3.1-tts-next': AlibabaQwenAudio31TtsNextResult
   'alibaba:qwen-audio@3.1-tts-plus': AlibabaQwenAudio31TtsPlusResult
   'alibaba:qwen-image-edit@2511': AlibabaQwenImageEdit2511Result
   'alibaba:qwen-image@2.0': AlibabaQwenImage20Result
@@ -11639,6 +12166,7 @@ export type ModelResultMap = {
   'alibaba:qwen-image@2512': AlibabaQwenImage2512Result
   'alibaba:qwen-image@3.0': AlibabaQwenImage30Result
   'alibaba:qwen-image@3.0-pro': AlibabaQwenImage30ProResult
+  'alibaba:qwen-image@3.5': AlibabaQwenImage35Result
   'alibaba:qwen-image@layered': AlibabaQwenImageLayeredResult
   'alibaba:qwen@3-tts-1.7b-base': AlibabaQwen3Tts17bBaseResult
   'alibaba:qwen@3-tts-1.7b-customvoice': AlibabaQwen3Tts17bCustomvoiceResult
@@ -11691,6 +12219,7 @@ export type ModelResultMap = {
   'bria:51@1': BriaVideoBackgroundRemovalResult
   'bria:52@1': BriaImageIncreaseResolutionResult
   'bria:60@1': BriaVideoEraserResult
+  'bria:rmbg@3.0': BriaRmbg30Result
   'bytedance:2@1': BytedanceSeedance10ProResult
   'bytedance:2@2': BytedanceSeedance10ProFastResult
   'bytedance:5@0': BytedanceSeedream40Result
@@ -11724,6 +12253,7 @@ export type ModelResultMap = {
   'exactly:photo@grain-film-look': ExactlyPhotoGrainFilmLookResult
   'exactly:photo@journey': ExactlyPhotoJourneyResult
   'exactly:photo@warm-light': ExactlyPhotoWarmLightResult
+  'fishaudio:drama@3': FishAudioDrama3Result
   'fishaudio:s2.1@pro': FishAudioS21ProResult
   'fishaudio:s3@pro': FishAudioS3ProResult
   'google:3@2': GoogleVeo31Result
@@ -11732,14 +12262,17 @@ export type ModelResultMap = {
   'google:4@2': GoogleNanoBananaProResult
   'google:4@3': GoogleNanoBanana2Result
   'google:gemini-nano-banana@3': GoogleGeminiNanoBanana3Result
+  'google:gemini-transcribe@1': GoogleGeminiTranscribe1Result
   'google:gemini@3-flash': GoogleGemini3FlashResult
   'google:gemini@3.1-flash-lite': GoogleGemini31FlashLiteResult
   'google:gemini@3.1-pro': GoogleGemini31ProResult
   'google:gemini@3.5-flash': GoogleGemini35FlashResult
+  'google:gemini@3.8-flash-lite-tts': GoogleGemini38FlashLiteTtsResult
   'google:gemini@3.8-flash-tts': GoogleGemini38FlashTtsResult
   'google:gemini@omni-flash-1.2': GoogleGeminiOmniFlash12Result
   'google:lyria@3-clip': GoogleLyria3ClipResult
   'google:lyria@3-pro': GoogleLyria3ProResult
+  'google:lyria@4': GoogleLyria4Result
   'google:nano-banana@2-lite': GoogleNanoBanana2LiteResult
   'google:nano-banana@2.1': GoogleNanoBanana21Result
   'google:veo@3.1-lite': GoogleVeo31LiteResult
@@ -11754,6 +12287,8 @@ export type ModelResultMap = {
   'heygen:voice@1.0-turbo': HeygenVoice10TurboResult
   'heygen:voice@1.0-turbo-free': HeygenVoice10TurboFreeResult
   'hyper3d:rodin@gen-2': Hyper3dRodinGen2Result
+  'hyper3d:rodin@gen-2.5': Hyper3dRodinGen25Result
+  'hyper3d:smart-low-poly@0': Hyper3dSmartLowPolyResult
   'ideogram:2@1': Ideogram2aResult
   'ideogram:2@2': Ideogram2aRemixResult
   'ideogram:3@1': Ideogram20Result
@@ -11824,6 +12359,8 @@ export type ModelResultMap = {
   'meta:muse@video-2': MetaMuseVideo2Result
   'meta:sam@3d': MetaSam3dObjectsResult
   'microsoft:mai-transcribe@2.5': MicrosoftMaiTranscribe25Result
+  'microsoft:mai-voice@2.1': MicrosoftMaiVoice21Result
+  'microsoft:mai-voice@2.1-flash': MicrosoftMaiVoice21FlashResult
   'microsoft:trellis-2@4b': MicrosoftTrellis2Result
   'minimax:1@1': Minimax01Result
   'minimax:2@1': Minimax01DirectorResult
@@ -12009,17 +12546,21 @@ export type ModelResultMap = {
   'tencent:hunyuan-3d@3.1-pro': TencentHunyuan3d31ProResult
   'tencent:hunyuan-3d@3.1-rapid': TencentHunyuan3d31RapidResult
   'tencent:hunyuan-3d@3.6': TencentHunyuan3d36Result
+  'tencent:hy-image@3.5': TencentHyImage35Result
   'topazlabs:aion@1': TopazlabsAion1Result
   'topazlabs:apollo-fast@2': TopazlabsApolloFast2Result
   'topazlabs:apollo@8': TopazlabsApollo8Result
   'topazlabs:chronos-fast@3': TopazlabsChronosFast3Result
   'topazlabs:chronos@2': TopazlabsChronos2Result
   'topazlabs:face-recovery@3': TopazlabsFaceRecovery3Result
+  'topazlabs:hyperion-bit-depth@3': TopazlabsHyperionBitDepth3Result
+  'topazlabs:hyperion-hdr@3': TopazlabsHyperionHdr3Result
   'topazlabs:proteus@4': TopazlabsProteus4Result
   'topazlabs:starlight-precise@2.5': TopazlabsStarlightPrecise25Result
   'topazlabs:starlight@2.7': TopazlabsStarlight27Result
   'topazlabs:wonder@3.5': TopazlabsWonder35Result
   'topazlabs:wonder@4': TopazlabsWonder4Result
+  'tripo:p2@0': TripoP2Result
   'tripo:v3.1@0': TripoV31Result
   'tripo:v3.5@0': TripoV35Result
   'veed:fabric@1.0-hosted': VeedFabric10HostedResult
@@ -12031,6 +12572,7 @@ export type ModelResultMap = {
   'vidu:4@1': ViduQ3Result
   'vidu:4@2': ViduQ3TurboResult
   'vidu:q1@image': ViduQ1ImageResult
+  'vidu:q4@preview': ViduQ4PreviewResult
   'xai:grok-imagine@image': XaiGrokImagineImageResult
   'xai:grok-imagine@image-2.0': XaiGrokImagineImage20Result
   'xai:grok-imagine@video': XaiGrokImagineVideoResult

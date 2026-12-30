@@ -1,5 +1,5 @@
 /**
- * AUTO-GENERATED from schema-map@20261223155217 — do not edit manually.
+ * AUTO-GENERATED from schema-map@20261230160324 — do not edit manually.
  * Run: bun run scripts/generate-types.ts
  */
 import type { ModelAIR } from './task-map.js'
@@ -164,7 +164,7 @@ export type AlibabaHappyoyster15AdventureParams = {
   /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. Every session of the world uses it. */
   resolution?: '480p' | '720p' | undefined
   /** Maximum length of the session in seconds. The session ends earlier when the client leaves it. */
-  duration?: 60 | 90 | 120 | undefined
+  duration?: number | undefined
   /** Global inference settings. */
   settings?: {
   /** Point of view of the camera in the world. */
@@ -189,6 +189,8 @@ export type AlibabaHappyoyster15AdventureParams = {
   /** Safety checking mode for video generation. */
   mode?: 'fast' | 'full' | undefined
 } | undefined
+  /** Runware content marking for the recording of a session. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full' | undefined
 }
 
 /**
@@ -346,6 +348,158 @@ export type AlibabaHappywanPrimeParams = {
 }
 
 /**
+ * Params for `alibaba:qwen-audio@3.1-asr-flash-filetrans`.
+ */
+export type AlibabaQwenAudio31AsrFlashFiletransParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'alibaba:qwen-audio@3.1-asr-flash-filetrans'
+  /** Input assets for the task. */
+  inputs: {
+  /** Audio input (UUID or URL). Recording to transcribe, or an MP4 video, whose first audio track is transcribed. */
+  audio: string
+}
+  /** Global inference settings. */
+  settings?: {
+  /** Speaker separation. The transcript comes back in segments, each labeled with its speaker. */
+  diarization?: boolean | undefined
+  /** Transcript in the Chinese dialect spoken, such as Cantonese, instead of in Mandarin. */
+  keepDialect?: boolean | undefined
+  /** Language spoken in the audio, as a hint for recognition. Detected from the audio when omitted. */
+  language?: 'ar' | 'bg' | 'cs' | 'da' | 'de' | 'el' | 'en' | 'es' | 'fi' | 'fil' | 'fr' | 'hi' | 'hr' | 'hu' | 'id' | 'it' | 'ja' | 'ko' | 'ms' | 'nb' | 'nl' | 'pl' | 'pt' | 'ro' | 'ru' | 'sk' | 'sv' | 'th' | 'vi' | 'zh' | undefined
+  /** Expected number of speakers, as a hint for `settings.diarization`. Estimated from the audio when omitted. */
+  speakerCount?: number | undefined
+  /** Timing returned with the transcript. */
+  timestamps?: 'none' | 'segment' | 'word' | undefined
+  /** Names and terms the audio contains, to recognize them better. The first 50 weigh the most. Each term takes at most 30 bytes in UTF-8. */
+  vocabulary?: readonly string[] | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'caption' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+}
+
+/**
+ * Params for `alibaba:qwen-audio@3.1-tts-flash`.
+ */
+export type AlibabaQwenAudio31TtsFlashParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'alibaba:qwen-audio@3.1-tts-flash'
+  /** Input assets for the task. */
+  inputs?: {
+  /** Audio input (UUID or URL). Recording of one speaker to clone the voice from, with a sample rate of 16 kHz or more. */
+  audio?: string | undefined
+} | undefined
+  /** Delivery direction for the speech, such as emotion, pace or role. A Chinese character counts as two toward the maximum length. */
+  positivePrompt?: string | undefined
+  /** Settings for speech generation. */
+  speech: {
+  /** Text to convert to speech. Tags such as `[excited]` and `[whispers]` set the emotion of what follows, and tags such as `[laughing]` and `[sighing]` add a sound. A text wrapped in `<speak>` is read as SSML, with `<break>`, `<sub>` and `<say-as>`, and must escape `&` and `<`. A Chinese character counts as two toward the maximum length. */
+  text: string
+  /** Voice identifier to use for speech generation. */
+  voice?: 'longanhuan_v3.1' | 'longanlingxin_v3.1' | 'longanfengyue_v3.1' | 'xunanchuan_v3.1' | 'Emily_v3.1' | 'Luna_v3.1' | 'Eric_v3.1' | 'Luca_v3.1' | 'Abby_v3.1' | 'Annie_v3.1' | 'Ava_v3.1' | 'Beth_v3.1' | 'Betty_v3.1' | 'Cally_v3.1' | 'Cindy_v3.1' | 'Donna_v3.1' | 'Andy_v3.1' | 'Brian_v3.1' | 'David_v3.1' | 'qwen-audio-3.1-tts-flash-lente_af' | 'qwen-audio-3.1-tts-flash-drita_sq' | 'qwen-audio-3.1-tts-flash-naseem_ar' | 'qwen-audio-3.1-tts-flash-luys_hy' | 'qwen-audio-3.1-tts-flash-ishiq_az' | 'qwen-audio-3.1-tts-flash-zorka_be' | 'qwen-audio-3.1-tts-flash-vedrina_bs' | 'qwen-audio-3.1-tts-flash-aurora_pt_br' | 'qwen-audio-3.1-tts-flash-zora_bg' | 'qwen-audio-3.1-tts-flash-layaung_my' | 'qwen-audio-3.1-tts-flash-alba_ca' | 'qwen-audio-3.1-tts-flash-bituon_ceb' | 'qwen-audio-3.1-tts-flash-lipa_hr' | 'qwen-audio-3.1-tts-flash-jitrenka_cs' | 'qwen-audio-3.1-tts-flash-birk_da' | 'qwen-audio-3.1-tts-flash-linde_nl' | 'qwen-audio-3.1-tts-flash-sade_et' | 'qwen-audio-3.1-tts-flash-hiraya_tl' | 'qwen-audio-3.1-tts-flash-aava_fi' | 'qwen-audio-3.1-tts-flash-aube_fr' | 'qwen-audio-3.1-tts-flash-tsiskari_ka' | 'qwen-audio-3.1-tts-flash-lerche_de' | 'qwen-audio-3.1-tts-flash-avgi_el' | 'qwen-audio-3.1-tts-flash-or_he' | 'qwen-audio-3.1-tts-flash-svar_hi' | 'qwen-audio-3.1-tts-flash-hajnal_hu' | 'qwen-audio-3.1-tts-flash-birta_is' | 'qwen-audio-3.1-tts-flash-embun_id' | 'qwen-audio-3.1-tts-flash-rugiada_it' | 'qwen-audio-3.1-tts-flash-nagi_ja' | 'qwen-audio-3.1-tts-flash-arai_kk' | 'qwen-audio-3.1-tts-flash-romduol_km' | 'qwen-audio-3.1-tts-flash-haneul_ko' | 'qwen-audio-3.1-tts-flash-dao_lo' | 'qwen-audio-3.1-tts-flash-lumen_la' | 'qwen-audio-3.1-tts-flash-rasa_lv' | 'qwen-audio-3.1-tts-flash-ausra_lt' | 'qwen-audio-3.1-tts-flash-staer_lb' | 'qwen-audio-3.1-tts-flash-bayu_ms' | 'qwen-audio-3.1-tts-flash-nilaav_ml' | 'qwen-audio-3.1-tts-flash-zerniq_mt' | 'qwen-audio-3.1-tts-flash-brisa_es_mx' | 'qwen-audio-3.1-tts-flash-ayalguu_mn' | 'qwen-audio-3.1-tts-flash-kiran_ne' | 'qwen-audio-3.1-tts-flash-solglimt_nn' | 'qwen-audio-3.1-tts-flash-ava_fa' | 'qwen-audio-3.1-tts-flash-zorza_pl' | 'qwen-audio-3.1-tts-flash-farol_pt' | 'qwen-audio-3.1-tts-flash-senin_ro' | 'qwen-audio-3.1-tts-flash-veter_ru' | 'qwen-audio-3.1-tts-flash-jasna_sr' | 'qwen-audio-3.1-tts-flash-zetwal_crs' | 'qwen-audio-3.1-tts-flash-aruna_si' | 'qwen-audio-3.1-tts-flash-iskra_sk' | 'qwen-audio-3.1-tts-flash-zarja_sl' | 'qwen-audio-3.1-tts-flash-albor_es' | 'qwen-audio-3.1-tts-flash-nuru_sw' | 'qwen-audio-3.1-tts-flash-glimma_sv' | 'qwen-audio-3.1-tts-flash-nila_ta' | 'qwen-audio-3.1-tts-flash-vennela_te' | 'qwen-audio-3.1-tts-flash-sailom_th' | 'qwen-audio-3.1-tts-flash-deniz_tr' | 'qwen-audio-3.1-tts-flash-zoria_uk' | 'qwen-audio-3.1-tts-flash-sahar_ur' | 'qwen-audio-3.1-tts-flash-may_vi' | undefined
+  /** Language code for speech generation. Sets how numbers, abbreviations and symbols are read and, for a Chinese dialect, the accent. Detected from the text when omitted. */
+  language?: 'ar' | 'de' | 'en' | 'es' | 'fil' | 'fr' | 'id' | 'it' | 'ja' | 'ko' | 'ms' | 'pt' | 'ru' | 'th' | 'vi' | 'zh' | 'zh-yue' | 'zh-ne' | 'zh-gs' | 'zh-gz' | 'zh-ha' | 'zh-he' | 'zh-hb' | 'zh-hn' | 'zh-nx' | 'zh-sx' | 'zh-shan' | 'zh-sd' | 'zh-qd' | 'zh-sc' | 'zh-cq' | 'zh-yn' | 'zh-jx' | 'zh-zj' | 'zh-nb' | 'zh-sh' | 'other' | undefined
+  /** Volume level of the generated speech. `0` is silent. */
+  volume?: number | undefined
+  /** Playback speed of the generated speech. */
+  speed?: number | undefined
+}
+  /** Identifier for the type of task being performed. */
+  taskType?: 'audioInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full' | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Audio output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated audio. */
+  outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  audioSettings?: {
+  /** Audio bitrate in kbps. */
+  bitrate?: number | undefined
+  /** Number of audio channels. 1 for mono, 2 for stereo. */
+  channels?: 1 | 2 | undefined
+  /** Audio sample rate in Hz. */
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
+} | undefined
+}
+
+/**
+ * Params for `alibaba:qwen-audio@3.1-tts-next`.
+ */
+export type AlibabaQwenAudio31TtsNextParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'alibaba:qwen-audio@3.1-tts-next'
+  /** Input assets for the task. */
+  inputs?: {
+  /** List of reference videos (UUID or URL). The generated audio follows the video and lasts as long as it does, and the video is returned with that audio. */
+  referenceVideos?: readonly string[] | undefined
+  /** List of reference audios (UUID or URL). Voices to clone. Reference them in `positivePrompt` in array order as `@voice1` to `@voice3`. Each voice referenced there needs its audio. */
+  referenceAudios?: readonly string[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. Lines to speak go in quotes, and a written dialogue fails past about two minutes of audio. The prompt can also state the spoken language and the length of the audio. */
+  positivePrompt: string
+  /** Settings for speech generation. */
+  speech?: {
+  /** Volume level of the generated speech. */
+  volume?: number | undefined
+  /** Playback speed of the generated speech. */
+  speed?: number | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'audioInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full' | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Audio output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated audio. */
+  outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  audioSettings?: {
+  /** Audio bitrate in kbps. */
+  bitrate?: number | undefined
+  /** Number of audio channels. 1 for mono, 2 for stereo. */
+  channels?: 1 | 2 | undefined
+  /** Audio sample rate in Hz. */
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
+} | undefined
+}
+
+/**
  * Params for `alibaba:qwen-audio@3.1-tts-plus`.
  */
 export type AlibabaQwenAudio31TtsPlusParams = {
@@ -393,14 +547,14 @@ export type AlibabaQwenAudio31TtsPlusParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -1166,6 +1320,89 @@ export type AlibabaQwenImage30ProParams = {
 }
 
 /**
+ * Params for `alibaba:qwen-image@3.5`.
+ */
+export type AlibabaQwenImage35Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'alibaba:qwen-image@3.5'
+  /** Input assets for the task. */
+  inputs?: {
+  /** List of reference images (UUID, URL, Data URI, or Base64). */
+  referenceImages?: readonly string[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. */
+  positivePrompt: string
+  /** Width of the generated media in pixels. An edit without `width` and `height` comes back in 2K with the aspect ratio of the last reference image. */
+  width?: number | undefined
+  /** Height of the generated media in pixels. An edit without `width` and `height` comes back in 2K with the aspect ratio of the last reference image. */
+  height?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
+  seed?: number | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Background of the generated image. */
+  background?: 'opaque' | 'transparent' | undefined
+  /** Editing mode that keeps the areas outside the requested change close to the reference image. With several reference images, the first one is the base. */
+  consistentEdit?: boolean | undefined
+  /** Enable LLM-based prompt rewriting to expand and clarify inputs. Affects reproducibility. */
+  promptExtend?: boolean | undefined
+  /** Rewriting strategy for `promptExtend`. */
+  promptExtendMode?: 'direct' | 'agent' | undefined
+  /** Enables thinking mode for improved quality at the cost of increased generation time. */
+  thinking?: boolean | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'imageInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full' | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Image output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated image. */
+  outputFormat?: 'JPG' | 'PNG' | 'WEBP' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for image generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+  /** Model-specific advanced configuration options. */
+  advancedFeatures?: {
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
+  watermark?: {
+  /** Watermark text. */
+  text?: string | undefined
+  /** Watermark image (UUID, URL, Data URI, or Base64). */
+  image?: string | undefined
+  /** Watermark position. */
+  displayPosition?: 'top-left' | 'top-center' | 'top-right' | 'center-left' | 'center-center' | 'center-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' | 'tiled' | undefined
+  /** Watermark opacity. */
+  opacity?: number | undefined
+  /** Text color in hex format. */
+  fontColor?: string | undefined
+  /** Background color in hex format. */
+  bgColor?: string | undefined
+} | undefined
+} | undefined
+}
+
+/**
  * Params for `alibaba:qwen-image@layered`.
  */
 export type AlibabaQwenImageLayeredParams = {
@@ -1282,6 +1519,8 @@ export type AlibabaQwenImageLayeredParams = {
 export type AlibabaQwen3Tts17bBaseParams = {
   /** Identifier of the model to use for generation. */
   model: 'alibaba:qwen@3-tts-1.7b-base'
+  /** File format for the generated audio. */
+  outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Input assets for the task. */
   inputs: {
   /** Audio input (UUID or URL). */
@@ -1325,18 +1564,16 @@ export type AlibabaQwen3Tts17bBaseParams = {
   ttl?: number | undefined
   /** Audio output type. */
   outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
-  /** File format for the generated audio. */
-  outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -1346,6 +1583,8 @@ export type AlibabaQwen3Tts17bBaseParams = {
 export type AlibabaQwen3Tts17bCustomvoiceParams = {
   /** Identifier of the model to use for generation. */
   model: 'alibaba:qwen@3-tts-1.7b-customvoice'
+  /** File format for the generated audio. */
+  outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Optional style or emotion hint for the voice. Example: 'Speak with great enthusiasm'. */
   positivePrompt?: string | undefined
   /** Settings for speech generation. */
@@ -1382,18 +1621,16 @@ export type AlibabaQwen3Tts17bCustomvoiceParams = {
   ttl?: number | undefined
   /** Audio output type. */
   outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
-  /** File format for the generated audio. */
-  outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -1403,6 +1640,8 @@ export type AlibabaQwen3Tts17bCustomvoiceParams = {
 export type AlibabaQwen3Tts17bVoicedesignParams = {
   /** Identifier of the model to use for generation. */
   model: 'alibaba:qwen@3-tts-1.7b-voicedesign'
+  /** File format for the generated audio. */
+  outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Natural language voice description. Example: 'A warm, cheerful male voice with moderate pace'. */
   positivePrompt: string
   /** Settings for speech generation. */
@@ -1439,18 +1678,16 @@ export type AlibabaQwen3Tts17bVoicedesignParams = {
   ttl?: number | undefined
   /** Audio output type. */
   outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
-  /** File format for the generated audio. */
-  outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -5152,6 +5389,44 @@ export type BriaVideoEraserParams = {
 }
 
 /**
+ * Params for `bria:rmbg@3.0`.
+ */
+export type BriaRmbg30Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'bria:rmbg@3.0'
+  /** Global inference settings. */
+  settings?: {
+  /** Enable alpha channel preservation in output. Only affects images that already contain an alpha channel. */
+  preserveAlpha?: boolean | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'removeBackground' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Image output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated image. PNG and WEBP preserve the alpha channel left by the cut-out. */
+  outputFormat?: 'JPG' | 'PNG' | 'WEBP' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Input assets for the task. */
+  inputs: {
+  /** Image input (UUID, URL, Data URI, or Base64). */
+  image: string
+}
+}
+
+/**
  * Params for `bytedance:2@1`.
  */
 export type BytedanceSeedance10ProParams = {
@@ -5559,14 +5834,14 @@ export type BytedanceSeedAudio10Params = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -5642,14 +5917,14 @@ export type BytedanceSeedAudio15Params = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -7523,6 +7798,77 @@ export type ExactlyPhotoWarmLightParams = {
 }
 
 /**
+ * Params for `fishaudio:drama@3`.
+ */
+export type FishAudioDrama3Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'fishaudio:drama@3'
+  /** Input assets for the task. */
+  inputs?: {
+  /** Inline voice references for zero-shot voice cloning, one per speaker. Speaker tags in `speech.text` such as `<|speaker:0|>` and `<|speaker:1|>` map to the matching array index. */
+  referenceVoices?: readonly {
+  /** Reference audio clip for the voice to clone. Audio input (UUID or URL). */
+  audio: string
+  /** Transcript of the reference audio clip. Must match the spoken content of the reference audio. */
+  text: string
+}[] | undefined
+} | undefined
+  /** Settings for speech generation. */
+  speech: {
+  /** Text to convert to speech. For multi-speaker dialogue, embed inline speaker tags from `<|speaker:0|>` to `<|speaker:15|>`, each pointing to one of the voices given. Bracket-style directions such as `[nervous, trying to sound calm]` and `[small laugh]`, and paired tags such as `<whisper>…</whisper>`, can also be embedded inline. */
+  text: string
+  /** Voice identifier to use for speech generation. The ID of a public voice in the Fish Audio voice library, the 32 characters at the end of its page URL (`https://fish.audio/m/<id>`), such as `bf322df2096a46f18c579d0baa36f41d`. */
+  voice?: string | undefined
+  /** Voice model IDs for multi-speaker dialogue. Speaker tags in `speech.text` such as `<|speaker:0|>` and `<|speaker:1|>` map to the matching array index. Voices that together carry too much reference audio can be refused. */
+  voices?: readonly string[] | undefined
+  /** Language code for speech generation. A BCP-47 tag such as `en`, `es-MX` or `zh-CN`, used only to read numbers, dates, units and symbols aloud, and detected from the text when omitted. */
+  language?: string | undefined
+  /** Volume level of the generated speech. Adjustment in decibels, where `0` is no change. */
+  volume?: number | undefined
+  /** Playback speed of the generated speech. */
+  speed?: number | undefined
+}
+  /** Global inference settings. */
+  settings?: {
+  /** Text normalization, which spells out numbers, dates, units and symbols before synthesis. */
+  normalize?: boolean | undefined
+  /** Output loudness normalization for consistent perceived volume. */
+  normalizeLoudness?: boolean | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'audioInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full' | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Audio output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated audio. */
+  outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  audioSettings?: {
+  /** Audio bitrate in kbps. */
+  bitrate?: number | undefined
+  /** Number of audio channels. 1 for mono, 2 for stereo. */
+  channels?: 1 | 2 | undefined
+  /** Audio sample rate in Hz. */
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
+} | undefined
+}
+
+/**
  * Params for `fishaudio:s2.1@pro`.
  */
 export type FishAudioS21ProParams = {
@@ -7598,14 +7944,14 @@ export type FishAudioS21ProParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -7671,14 +8017,14 @@ export type FishAudioS3ProParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -8207,6 +8553,44 @@ export type GoogleGeminiNanoBanana3Params = {
 }
 
 /**
+ * Params for `google:gemini-transcribe@1`.
+ */
+export type GoogleGeminiTranscribe1Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'google:gemini-transcribe@1'
+  /** Global inference settings. */
+  settings?: {
+  /** Speaker separation. The transcript comes back in segments, each labeled with its speaker. */
+  diarization?: boolean | undefined
+  /** Language spoken in the audio, as a hint for recognition. Detected from the audio when omitted. */
+  language?: 'af' | 'am' | 'ar' | 'as' | 'az' | 'be' | 'bg' | 'bn' | 'bs' | 'ca' | 'ceb' | 'cs' | 'da' | 'de' | 'el' | 'en' | 'es' | 'et' | 'fa' | 'fi' | 'fil' | 'fr' | 'gl' | 'gu' | 'ha' | 'he' | 'hi' | 'hr' | 'hu' | 'hy' | 'id' | 'is' | 'it' | 'ja' | 'jv' | 'ka' | 'kea' | 'kk' | 'km' | 'kn' | 'ko' | 'ky' | 'ln' | 'lt' | 'lv' | 'mk' | 'ml' | 'mn' | 'mr' | 'ms' | 'mt' | 'my' | 'nb' | 'ne' | 'nl' | 'or' | 'pa' | 'pl' | 'pt' | 'ro' | 'ru' | 'rup' | 'sd' | 'sk' | 'sl' | 'sr' | 'sv' | 'sw' | 'te' | 'tg' | 'th' | 'tr' | 'uk' | 'uz' | 'vi' | 'yue' | 'zh' | undefined
+  /** Text to edit, rewrite, or format by following the instructions spoken in the audio. Up to the first two minutes of audio edit the text, and later speech is added after it. At most 65,536 bytes in UTF-8. */
+  sourceText?: string | undefined
+  /** Timing returned with the transcript. */
+  timestamps?: 'none' | 'segment' | 'word' | undefined
+  /** Treatment of the speech in the transcript. */
+  transcriptStyle?: 'verbatim' | 'smart' | undefined
+  /** Names and terms the audio contains, to recognize them better. */
+  vocabulary?: readonly string[] | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'caption' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Input assets for the task. */
+  inputs: {
+  /** Audio input (UUID or URL). */
+  audio: string
+}
+}
+
+/**
  * Params for `google:gemini@3-flash`.
  */
 export type GoogleGemini3FlashParams = {
@@ -8541,22 +8925,22 @@ export type GoogleGemini35FlashParams = {
 }
 
 /**
- * Params for `google:gemini@3.8-flash-tts`.
+ * Params for `google:gemini@3.8-flash-lite-tts`.
  */
-export type GoogleGemini38FlashTtsParams = {
+export type GoogleGemini38FlashLiteTtsParams = {
   /** Identifier of the model to use for generation. */
-  model: 'google:gemini@3.8-flash-tts'
+  model: 'google:gemini@3.8-flash-lite-tts'
   /** Include token usage statistics in the response. */
   includeUsage?: boolean | undefined
   /** Settings for speech generation. */
   speech: {
-  /** Text to convert to speech. Inline tags such as `<laugh>`, `<sigh>` and `<short pause>` add sounds and pauses. In dialogue mode, each turn starts with a speaker tag such as `[Sam]`. */
+  /** Text to convert to speech. Inline tags such as `<laugh>`, `<sigh>` and `<short pause>` add sounds and pauses. In dialogue mode, each turn starts with a speaker tag such as `[Sam]`, followed by what that speaker says. */
   text: string
   /** Voice identifier to use for speech generation. */
   voice?: 'Achernar' | 'Achird' | 'Algenib' | 'Algieba' | 'Alnilam' | 'Aoede' | 'Autonoe' | 'Callirrhoe' | 'Charon' | 'Despina' | 'Enceladus' | 'Erinome' | 'Fenrir' | 'Gacrux' | 'Iapetus' | 'Kore' | 'Laomedeia' | 'Leda' | 'Orus' | 'Puck' | 'Pulcherrima' | 'Rasalgethi' | 'Sadachbia' | 'Sadaltager' | 'Schedar' | 'Sulafat' | 'Umbriel' | 'Vindemiatrix' | 'Zephyr' | 'Zubenelgenubi' | undefined
   /** Two-speaker dialogue configuration. */
   voices?: readonly ({
-  /** Unique speaker alias. Must appear in the text as `[Alias]`. */
+  /** Speaker alias, unique regardless of case. Must appear in the text as `[Alias]`. */
   speaker: string
   /** Voice identifier to use for speech generation. */
   voice: 'Achernar' | 'Achird' | 'Algenib' | 'Algieba' | 'Alnilam' | 'Aoede' | 'Autonoe' | 'Callirrhoe' | 'Charon' | 'Despina' | 'Enceladus' | 'Erinome' | 'Fenrir' | 'Gacrux' | 'Iapetus' | 'Kore' | 'Laomedeia' | 'Leda' | 'Orus' | 'Puck' | 'Pulcherrima' | 'Rasalgethi' | 'Sadachbia' | 'Sadaltager' | 'Schedar' | 'Sulafat' | 'Umbriel' | 'Vindemiatrix' | 'Zephyr' | 'Zubenelgenubi'
@@ -8589,14 +8973,74 @@ export type GoogleGemini38FlashTtsParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
+} | undefined
+}
+
+/**
+ * Params for `google:gemini@3.8-flash-tts`.
+ */
+export type GoogleGemini38FlashTtsParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'google:gemini@3.8-flash-tts'
+  /** Include token usage statistics in the response. */
+  includeUsage?: boolean | undefined
+  /** Settings for speech generation. */
+  speech: {
+  /** Text to convert to speech. Inline tags such as `<laugh>`, `<sigh>` and `<short pause>` add sounds and pauses. In dialogue mode, each turn starts with a speaker tag such as `[Sam]`, followed by what that speaker says. */
+  text: string
+  /** Voice identifier to use for speech generation. */
+  voice?: 'Achernar' | 'Achird' | 'Algenib' | 'Algieba' | 'Alnilam' | 'Aoede' | 'Autonoe' | 'Callirrhoe' | 'Charon' | 'Despina' | 'Enceladus' | 'Erinome' | 'Fenrir' | 'Gacrux' | 'Iapetus' | 'Kore' | 'Laomedeia' | 'Leda' | 'Orus' | 'Puck' | 'Pulcherrima' | 'Rasalgethi' | 'Sadachbia' | 'Sadaltager' | 'Schedar' | 'Sulafat' | 'Umbriel' | 'Vindemiatrix' | 'Zephyr' | 'Zubenelgenubi' | undefined
+  /** Two-speaker dialogue configuration. */
+  voices?: readonly ({
+  /** Speaker alias, unique regardless of case. Must appear in the text as `[Alias]`. */
+  speaker: string
+  /** Voice identifier to use for speech generation. */
+  voice: 'Achernar' | 'Achird' | 'Algenib' | 'Algieba' | 'Alnilam' | 'Aoede' | 'Autonoe' | 'Callirrhoe' | 'Charon' | 'Despina' | 'Enceladus' | 'Erinome' | 'Fenrir' | 'Gacrux' | 'Iapetus' | 'Kore' | 'Laomedeia' | 'Leda' | 'Orus' | 'Puck' | 'Pulcherrima' | 'Rasalgethi' | 'Sadachbia' | 'Sadaltager' | 'Schedar' | 'Sulafat' | 'Umbriel' | 'Vindemiatrix' | 'Zephyr' | 'Zubenelgenubi'
+})[] | undefined
+}
+  /** Global inference settings. */
+  settings?: {
+  /** Delivery direction for the speech, such as tone, pace or emotion. Applies to every turn. */
+  style?: string | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'audioInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full' | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Audio output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated audio. */
+  outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  audioSettings?: {
+  /** Audio bitrate in kbps. */
+  bitrate?: number | undefined
+  /** Number of audio channels. 1 for mono, 2 for stereo. */
+  channels?: 1 | 2 | undefined
+  /** Audio sample rate in Hz. */
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -8713,14 +9157,14 @@ export type GoogleLyria3ClipParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -8759,14 +9203,64 @@ export type GoogleLyria3ProParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
+} | undefined
+}
+
+/**
+ * Params for `google:lyria@4`.
+ */
+export type GoogleLyria4Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'google:lyria@4'
+  /** Input assets for the task. */
+  inputs?: {
+  /** Audio input (UUID or URL). Instrumental recording to arrange, or to use as a style reference, as the prompt describes. Must not contain vocals. */
+  audio?: string | undefined
+  /** ID of an audio the same organization generated in the last 55 days, from its `outputs.audioId`. The prompt edits that audio. */
+  audioId?: string | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. Lyrics, song structure, tempo and intensity also go in the prompt, with section tags such as `[Verse]` and `[Chorus]`. A length in the prompt guides the song without fixing its duration, which runs up to 307 seconds. With `inputs.audioId`, the prompt describes the edit. */
+  positivePrompt: string
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
+  seed?: number | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'audioInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full' | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Audio output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated audio. */
+  outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  audioSettings?: {
+  /** Audio bitrate in kbps. */
+  bitrate?: number | undefined
+  /** Number of audio channels. 1 for mono, 2 for stereo. */
+  channels?: 1 | 2 | undefined
+  /** Audio sample rate in Hz. */
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -9642,14 +10136,14 @@ export type HeygenVoice10Params = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -9700,14 +10194,14 @@ export type HeygenVoice10TurboParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -9758,14 +10252,14 @@ export type HeygenVoice10TurboFreeParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -9777,7 +10271,7 @@ export type Hyper3dRodinGen2Params = {
   model: 'hyper3d:rodin@gen-2'
   /** Input assets for the task. */
   inputs?: {
-  /** Image inputs for image-to-3D generation (UUID, URL, Data URI, or Base64). First image is used for material generation. */
+  /** Array of image inputs (UUID, URL, Data URI, or Base64). The first image guides the material. */
   images?: readonly string[] | undefined
 } | undefined
   /** Text prompt describing elements to include in the generated output. */
@@ -9786,23 +10280,23 @@ export type Hyper3dRodinGen2Params = {
   seed?: number | undefined
   /** Global inference settings. */
   settings?: {
-  /** Additional output features. In Quad mode, face count is approximately 16× the quality setting. */
+  /** Additional output features. */
   addons?: readonly 'HighPack'[] | undefined
-  /** Maximum model dimensions in [Y, Z, X] format. */
+  /** Proportions of the model, as width, height and depth in `[X, Y, Z]`. The values do not set its absolute size. */
   boundingBox?: readonly number[] | undefined
-  /** Enables high-quality texture generation. */
+  /** High-quality texture generation. */
   hdTexture?: boolean | undefined
   /** Rendering material type for the output model. */
   material?: 'PBR' | 'Shaded' | 'All' | undefined
   /** Mesh topology for the output model. */
   meshMode?: 'Raw' | 'Quad' | undefined
-  /** Custom polygon count for the output mesh. Values of 150,000 or higher are recommended for the best detail. */
+  /** Custom polygon count for the output mesh. */
   polyCount?: number | undefined
   /** Preset polygon count for the output mesh. */
   quality?: 'high' | 'medium' | 'low' | 'extra-low' | undefined
-  /** Forces a T-pose or A-pose for humanoid models. */
+  /** T-pose or A-pose for humanoid models. */
   taPose?: boolean | undefined
-  /** Preserves the original image transparency channel. */
+  /** Use of the transparency channel already in the images. */
   useOriginalAlpha?: boolean | undefined
 } | undefined
   /** Identifier for the type of task being performed. */
@@ -9823,6 +10317,142 @@ export type Hyper3dRodinGen2Params = {
   outputType?: 'URL' | undefined
   /** File format for the generated 3D model. */
   outputFormat?: 'GLB' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+}
+
+/**
+ * Params for `hyper3d:rodin@gen-2.5`.
+ */
+export type Hyper3dRodinGen25Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'hyper3d:rodin@gen-2.5'
+  /** File format for the generated 3D model. OBJ arrives as a ZIP archive holding the model, any texture images, and the material file that links them. The other formats arrive as the model file, with any textures inside it. STL holds the shape alone, without a texture. */
+  outputFormat?: 'GLB' | 'FBX' | 'OBJ' | 'USDZ' | 'STL' | undefined
+  /** Input assets for the task. */
+  inputs?: {
+  /** Images of the object to build (UUID, URL, Data URI, or Base64). Several images show the same object from different sides. The first image guides the texture. */
+  images?: readonly (string | {
+  /** Image input (UUID, URL, Data URI, or Base64). */
+  image: string
+  /** Side of the object the image shows. Left and right are the object's own, not the observer's. Left out, the model works it out. */
+  role?: 'front' | 'back' | 'left' | 'right' | 'top' | 'bottom' | 'leftFront' | 'rightFront' | 'leftBack' | 'rightBack' | undefined
+})[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. */
+  positivePrompt?: string | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
+  seed?: number | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Additional output features. */
+  addons?: readonly 'HighPack'[] | undefined
+  /** Fine geometry detail stored in the normal map, so a light quad mesh keeps the look of a dense one. */
+  bakeNormals?: boolean | undefined
+  /** Proportions of the model, as width, height and depth in `[X, Y, Z]`. The values do not set its absolute size. */
+  boundingBox?: readonly number[] | undefined
+  /** Extra enhancement pass over the texture, for clearer fine detail. It can add artifacts, and the texture size stays the same. */
+  hdTexture?: boolean | undefined
+  /** Material of the output model. */
+  material?: 'pbr' | 'shaded' | 'hybrid' | 'all' | 'none' | undefined
+  /** Topology of the output mesh. */
+  meshMode?: 'raw' | 'quad' | undefined
+  /** Very fine surface detail in the geometry. */
+  microDetail?: boolean | undefined
+  /** Target number of faces in the output mesh. */
+  polyCount?: number | undefined
+  /** Preset number of faces in the output mesh. */
+  quality?: 'high' | 'medium' | 'low' | 'extra-low' | undefined
+  /** Removal of highlights and shadows from the reference images before the texture is painted. Off, the texture can keep them. */
+  removeLighting?: boolean | undefined
+  /** Symmetry of the generated geometry. */
+  symmetry?: 'auto' | 'symmetric' | 'balanced' | 'asymmetric' | undefined
+  /** T-pose or A-pose for a humanoid subject, ready for animation. Off, the subject keeps the pose of the input. */
+  taPose?: boolean | undefined
+  /** Effort spent on the texture. Higher levels give richer detail and take longer. Left out, it follows `tier`: `extreme-low`, `low` and `medium` on the tiers of the same name, `high` on the others. */
+  textureQuality?: 'legacy' | 'extreme-low' | 'low' | 'medium' | 'high' | 'extreme-high' | undefined
+  /** How much geometric detail the model resolves. */
+  tier?: 'extreme-low' | 'low' | 'medium' | 'high' | 'extreme-high' | 'max' | undefined
+  /** Extra sharpening of the texture. It doubles the size of a 2K or 4K base color map, and it can add artifacts. */
+  uhdTexture?: boolean | undefined
+  /** Use of the transparency already in the images to separate the object from its background. */
+  useOriginalAlpha?: boolean | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: '3dInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** 3D output type. */
+  outputType?: 'URL' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+}
+
+/**
+ * Params for `hyper3d:smart-low-poly@0`.
+ */
+export type Hyper3dSmartLowPolyParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'hyper3d:smart-low-poly@0'
+  /** File format for the generated 3D model. OBJ arrives as a ZIP archive holding the model, any texture images, and the material file that links them. The other formats arrive as the model file, with any textures inside it. STL holds the shape alone, without a texture. */
+  outputFormat?: 'GLB' | 'FBX' | 'OBJ' | 'USDZ' | 'STL' | undefined
+  /** Input assets for the task. */
+  inputs?: {
+  /** Images of the object to build (UUID, URL, Data URI, or Base64). Several images show the same object from different sides. The first image guides the texture. */
+  images?: readonly (string | {
+  /** Image input (UUID, URL, Data URI, or Base64). */
+  image: string
+  /** Side of the object the image shows. Left and right are the object's own, not the observer's. Left out, the model works it out. */
+  role?: 'front' | 'back' | 'left' | 'right' | 'top' | 'bottom' | 'leftFront' | 'rightFront' | 'leftBack' | 'rightBack' | undefined
+})[] | undefined
+  /** 3D model input (UUID or URL). A GLB file to rebuild as a low-poly mesh, alone or with `images` of the same object as a reference. The result comes back centered and at a standard size, so the position and scale of the file are lost. */
+  meshFile?: string | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. */
+  positivePrompt?: string | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Additional output features. */
+  addons?: readonly 'HighPack'[] | undefined
+  /** Material of the output model. */
+  material?: 'pbr' | 'shaded' | 'hybrid' | 'all' | 'none' | undefined
+  /** Topology of the output mesh. GLB and STL hold triangles only, so they split every larger polygon. */
+  meshMode?: 'raw' | 'quad' | 'ngon' | undefined
+  /** Target number of triangles in the output mesh, in every `meshMode`. The result can land below it, or slightly above it with a `meshFile`. Left out, the model chooses one from the prompt or the images, and 4,000 for a `meshFile`. */
+  polyCount?: number | undefined
+  /** Effort spent on the texture. Higher levels give richer detail and take longer. */
+  textureQuality?: 'legacy' | 'extreme-low' | 'low' | 'medium' | 'high' | 'extreme-high' | undefined
+  /** Transfer of the textures of `meshFile` onto the new mesh, at 2K. A file without textures gets a flat gray one, with the detail of its geometry in the normal map. Off, the result is an untextured mesh. */
+  transferTexture?: boolean | undefined
+  /** Extra sharpening of the texture. It doubles the size of a 2K or 4K base color map, and it can add artifacts. */
+  uhdTexture?: boolean | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: '3dInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** 3D output type. */
+  outputType?: 'URL' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
 }
@@ -11508,14 +12138,14 @@ export type InworldTts2Params = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -14743,7 +15373,7 @@ export type Meshy6Params = {
   /** Input image optimization for better generation results. Set to false to preserve the exact appearance of the input. */
   imageEnhancement?: boolean | undefined
   /** Mesh generation type for the output 3D model. */
-  meshType?: 'standard' | 'lowpoly' | undefined
+  meshType?: 'standard' | undefined
   /** Input content screening for potentially harmful material before generation proceeds. */
   moderation?: boolean | undefined
   /** Origin point position for the generated model. */
@@ -15152,6 +15782,110 @@ export type MicrosoftMaiTranscribe25Params = {
   /** Audio input (UUID or URL). */
   audio: string
 }
+}
+
+/**
+ * Params for `microsoft:mai-voice@2.1`.
+ */
+export type MicrosoftMaiVoice21Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'microsoft:mai-voice@2.1'
+  /** Settings for speech generation. */
+  speech: {
+  /** Text to convert to speech. */
+  text: string
+  /** Voice identifier to use for speech generation. */
+  voice: 'cs-CZ-Grant' | 'cs-CZ-Harper' | 'da-DK-Grant' | 'da-DK-Harper' | 'de-DE-Grant' | 'de-DE-Harper' | 'de-DE-Klaus' | 'de-DE-Mia' | 'en-AU-Isla' | 'en-GB-Emily' | 'en-GB-Harry' | 'en-IN-Dhruv' | 'en-IN-Priya' | 'en-US-Ethan' | 'en-US-Grant' | 'en-US-Harper' | 'en-US-Iris' | 'en-US-Jasper' | 'en-US-Olivia' | 'en-US-Sage' | 'es-ES-Marta' | 'es-MX-Alejo' | 'es-MX-Grant' | 'es-MX-Harper' | 'es-MX-Valeria' | 'fi-FI-Grant' | 'fi-FI-Harper' | 'fr-FR-Grant' | 'fr-FR-Harper' | 'fr-FR-Marc' | 'fr-FR-Soleil' | 'hi-IN-Arjun' | 'hi-IN-Dhruv' | 'hi-IN-Grant' | 'hi-IN-Harper' | 'hi-IN-Kavya' | 'hi-IN-Priya' | 'hu-HU-Bence' | 'hu-HU-Grant' | 'hu-HU-Harper' | 'hu-HU-Levente' | 'hu-HU-Lilla' | 'hu-HU-Reka' | 'id-ID-Grant' | 'id-ID-Harper' | 'it-IT-Grant' | 'it-IT-Harper' | 'it-IT-Luca' | 'it-IT-Rosa' | 'ko-KR-Grant' | 'ko-KR-Haena' | 'ko-KR-Harper' | 'ko-KR-Junho' | 'nb-NO-Grant' | 'nb-NO-Harper' | 'nl-NL-Grant' | 'nl-NL-Harper' | 'nl-NL-Sander' | 'pl-PL-Grant' | 'pl-PL-Harper' | 'pt-BR-Caio' | 'pt-BR-Grant' | 'pt-BR-Harper' | 'pt-BR-Luana' | 'pt-BR-Pedro' | 'pt-BR-Rafael' | 'pt-PT-Grant' | 'pt-PT-Harper' | 'pt-PT-Rui' | 'ro-RO-Andrei' | 'ro-RO-Elena' | 'ro-RO-Grant' | 'ro-RO-Harper' | 'ro-RO-Ioana' | 'ro-RO-Radu' | 'ru-RU-Grant' | 'ru-RU-Harper' | 'ru-RU-Lev' | 'ru-RU-Masha' | 'sv-SE-Grant' | 'sv-SE-Harper' | 'th-TH-Grant' | 'th-TH-Harper' | 'th-TH-Krit' | 'th-TH-Nattapong' | 'tr-TR-Aydin' | 'tr-TR-Elif' | 'tr-TR-Grant' | 'tr-TR-Harper' | 'vi-VN-Grant' | 'vi-VN-Harper' | 'zh-CN-Bo' | 'zh-CN-Grant' | 'zh-CN-Harper' | 'zh-CN-Lan' | 'zh-CN-Mei' | 'zh-CN-Wei'
+  /** Volume level of the generated speech. `0` is silent. */
+  volume?: number | undefined
+  /** Playback speed of the generated speech. */
+  speed?: number | undefined
+  /** Speaking style of the voice. */
+  style?: 'adventurous' | 'agent' | 'angry' | 'audiobook' | 'caringempathy' | 'confused' | 'curious' | 'customer_call_center' | 'determined' | 'disgusted' | 'educational' | 'embarrassed' | 'encouraging' | 'excited' | 'fearful' | 'friendlycheerful' | 'happy' | 'hopeful' | 'jealous' | 'joyful' | 'narrator' | 'nostalgic' | 'reflective' | 'regretful' | 'relieved' | 'sad' | 'saddisappointed' | 'serious' | 'shouting' | 'softvoice' | 'surprised' | 'whispering' | 'neutral' | undefined
+}
+  /** Identifier for the type of task being performed. */
+  taskType?: 'audioInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full' | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Audio output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated audio. */
+  outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  audioSettings?: {
+  /** Audio bitrate in kbps. */
+  bitrate?: number | undefined
+  /** Number of audio channels. 1 for mono, 2 for stereo. */
+  channels?: 1 | 2 | undefined
+  /** Audio sample rate in Hz. */
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
+} | undefined
+}
+
+/**
+ * Params for `microsoft:mai-voice@2.1-flash`.
+ */
+export type MicrosoftMaiVoice21FlashParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'microsoft:mai-voice@2.1-flash'
+  /** Settings for speech generation. */
+  speech: {
+  /** Text to convert to speech. */
+  text: string
+  /** Voice identifier to use for speech generation. */
+  voice: 'cs-CZ-Grant' | 'cs-CZ-Harper' | 'da-DK-Grant' | 'da-DK-Harper' | 'de-DE-Grant' | 'de-DE-Harper' | 'de-DE-Klaus' | 'de-DE-Mia' | 'en-AU-Isla' | 'en-GB-Emily' | 'en-GB-Harry' | 'en-IN-Dhruv' | 'en-IN-Priya' | 'en-US-Ethan' | 'en-US-Grant' | 'en-US-Harper' | 'en-US-Iris' | 'en-US-Jasper' | 'en-US-Olivia' | 'en-US-Sage' | 'es-ES-Marta' | 'es-MX-Alejo' | 'es-MX-Grant' | 'es-MX-Harper' | 'es-MX-Valeria' | 'fi-FI-Grant' | 'fi-FI-Harper' | 'fr-FR-Grant' | 'fr-FR-Harper' | 'fr-FR-Marc' | 'fr-FR-Soleil' | 'hi-IN-Arjun' | 'hi-IN-Dhruv' | 'hi-IN-Grant' | 'hi-IN-Harper' | 'hi-IN-Kavya' | 'hi-IN-Priya' | 'hu-HU-Bence' | 'hu-HU-Grant' | 'hu-HU-Harper' | 'hu-HU-Levente' | 'hu-HU-Lilla' | 'hu-HU-Reka' | 'id-ID-Grant' | 'id-ID-Harper' | 'it-IT-Grant' | 'it-IT-Harper' | 'it-IT-Luca' | 'it-IT-Rosa' | 'ko-KR-Grant' | 'ko-KR-Haena' | 'ko-KR-Harper' | 'ko-KR-Junho' | 'nb-NO-Grant' | 'nb-NO-Harper' | 'nl-NL-Grant' | 'nl-NL-Harper' | 'nl-NL-Sander' | 'pl-PL-Grant' | 'pl-PL-Harper' | 'pt-BR-Caio' | 'pt-BR-Grant' | 'pt-BR-Harper' | 'pt-BR-Luana' | 'pt-BR-Pedro' | 'pt-BR-Rafael' | 'pt-PT-Grant' | 'pt-PT-Harper' | 'pt-PT-Rui' | 'ro-RO-Andrei' | 'ro-RO-Elena' | 'ro-RO-Grant' | 'ro-RO-Harper' | 'ro-RO-Ioana' | 'ro-RO-Radu' | 'ru-RU-Grant' | 'ru-RU-Harper' | 'ru-RU-Lev' | 'ru-RU-Masha' | 'sv-SE-Grant' | 'sv-SE-Harper' | 'th-TH-Grant' | 'th-TH-Harper' | 'th-TH-Krit' | 'th-TH-Nattapong' | 'tr-TR-Aydin' | 'tr-TR-Elif' | 'tr-TR-Grant' | 'tr-TR-Harper' | 'vi-VN-Grant' | 'vi-VN-Harper' | 'zh-CN-Bo' | 'zh-CN-Grant' | 'zh-CN-Harper' | 'zh-CN-Lan' | 'zh-CN-Mei' | 'zh-CN-Wei'
+  /** Volume level of the generated speech. `0` is silent. */
+  volume?: number | undefined
+  /** Playback speed of the generated speech. */
+  speed?: number | undefined
+  /** Speaking style of the voice. */
+  style?: 'adventurous' | 'agent' | 'angry' | 'audiobook' | 'caringempathy' | 'confused' | 'curious' | 'customer_call_center' | 'determined' | 'disgusted' | 'educational' | 'embarrassed' | 'encouraging' | 'excited' | 'fearful' | 'friendlycheerful' | 'happy' | 'hopeful' | 'jealous' | 'joyful' | 'narrator' | 'nostalgic' | 'reflective' | 'regretful' | 'relieved' | 'sad' | 'saddisappointed' | 'serious' | 'shouting' | 'softvoice' | 'surprised' | 'whispering' | 'neutral' | undefined
+}
+  /** Identifier for the type of task being performed. */
+  taskType?: 'audioInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full' | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Audio output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated audio. */
+  outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  audioSettings?: {
+  /** Audio bitrate in kbps. */
+  bitrate?: number | undefined
+  /** Number of audio channels. 1 for mono, 2 for stereo. */
+  channels?: 1 | 2 | undefined
+  /** Audio sample rate in Hz. */
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
+} | undefined
 }
 
 /**
@@ -16382,14 +17116,14 @@ export type MinimaxMusic26Params = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -16435,14 +17169,14 @@ export type MinimaxMusicCoverParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -16498,14 +17232,14 @@ export type MinimaxSpeech02Params = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -16618,14 +17352,14 @@ export type MireloSfx15Params = {
   outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -18249,7 +18983,7 @@ export type PixverseV7Params = {
   referenceImages?: readonly {
   /** Image input (UUID, URL, Data URI, or Base64). */
   image: string
-  /** Name the prompt mentions this reference by. Starts with `@`, as in `@hero`. */
+  /** Name the prompt mentions this reference by. Starts with `@`, as in `@hero`. Must be unique in the request. */
   tag: string
 }[] | undefined
   /** List of frame-specific image inputs. Each item can be either a plain image input (UUID, URL, Data URI, or Base64) or an object with an image and a target position in the video. */
@@ -18261,7 +18995,7 @@ export type PixverseV7Params = {
 })[] | undefined
   /** List of reference videos (UUID or URL). */
   referenceVideos?: readonly {
-  /** Name the prompt mentions this reference by. Starts with `@`, as in `@hero`. */
+  /** Name the prompt mentions this reference by. Starts with `@`, as in `@hero`. Must be unique in the request. */
   tag: string
   /** Video input (UUID or URL). */
   video: string
@@ -18270,7 +19004,7 @@ export type PixverseV7Params = {
   referenceAudios?: readonly {
   /** Audio input (UUID or URL). */
   audio: string
-  /** Name the prompt mentions this reference by. Starts with `@`, as in `@hero`. */
+  /** Name the prompt mentions this reference by. Starts with `@`, as in `@hero`. Must be unique in the request. */
   tag: string
 }[] | undefined
 } | undefined
@@ -25742,14 +26476,14 @@ export type AceStepV15BaseParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -25813,14 +26547,14 @@ export type AceStepV15TurboParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -25899,14 +26633,14 @@ export type AceStepV15XlBaseParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -25985,14 +26719,14 @@ export type AceStepV15XlSftParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -26061,14 +26795,14 @@ export type AceStepV15XlTurboParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -28575,6 +29309,81 @@ export type TencentHunyuan3d36Params = {
 }
 
 /**
+ * Params for `tencent:hy-image@3.5`.
+ */
+export type TencentHyImage35Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'tencent:hy-image@3.5'
+  /** Input assets for the task. */
+  inputs?: {
+  /** List of reference images (UUID, URL, Data URI, or Base64). */
+  referenceImages?: readonly string[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. */
+  positivePrompt: string
+  /** Width of the generated media in pixels. */
+  width?: number | undefined
+  /** Height of the generated media in pixels. */
+  height?: number | undefined
+  /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
+  resolution?: '1K' | '2K' | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Background of the generated image. */
+  background?: 'auto' | 'transparent' | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'imageInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full' | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Image output type. */
+  outputType?: 'URL' | 'base64Data' | 'dataURI' | undefined
+  /** File format for the generated image. */
+  outputFormat?: 'JPG' | 'PNG' | 'WEBP' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for image generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+  /** Model-specific advanced configuration options. */
+  advancedFeatures?: {
+  /** Watermark configuration. Drawn on the image. Layers a model returns next to it are delivered without it. */
+  watermark?: {
+  /** Watermark text. */
+  text?: string | undefined
+  /** Watermark image (UUID, URL, Data URI, or Base64). */
+  image?: string | undefined
+  /** Watermark position. */
+  displayPosition?: 'top-left' | 'top-center' | 'top-right' | 'center-left' | 'center-center' | 'center-right' | 'bottom-left' | 'bottom-center' | 'bottom-right' | 'tiled' | undefined
+  /** Watermark opacity. */
+  opacity?: number | undefined
+  /** Text color in hex format. */
+  fontColor?: string | undefined
+  /** Background color in hex format. */
+  bgColor?: string | undefined
+} | undefined
+} | undefined
+}
+
+/**
  * Params for `topazlabs:aion@1`.
  */
 export type TopazlabsAion1Params = {
@@ -28896,6 +29705,118 @@ export type TopazlabsFaceRecovery3Params = {
 }
 
 /**
+ * Params for `topazlabs:hyperion-bit-depth@3`.
+ */
+export type TopazlabsHyperionBitDepth3Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'topazlabs:hyperion-bit-depth@3'
+  /** Input assets for the task. */
+  inputs: {
+  /** Video input (UUID or URL). The output keeps its size and frame rate. */
+  video: string
+}
+  /** Global inference settings. */
+  settings?: {
+  /** Strength of compression artifact removal. */
+  compressionStrength?: number | undefined
+  /** Amount of extension applied to the brightest values. */
+  maxValueIncrease?: number | undefined
+  /** Amount of extension applied to the darkest values. */
+  minValueDecrease?: number | undefined
+  /** Strength of noise and grain removal. */
+  noiseStrength?: number | undefined
+  /** Strength of banding removal. */
+  quantStrength?: number | undefined
+  /** Codec of the output video. */
+  videoCodec?: 'h265' | 'prores422HQ' | 'prores4444XQ' | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'videoInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full' | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Video output type. */
+  outputType?: 'URL' | undefined
+  /** File format for the generated video. */
+  outputFormat?: 'MP4' | 'WEBM' | 'MOV' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for video generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Safety checking mode for video generation. */
+  mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+}
+
+/**
+ * Params for `topazlabs:hyperion-hdr@3`.
+ */
+export type TopazlabsHyperionHdr3Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'topazlabs:hyperion-hdr@3'
+  /** Input assets for the task. */
+  inputs: {
+  /** Video input (UUID or URL). The output keeps its size and frame rate. */
+  video: string
+}
+  /** Global inference settings. */
+  settings?: {
+  /** Codec of the output video. */
+  videoCodec?: 'h265' | 'prores422HQ' | 'prores4444XQ' | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'videoInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full' | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Video output type. */
+  outputType?: 'URL' | undefined
+  /** File format for the generated video. */
+  outputFormat?: 'MP4' | 'WEBM' | 'MOV' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for video generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Safety checking mode for video generation. */
+  mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+}
+
+/**
  * Params for `topazlabs:proteus@4`.
  */
 export type TopazlabsProteus4Params = {
@@ -29152,6 +30073,78 @@ export type TopazlabsWonder4Params = {
 }
 
 /**
+ * Params for `tripo:p2@0`.
+ */
+export type TripoP2Params = {
+  /** Identifier of the model to use for generation. */
+  model: 'tripo:p2@0'
+  /** File format for the generated 3D model. */
+  outputFormat?: 'GLB' | 'FBX' | undefined
+  /** Input assets for the task. */
+  inputs?: {
+  /** Array of image inputs (UUID, URL, Data URI, or Base64). One image builds the model from a single view. Two to four images build it from several views, taken in the order front, left, back and right. */
+  images?: readonly string[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. */
+  positivePrompt?: string | undefined
+  /** Prompt to guide what to exclude from generation. Ignored when guidance is disabled (CFGScale ≤ 1). */
+  negativePrompt?: string | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
+  seed?: number | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Scaling of the model to real-world dimensions in meters. */
+  autoSize?: boolean | undefined
+  /** UV unwrapping of the output mesh. */
+  exportUV?: boolean | undefined
+  /** Target number of faces (polygons) in the output mesh, which can come out higher. If not set, determined adaptively. */
+  faceLimit?: number | undefined
+  /** Axis the front of the exported model faces. */
+  forwardAxis?: '+x' | '-x' | '-y' | '+y' | undefined
+  /** Optimization of the input image for better 3D generation results. */
+  imageAutoFix?: boolean | undefined
+  /** Seed for the image generated internally from the prompt before 3D generation. */
+  imageSeed?: number | undefined
+  /** Orientation of the generated model. */
+  orientation?: 'default' | 'align_image' | undefined
+  /** Physically-based rendering materials. */
+  pbr?: boolean | undefined
+  /** Quad mesh output instead of triangles, delivered as FBX. Some faces can remain triangles. */
+  quad?: boolean | undefined
+  /** Removal of baked-in lighting from the source image before texturing. */
+  removeLighting?: boolean | undefined
+  /** Texturing of the generated model. When false, returns a base model without textures. */
+  texture?: boolean | undefined
+  /** Texture alignment priority. */
+  textureAlignment?: 'original_image' | 'geometry' | undefined
+  /** Model that paints the texture. */
+  textureModel?: 'v3.5' | 's-v1.0' | undefined
+  /** Quality level of the generated textures. */
+  textureQuality?: 'fast' | 'standard' | 'detailed' | 'extreme' | undefined
+  /** Seed for texture generation reproducibility. */
+  textureSeed?: number | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: '3dInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** 3D output type. */
+  outputType?: 'URL' | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+}
+
+/**
  * Params for `tripo:v3.1@0`.
  */
 export type TripoV31Params = {
@@ -29178,7 +30171,7 @@ export type TripoV31Params = {
   compress?: 'geometry' | 'meshopt' | undefined
   /** UV unwrapping of the output mesh. */
   exportUv?: boolean | undefined
-  /** Maximum number of faces (polygons) in the output mesh. If not set, determined adaptively. Range depends on mode: 1000–20000 for low-poly, 500–10000 for quad. */
+  /** Maximum number of faces (polygons) in the output mesh. If not set, determined adaptively. */
   faceLimit?: number | undefined
   /** Segmentation of the model into individually editable parts. */
   generateParts?: boolean | undefined
@@ -29947,6 +30940,83 @@ export type ViduQ1ImageParams = {
 }
 
 /**
+ * Params for `vidu:q4@preview`.
+ */
+export type ViduQ4PreviewParams = {
+  /** Identifier of the model to use for generation. */
+  model: 'vidu:q4@preview'
+  /** Input assets for the task. */
+  inputs?: {
+  /** List of reference images (UUID, URL, Data URI, or Base64). */
+  referenceImages?: readonly {
+  /** Image input (UUID, URL, Data URI, or Base64). */
+  image: string
+  /** Name the prompt mentions this reference by. Starts with `@`, as in `@hero`. Must be unique in the request. */
+  tag: string
+}[] | undefined
+  /** List of frame-specific image inputs. Each item can be either a plain image input (UUID, URL, Data URI, or Base64) or an object with an image and a target position in the video. */
+  frameImages?: readonly (string | {
+  /** Image input (UUID, URL, Data URI, or Base64). */
+  image: string
+  /** Target frame position for the image. Supports first and last frame. */
+  frame?: 'first' | 'last' | 0 | -1 | undefined
+})[] | undefined
+  /** List of reference audios (UUID or URL). Each one is a voice sample for the reference image in the same position. */
+  referenceAudios?: readonly string[] | undefined
+} | undefined
+  /** Text prompt describing elements to include in the generated output. Mention each reference image by its `tag`, followed by a space. */
+  positivePrompt?: string | undefined
+  /** Width of the generated media in pixels. */
+  width?: number | undefined
+  /** Height of the generated media in pixels. */
+  height?: number | undefined
+  /** Resolution preset for the output. When used with input media, automatically matches the aspect ratio from the input. */
+  resolution?: '540p' | '720p' | '1080p' | '2K' | '4K' | undefined
+  /** Length of the generated video in seconds. The total number of frames produced is determined by duration multiplied by the model's frame rate (fps). */
+  duration?: number | undefined
+  /** Random seed for reproducible generation. When not provided, a random seed is generated. */
+  seed?: number | undefined
+  /** Global inference settings. */
+  settings?: {
+  /** Generate synchronized audio. */
+  audio?: boolean | undefined
+} | undefined
+  /** Identifier for the type of task being performed. */
+  taskType?: 'videoInference' | undefined
+  /** UUID v4 identifier for tracking tasks and matching async responses. Must be unique per task. When omitted, the API generates one and returns it in the response. */
+  taskUUID?: string | undefined
+  /** Webhook URL that receives JSON responses via HTTP POST when generation tasks complete. For batch requests with multiple results, each completed item triggers a separate webhook call as it becomes available. */
+  webhookURL?: string | undefined
+  /** Include task cost in the response. */
+  includeCost?: boolean | undefined
+  /** Runware content marking for this task. Omit to use the workspace setting. */
+  contentMarking?: 'none' | 'c2pa' | 'watermark' | 'full' | undefined
+  /** Number of results to generate. Each result uses a different seed, producing variations of the same parameters. */
+  numberResults?: number | undefined
+  /** HTTPS URL to upload content to with a PUT request. The request body will contain the raw binary data. */
+  uploadEndpoint?: string | undefined
+  /** Time-to-live (TTL) in seconds for generated content. Only applies when `outputType` is `URL`. */
+  ttl?: number | undefined
+  /** Video output type. */
+  outputType?: 'URL' | undefined
+  /** File format for the generated video. */
+  outputFormat?: 'MP4' | 'WEBM' | 'MOV' | undefined
+  /** Compression quality of the output. Higher values preserve quality but increase file size. */
+  outputQuality?: number | undefined
+  /** Determines how the API delivers task results. */
+  deliveryMethod?: 'sync' | 'async' | undefined
+  /** Content safety checking configuration for video generation. */
+  safety?: {
+  /** Enable or disable content safety checking. Increases total generation time and adds a small charge on top of the generation cost. */
+  checkContent?: boolean | undefined
+  /** Safety checking mode for video generation. */
+  mode?: 'fast' | 'full' | undefined
+  /** Content blocking before generation. Moderates the request's text, input images and frames of input videos, and rejects the request when any of them is flagged, so nothing is generated or charged. Input audio, documents and YouTube links are not moderated. Adds a short delay before generation starts. */
+  blockContent?: boolean | undefined
+} | undefined
+}
+
+/**
  * Params for `xai:grok-imagine@image`.
  */
 export type XaiGrokImagineImageParams = {
@@ -30389,14 +31459,14 @@ export type XaiTtsParams = {
   outputFormat?: 'MP3' | 'WAV' | 'FLAC' | 'OGG' | undefined
   /** Determines how the API delivers task results. */
   deliveryMethod?: 'sync' | 'async' | undefined
-  /** Audio encoding settings. Only applicable for lossy formats (MP3, OGG). Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
+  /** Audio encoding settings. Available sample rates and valid bitrate ranges depend on the output format and number of channels. */
   audioSettings?: {
   /** Audio bitrate in kbps. */
   bitrate?: number | undefined
   /** Number of audio channels. 1 for mono, 2 for stereo. */
   channels?: 1 | 2 | undefined
   /** Audio sample rate in Hz. */
-  sampleRate?: number | undefined
+  sampleRate?: 8000 | 11025 | 12000 | 16000 | 22050 | 24000 | 32000 | 44100 | 48000 | undefined
 } | undefined
 }
 
@@ -30480,6 +31550,9 @@ export type ModelParamsMap = {
   'alibaba:happyoyster@1.5-adventure': AlibabaHappyoyster15AdventureParams
   'alibaba:happywan@0': AlibabaHappywanParams
   'alibaba:happywan@prime': AlibabaHappywanPrimeParams
+  'alibaba:qwen-audio@3.1-asr-flash-filetrans': AlibabaQwenAudio31AsrFlashFiletransParams
+  'alibaba:qwen-audio@3.1-tts-flash': AlibabaQwenAudio31TtsFlashParams
+  'alibaba:qwen-audio@3.1-tts-next': AlibabaQwenAudio31TtsNextParams
   'alibaba:qwen-audio@3.1-tts-plus': AlibabaQwenAudio31TtsPlusParams
   'alibaba:qwen-image-edit@2511': AlibabaQwenImageEdit2511Params
   'alibaba:qwen-image@2.0': AlibabaQwenImage20Params
@@ -30489,6 +31562,7 @@ export type ModelParamsMap = {
   'alibaba:qwen-image@2512': AlibabaQwenImage2512Params
   'alibaba:qwen-image@3.0': AlibabaQwenImage30Params
   'alibaba:qwen-image@3.0-pro': AlibabaQwenImage30ProParams
+  'alibaba:qwen-image@3.5': AlibabaQwenImage35Params
   'alibaba:qwen-image@layered': AlibabaQwenImageLayeredParams
   'alibaba:qwen@3-tts-1.7b-base': AlibabaQwen3Tts17bBaseParams
   'alibaba:qwen@3-tts-1.7b-customvoice': AlibabaQwen3Tts17bCustomvoiceParams
@@ -30541,6 +31615,7 @@ export type ModelParamsMap = {
   'bria:51@1': BriaVideoBackgroundRemovalParams
   'bria:52@1': BriaImageIncreaseResolutionParams
   'bria:60@1': BriaVideoEraserParams
+  'bria:rmbg@3.0': BriaRmbg30Params
   'bytedance:2@1': BytedanceSeedance10ProParams
   'bytedance:2@2': BytedanceSeedance10ProFastParams
   'bytedance:5@0': BytedanceSeedream40Params
@@ -30574,6 +31649,7 @@ export type ModelParamsMap = {
   'exactly:photo@grain-film-look': ExactlyPhotoGrainFilmLookParams
   'exactly:photo@journey': ExactlyPhotoJourneyParams
   'exactly:photo@warm-light': ExactlyPhotoWarmLightParams
+  'fishaudio:drama@3': FishAudioDrama3Params
   'fishaudio:s2.1@pro': FishAudioS21ProParams
   'fishaudio:s3@pro': FishAudioS3ProParams
   'google:3@2': GoogleVeo31Params
@@ -30582,14 +31658,17 @@ export type ModelParamsMap = {
   'google:4@2': GoogleNanoBananaProParams
   'google:4@3': GoogleNanoBanana2Params
   'google:gemini-nano-banana@3': GoogleGeminiNanoBanana3Params
+  'google:gemini-transcribe@1': GoogleGeminiTranscribe1Params
   'google:gemini@3-flash': GoogleGemini3FlashParams
   'google:gemini@3.1-flash-lite': GoogleGemini31FlashLiteParams
   'google:gemini@3.1-pro': GoogleGemini31ProParams
   'google:gemini@3.5-flash': GoogleGemini35FlashParams
+  'google:gemini@3.8-flash-lite-tts': GoogleGemini38FlashLiteTtsParams
   'google:gemini@3.8-flash-tts': GoogleGemini38FlashTtsParams
   'google:gemini@omni-flash-1.2': GoogleGeminiOmniFlash12Params
   'google:lyria@3-clip': GoogleLyria3ClipParams
   'google:lyria@3-pro': GoogleLyria3ProParams
+  'google:lyria@4': GoogleLyria4Params
   'google:nano-banana@2-lite': GoogleNanoBanana2LiteParams
   'google:nano-banana@2.1': GoogleNanoBanana21Params
   'google:veo@3.1-lite': GoogleVeo31LiteParams
@@ -30604,6 +31683,8 @@ export type ModelParamsMap = {
   'heygen:voice@1.0-turbo': HeygenVoice10TurboParams
   'heygen:voice@1.0-turbo-free': HeygenVoice10TurboFreeParams
   'hyper3d:rodin@gen-2': Hyper3dRodinGen2Params
+  'hyper3d:rodin@gen-2.5': Hyper3dRodinGen25Params
+  'hyper3d:smart-low-poly@0': Hyper3dSmartLowPolyParams
   'ideogram:2@1': Ideogram2aParams
   'ideogram:2@2': Ideogram2aRemixParams
   'ideogram:3@1': Ideogram20Params
@@ -30674,6 +31755,8 @@ export type ModelParamsMap = {
   'meta:muse@video-2': MetaMuseVideo2Params
   'meta:sam@3d': MetaSam3dObjectsParams
   'microsoft:mai-transcribe@2.5': MicrosoftMaiTranscribe25Params
+  'microsoft:mai-voice@2.1': MicrosoftMaiVoice21Params
+  'microsoft:mai-voice@2.1-flash': MicrosoftMaiVoice21FlashParams
   'microsoft:trellis-2@4b': MicrosoftTrellis2Params
   'minimax:1@1': Minimax01Params
   'minimax:2@1': Minimax01DirectorParams
@@ -30859,17 +31942,21 @@ export type ModelParamsMap = {
   'tencent:hunyuan-3d@3.1-pro': TencentHunyuan3d31ProParams
   'tencent:hunyuan-3d@3.1-rapid': TencentHunyuan3d31RapidParams
   'tencent:hunyuan-3d@3.6': TencentHunyuan3d36Params
+  'tencent:hy-image@3.5': TencentHyImage35Params
   'topazlabs:aion@1': TopazlabsAion1Params
   'topazlabs:apollo-fast@2': TopazlabsApolloFast2Params
   'topazlabs:apollo@8': TopazlabsApollo8Params
   'topazlabs:chronos-fast@3': TopazlabsChronosFast3Params
   'topazlabs:chronos@2': TopazlabsChronos2Params
   'topazlabs:face-recovery@3': TopazlabsFaceRecovery3Params
+  'topazlabs:hyperion-bit-depth@3': TopazlabsHyperionBitDepth3Params
+  'topazlabs:hyperion-hdr@3': TopazlabsHyperionHdr3Params
   'topazlabs:proteus@4': TopazlabsProteus4Params
   'topazlabs:starlight-precise@2.5': TopazlabsStarlightPrecise25Params
   'topazlabs:starlight@2.7': TopazlabsStarlight27Params
   'topazlabs:wonder@3.5': TopazlabsWonder35Params
   'topazlabs:wonder@4': TopazlabsWonder4Params
+  'tripo:p2@0': TripoP2Params
   'tripo:v3.1@0': TripoV31Params
   'tripo:v3.5@0': TripoV35Params
   'veed:fabric@1.0-hosted': VeedFabric10HostedParams
@@ -30881,6 +31968,7 @@ export type ModelParamsMap = {
   'vidu:4@1': ViduQ3Params
   'vidu:4@2': ViduQ3TurboParams
   'vidu:q1@image': ViduQ1ImageParams
+  'vidu:q4@preview': ViduQ4PreviewParams
   'xai:grok-imagine@image': XaiGrokImagineImageParams
   'xai:grok-imagine@image-2.0': XaiGrokImagineImage20Params
   'xai:grok-imagine@video': XaiGrokImagineVideoParams
