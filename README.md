@@ -318,7 +318,7 @@ const stream = await client.stream({
 
 for await (const word of stream.textStream) {
   process.stdout.write(word)
-  if (someCondition) { controller.abort() } // ends the iteration
+  if (someCondition) { controller.abort() } // the loop throws an `aborted` error
 }
 ```
 
@@ -506,7 +506,7 @@ Pick sync when you're confident the task finishes inside the server's 120s wait.
 
 ### Per-call options
 
-The second argument to `client.run()` / `client.stream()` and the utility methods (`modelSearch`, `modelUpload`, etc.) is a `RunOptions` object — per-call overrides that don't belong on the client itself:
+The second argument to `client.run()` and the utility methods (`modelSearch`, `modelUpload`, etc.) is a `RunOptions` object — per-call overrides that don't belong on the client itself:
 
 ```typescript
 await client.run({
@@ -523,7 +523,7 @@ await client.run({
 })
 ```
 
-`stream()` accepts the same shape but only uses `signal` and `validate` (no polling means no `timeout`, no per-item callbacks).
+`client.stream()` takes only `timeout`, `signal` and `validate` (one answer, so no per-item callbacks). There `timeout` limits the whole answer, and without it a stream has no timeout. Neither of them cuts short the lookup of the model's task type or of the schema for `validate`.
 
 ## Validation
 

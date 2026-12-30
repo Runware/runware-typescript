@@ -29,7 +29,7 @@ const isAbortError = (error: unknown) => (error instanceof Error && error.name =
 // The request never reached the API: it answered 408 or 429 without taking
 // it, or Cloudflare in front of it could not reach it (521, 522, 523, 525,
 // 526). A 520 or 524 may come after the API took the request.
-const REFUSED_STATUSES = new Set([
+export const REFUSED_STATUSES = new Set([
   408,
   429,
   521,
@@ -65,7 +65,7 @@ const NOT_SENT_CODES = new Set([
   'UND_ERR_CONNECT_TIMEOUT',
 ])
 
-const neverReachedServer = (error: unknown): boolean => {
+export const neverReachedServer = (error: unknown): boolean => {
   const code = (error as { code?: unknown } | null)?.code
   const causeCode = (error as { cause?: { code?: unknown } } | null)?.cause?.code
   return NOT_SENT_CODES.has(code as string) || NOT_SENT_CODES.has(causeCode as string)
